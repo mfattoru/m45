@@ -29,7 +29,6 @@ PART_SPECS: dict[str, tuple[str, str, dict]] = {
     "motor_mount_lower": ("cad.solidcraft.motor_mount_lower", "build", {}),
     "vertex_lower": ("cad.solidcraft.vertex", "build", {"position": "lower"}),
     "vertex_upper": ("cad.solidcraft.vertex", "build", {"position": "upper"}),
-    "vertex_accent_inlay": ("cad.solidcraft.vertex_accent_inlay", "build", {}),
     "skirt": ("cad.solidcraft.skirt", "build", {}),
     "kinematic_bed_mount": ("cad.solidcraft.kinematic_bed_mount", "build", {}),
     "rod_end": ("cad.solidcraft.rod_end", "build", {}),

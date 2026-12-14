@@ -8,6 +8,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+#### Removed
+- Removed `vertex_accent_inlay` plates and front spine accent pockets from `vertex_lower` / `vertex_upper` and `m45_assembly`.
+
 ### 2026-12-14 — SolidCraft CAD & M45-270/9mm Upgrade (`e2faaa4`, `604fca2`)
 
 #### Added

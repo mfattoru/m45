@@ -159,15 +159,6 @@ class TestSimpleParts(unittest.TestCase, CadVerificationMixin):
             tol=0.5,
         )
 
-    def test_vertex_accent_inlay(self) -> None:
-        self.verify_part(
-            "vertex_accent_inlay",
-            expected_bbox_min=(-7.65, -12.65, 0.0),
-            expected_bbox_max=(7.65, 12.65, 1.5),
-            min_volume=400.0,
-            max_volume=600.0,
-        )
-
     def test_tension_tool(self) -> None:
         self.verify_part(
             "tension_tool",
@@ -396,9 +387,6 @@ class TestFullAssembly(unittest.TestCase):
         magnets = [b for b in ev["bodies"] if b["name"].startswith("magnet_t")]
         self.assertEqual(len(magnets), 3, f"Expected 3 retention magnets, got {len(magnets)}")
 
-        inlays = [b for b in ev["bodies"] if "vertex_accent_inlay" in b["name"].lower()]
-        self.assertEqual(len(inlays), 12, f"Expected 12 vertex accent inlays, got {len(inlays)}")
-
         bearings = [b for b in ev["bodies"] if b["name"].startswith("bearing_695zz_")]
         self.assertEqual(len(bearings), 6, f"Expected 6 695ZZ bearings, got {len(bearings)}")
 
@@ -476,8 +464,6 @@ class TestAppearances(unittest.TestCase):
         for base in ("carriage", "kinematic_bed_mount", "tension_tool"):
             for body in (base, f"{base} (2)", f"{base} (3)"):
                 self.assertEqual(body_colors.get(body), "#22b14c")
-        for body in ["vertex_accent_inlay"] + [f"vertex_accent_inlay ({i})" for i in range(2, 13)]:
-            self.assertEqual(body_colors.get(body), "#22b14c")
         self.assertEqual(body_colors.get("skirt"), "#22b14c")
 
         # Purple detail printed parts

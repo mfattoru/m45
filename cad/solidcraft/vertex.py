@@ -296,28 +296,7 @@ def _apply_vertex_styling(
                 targets=[target],
             )
 
-    # 2. Recessed 45°-walled accent pockets on front spine (y=30)
-    # vertex_lower: z in [11, 37] (center z=24); vertex_upper: z in [3, 29] (center z=16)
-    z_pock = 16.0 if top else 24.0
-    for sx in (-1.0, 1.0):
-        cx = sx * 19.5
-        sk_in = b.create_sketch(
-            plane={"origin": [cx, 28.4, z_pock], "x_dir": [1.0, 0.0, 0.0], "y_dir": [0.0, 0.0, 1.0]},
-            name=f"sk_vpock_in_{int(sx)}",
-        )
-        b.sketch_rect_center(0.0, 0.0, 12.8, 22.8)
-        b.finish_sketch()
-        sk_out = b.create_sketch(
-            plane={"origin": [cx, 30.0, z_pock], "x_dir": [1.0, 0.0, 0.0], "y_dir": [0.0, 0.0, 1.0]},
-            name=f"sk_vpock_out_{int(sx)}",
-        )
-        b.sketch_rect_center(0.0, 0.0, 16.0, 26.0)
-        b.finish_sketch()
-        b.cmd("solid.loft", sections=[{"sketch": sk_in}, {"sketch": sk_out}], operation="cut", targets=[target])
-        # Overshoot box outside y=30.0 for clean outer face break
-        b.box(16.0, 2.0, 26.0, center=[cx, 31.0, z_pock], operation="cut", targets=[target])
-
-    # 3. Recessed 45°-walled accent channel along 60° outer flanks (between z=10 and z=30 cbore rows)
+    # 2. Recessed 45°-walled accent channel along 60° outer flanks (between z=10 and z=30 cbore rows)
     for i in (0, 1):
         t_fl = Mat4.mirror((1.0, 0.0, 0.0)) if i == 1 else Mat4()
         t_fl = t_fl @ Mat4.rotate_z(-60.0) @ Mat4.translate(28.5, 10.0 * math.sqrt(3.0), 20.0)

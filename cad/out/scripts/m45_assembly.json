@@ -2912,58 +2912,6 @@
   {
     "command": "file.insert_step",
     "params": {
-      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/vertex_accent_inlay.step",
-      "name": "vertex_inlay_lo_0_0",
-      "matrix": [
-        1.0,
-        0.0,
-        0.0,
-        -19.5,
-        0.0,
-        0.0,
-        1.0,
-        225.997005384,
-        0.0,
-        -1.0,
-        0.0,
-        24.0,
-        0.0,
-        0.0,
-        0.0,
-        1.0
-      ],
-      "link": false
-    }
-  },
-  {
-    "command": "file.insert_step",
-    "params": {
-      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/vertex_accent_inlay.step",
-      "name": "vertex_inlay_lo_0_1",
-      "matrix": [
-        1.0,
-        0.0,
-        0.0,
-        19.5,
-        0.0,
-        0.0,
-        1.0,
-        225.997005384,
-        0.0,
-        -1.0,
-        0.0,
-        24.0,
-        0.0,
-        0.0,
-        0.0,
-        1.0
-      ],
-      "link": false
-    }
-  },
-  {
-    "command": "file.insert_step",
-    "params": {
       "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/vertex_upper.step",
       "name": "vertex_upper_0",
       "matrix": [
@@ -2979,58 +2927,6 @@
         -0.707106781,
         -0.707106781,
         560.0,
-        0.0,
-        0.0,
-        0.0,
-        1.0
-      ],
-      "link": false
-    }
-  },
-  {
-    "command": "file.insert_step",
-    "params": {
-      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/vertex_accent_inlay.step",
-      "name": "vertex_inlay_hi_0_0",
-      "matrix": [
-        1.0,
-        0.0,
-        0.0,
-        -19.5,
-        0.0,
-        0.0,
-        1.0,
-        225.997005384,
-        0.0,
-        -1.0,
-        0.0,
-        576.0,
-        0.0,
-        0.0,
-        0.0,
-        1.0
-      ],
-      "link": false
-    }
-  },
-  {
-    "command": "file.insert_step",
-    "params": {
-      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/vertex_accent_inlay.step",
-      "name": "vertex_inlay_hi_0_1",
-      "matrix": [
-        1.0,
-        0.0,
-        0.0,
-        19.5,
-        0.0,
-        0.0,
-        1.0,
-        225.997005384,
-        0.0,
-        -1.0,
-        0.0,
-        576.0,
         0.0,
         0.0,
         0.0,
@@ -3950,58 +3846,6 @@
   {
     "command": "file.insert_step",
     "params": {
-      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/vertex_accent_inlay.step",
-      "name": "vertex_inlay_lo_1_0",
-      "matrix": [
-        -0.5,
-        -0.0,
-        -0.866025404,
-        -185.969147842,
-        0.866025404,
-        -0.0,
-        -0.5,
-        -129.885998066,
-        0.0,
-        -1.0,
-        0.0,
-        24.0,
-        0.0,
-        0.0,
-        0.0,
-        1.0
-      ],
-      "link": false
-    }
-  },
-  {
-    "command": "file.insert_step",
-    "params": {
-      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/vertex_accent_inlay.step",
-      "name": "vertex_inlay_lo_1_1",
-      "matrix": [
-        -0.5,
-        -0.0,
-        -0.866025404,
-        -205.469147842,
-        0.866025404,
-        -0.0,
-        -0.5,
-        -96.111007318,
-        0.0,
-        -1.0,
-        0.0,
-        24.0,
-        0.0,
-        0.0,
-        0.0,
-        1.0
-      ],
-      "link": false
-    }
-  },
-  {
-    "command": "file.insert_step",
-    "params": {
       "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/vertex_upper.step",
       "name": "vertex_upper_1",
       "matrix": [
@@ -4017,58 +3861,6 @@
         -0.707106781,
         -0.707106781,
         560.0,
-        0.0,
-        0.0,
-        0.0,
-        1.0
-      ],
-      "link": false
-    }
-  },
-  {
-    "command": "file.insert_step",
-    "params": {
-      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/vertex_accent_inlay.step",
-      "name": "vertex_inlay_hi_1_0",
-      "matrix": [
-        -0.5,
-        -0.0,
-        -0.866025404,
-        -185.969147842,
-        0.866025404,
-        -0.0,
-        -0.5,
-        -129.885998066,
-        0.0,
-        -1.0,
-        0.0,
-        576.0,
-        0.0,
-        0.0,
-        0.0,
-        1.0
-      ],
-      "link": false
-    }
-  },
-  {
-    "command": "file.insert_step",
-    "params": {
-      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/vertex_accent_inlay.step",
-      "name": "vertex_inlay_hi_1_1",
-      "matrix": [
-        -0.5,
-        -0.0,
-        -0.866025404,
-        -205.469147842,
-        0.866025404,
-        -0.0,
-        -0.5,
-        -96.111007318,
-        0.0,
-        -1.0,
-        0.0,
-        576.0,
         0.0,
         0.0,
         0.0,
@@ -5209,58 +5001,6 @@
   {
     "command": "file.insert_step",
     "params": {
-      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/vertex_accent_inlay.step",
-      "name": "vertex_inlay_lo_2_0",
-      "matrix": [
-        -0.5,
-        0.0,
-        0.866025404,
-        205.469147842,
-        -0.866025404,
-        -0.0,
-        -0.5,
-        -96.111007318,
-        0.0,
-        -1.0,
-        0.0,
-        24.0,
-        0.0,
-        0.0,
-        0.0,
-        1.0
-      ],
-      "link": false
-    }
-  },
-  {
-    "command": "file.insert_step",
-    "params": {
-      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/vertex_accent_inlay.step",
-      "name": "vertex_inlay_lo_2_1",
-      "matrix": [
-        -0.5,
-        0.0,
-        0.866025404,
-        185.969147842,
-        -0.866025404,
-        -0.0,
-        -0.5,
-        -129.885998066,
-        0.0,
-        -1.0,
-        0.0,
-        24.0,
-        0.0,
-        0.0,
-        0.0,
-        1.0
-      ],
-      "link": false
-    }
-  },
-  {
-    "command": "file.insert_step",
-    "params": {
       "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/vertex_upper.step",
       "name": "vertex_upper_2",
       "matrix": [
@@ -5276,58 +5016,6 @@
         -0.707106781,
         -0.707106781,
         560.0,
-        0.0,
-        0.0,
-        0.0,
-        1.0
-      ],
-      "link": false
-    }
-  },
-  {
-    "command": "file.insert_step",
-    "params": {
-      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/vertex_accent_inlay.step",
-      "name": "vertex_inlay_hi_2_0",
-      "matrix": [
-        -0.5,
-        0.0,
-        0.866025404,
-        205.469147842,
-        -0.866025404,
-        -0.0,
-        -0.5,
-        -96.111007318,
-        0.0,
-        -1.0,
-        0.0,
-        576.0,
-        0.0,
-        0.0,
-        0.0,
-        1.0
-      ],
-      "link": false
-    }
-  },
-  {
-    "command": "file.insert_step",
-    "params": {
-      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/vertex_accent_inlay.step",
-      "name": "vertex_inlay_hi_2_1",
-      "matrix": [
-        -0.5,
-        0.0,
-        0.866025404,
-        185.969147842,
-        -0.866025404,
-        -0.0,
-        -0.5,
-        -129.885998066,
-        0.0,
-        -1.0,
-        0.0,
-        576.0,
         0.0,
         0.0,
         0.0,
@@ -6695,19 +6383,7 @@
         "kinematic_bed_mount (3)",
         "tension_tool",
         "tension_tool (2)",
-        "tension_tool (3)",
-        "vertex_accent_inlay",
-        "vertex_accent_inlay (2)",
-        "vertex_accent_inlay (3)",
-        "vertex_accent_inlay (4)",
-        "vertex_accent_inlay (5)",
-        "vertex_accent_inlay (6)",
-        "vertex_accent_inlay (7)",
-        "vertex_accent_inlay (8)",
-        "vertex_accent_inlay (9)",
-        "vertex_accent_inlay (10)",
-        "vertex_accent_inlay (11)",
-        "vertex_accent_inlay (12)"
+        "tension_tool (3)"
       ],
       "color": "#22b14c",
       "pbr": {

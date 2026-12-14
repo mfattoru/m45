@@ -20,7 +20,6 @@ def _ensure_part_steps() -> None:
     needed = {
         "vertex_lower": ("cad.solidcraft.vertex", "build", {"position": "lower"}),
         "vertex_upper": ("cad.solidcraft.vertex", "build", {"position": "upper"}),
-        "vertex_accent_inlay": ("cad.solidcraft.vertex_accent_inlay", "build", {}),
         "motor_mount_lower": ("cad.solidcraft.motor_mount_lower", "build", {}),
         "motor_mount_upper": ("cad.solidcraft.motor_mount_upper", "build", {}),
         "carriage": ("cad.solidcraft.carriage", "build", {}),
@@ -272,19 +271,13 @@ def build(
     for idx, a_deg in enumerate((0.0, 120.0, 240.0)):
         t_tower = Mat4.rotate_z(a_deg)
 
-        # 1. Lower vertex + 2x front accent inlays
+        # 1. Lower vertex
         t_vl = t_tower @ Mat4.translate(0.0, d / 2.0 + 20.0, 0.0) @ Mat4.rotate((45.0, 0.0, 0.0))
         b.cmd("file.insert_step", path=str(STEP_DIR / "vertex_lower.step"), name=f"vertex_lower_{idx}", matrix=t_vl.flat16(), link=False)
-        for sx_idx, sx in enumerate((-1.0, 1.0)):
-            t_in_lo = t_tower @ Mat4.translate(sx * 19.5, d / 2.0 + 20.0 + 28.45, 24.0) @ Mat4.rotate((-90.0, 0.0, 0.0))
-            b.cmd("file.insert_step", path=str(STEP_DIR / "vertex_accent_inlay.step"), name=f"vertex_inlay_lo_{idx}_{sx_idx}", matrix=t_in_lo.flat16(), link=False)
 
-        # 2. Upper vertex + 2x front accent inlays
+        # 2. Upper vertex
         t_vu = t_tower @ Mat4.translate(0.0, d / 2.0 + 20.0, h - 40.0) @ Mat4.rotate((0.0, 180.0, 0.0)) @ Mat4.rotate((45.0, 0.0, 0.0))
         b.cmd("file.insert_step", path=str(STEP_DIR / "vertex_upper.step"), name=f"vertex_upper_{idx}", matrix=t_vu.flat16(), link=False)
-        for sx_idx, sx in enumerate((-1.0, 1.0)):
-            t_in_hi = t_tower @ Mat4.translate(sx * 19.5, d / 2.0 + 20.0 + 28.45, h - 40.0 + 16.0) @ Mat4.rotate((-90.0, 0.0, 0.0))
-            b.cmd("file.insert_step", path=str(STEP_DIR / "vertex_accent_inlay.step"), name=f"vertex_inlay_hi_{idx}_{sx_idx}", matrix=t_in_hi.flat16(), link=False)
 
         # 3. Carriage
         t_car = (
@@ -587,8 +580,7 @@ def build(
         _numbered("carriage", 3)
         + ["skirt"]
         + _numbered("kinematic_bed_mount", 3)
-        + _numbered("tension_tool", 3)
-        + _numbered("vertex_accent_inlay", 12),
+        + _numbered("tension_tool", 3),
         "printed_green",
     )
     b.assign_appearance(

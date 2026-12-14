@@ -70,7 +70,6 @@ All 19 build targets defined in [`cad/build.py`](../cad/build.py):
 | `motor_mount_lower` | `cad.solidcraft.motor_mount_lower` | `motion/motor_mount_lower.scad` | 3 | `belt_width=9`, `nteeth=16`, `upper_h=31`, `lower_h=16`, `motor_standoff=4.0`, `695ZZ` (`Ø13`), `styled=True` |
 | `vertex_lower` | `cad.solidcraft.vertex` | `frame/vertex.scad` | 3 | `position="lower"`, `styled=True`, `print_orientation`, `sc=0.025`, `cc=0.6`, `hd1=5.3`, `hd2=10.6` |
 | `vertex_upper` | `cad.solidcraft.vertex` | `frame/vertex.scad` | 3 | `position="upper"`, `belt_width=9`, `styled=True`, `print_orientation` |
-| `vertex_accent_inlay` | `cad.solidcraft.vertex_accent_inlay` | *Custom* | 12 | `15.4×25.4×1.5` mm beveled snap-in spine plate (2 per vertex) |
 | `skirt` | `cad.solidcraft.skirt` | `effector/skirt.scad` | 1 | `eho=24`, `pt=3.2`, `lower=3`, `foot_length=5`, `out_angle=30`, `heat_shield`, `open_front`, `area_cooling_vents` |
 | `kinematic_bed_mount` | `cad.solidcraft.kinematic_bed_mount` | *Custom* | 3 | `pin_d=3.0`, `pin_len=20.0`, `pin_spacing=5.5`, `screw_d=5.3`, `cbore_d=10.2`, `height=10.0`, `with_magnet=True` (`Ø8×3`), `styled=True` |
 | `rod_end` | `cad.solidcraft.rod_end` | `External Cad Parts/ballcupend.scad` | 12 | `od=15.6`, `bd=9.58`, `sd=11`, `ad=6.15`, `ao=10`, `sl=20`, `cso=-5`, `lca=55` |
@@ -113,5 +112,5 @@ python3 -m unittest cad/tests/test_cad.py
 
 - [Changelog](CHANGELOG.md) — design milestones and commit history
 - [Bill of Materials](../BOM.md) — frame, motion, effector, CPAP, bed, and fastener counts
-- [Printed Parts Guide](../PRINTING.md) — print orientation, perimeter/infill, temperature, and ball-cup material rules (also covers SolidCraft-added printed parts: `kinematic_bed_mount`, `bed_corner_cover`, `bed_corner_cover_left`, `purge_bucket`, `vertex_accent_inlay`, `rod_end`, `skirt`, `tension_tool`)
+- [Printed Parts Guide](../PRINTING.md) — print orientation, perimeter/infill, temperature, and ball-cup material rules (also covers SolidCraft-added printed parts: `kinematic_bed_mount`, `bed_corner_cover`, `bed_corner_cover_left`, `purge_bucket`, `rod_end`, `skirt`, `tension_tool`)
 - [SolidCraft CAD Plan](../PLAN.md) — SolidCraft module layout, part parameters, and verification strategy
