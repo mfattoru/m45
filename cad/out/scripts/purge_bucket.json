@@ -1,0 +1,200 @@
+[
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "sl",
+      "expression": "270.0",
+      "unit": "mm",
+      "comment": "Horizontal 2040 beam length"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "bucket_h",
+      "expression": "18.0",
+      "unit": "mm",
+      "comment": "Purge bucket total height"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "floor_t",
+      "expression": "4.0",
+      "unit": "mm",
+      "comment": "Bucket floor thickness above plinth"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "magnet_d",
+      "expression": "6.0",
+      "unit": "mm",
+      "comment": "Retention magnet diameter"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "magnet_h",
+      "expression": "3.0",
+      "unit": "mm",
+      "comment": "Retention magnet height"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_purge_bucket_outer"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -38.427951,
+          165.436327
+        ],
+        [
+          -57.014317,
+          165.436327
+        ],
+        [
+          -69.165537,
+          144.389797
+        ],
+        [
+          -65.428321,
+          133.836224
+        ],
+        [
+          -31.493227,
+          145.853271
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_purge_bucket_outer",
+      "distance": 18.0,
+      "operation": "new",
+      "direction": "positive",
+      "body_name": "purge_bucket"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_purge_bucket_inner",
+      "offset": 4.0
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -39.841411,
+          163.436327
+        ],
+        [
+          -55.859616,
+          163.436327
+        ],
+        [
+          -66.97248,
+          144.188283
+        ],
+        [
+          -64.210652,
+          136.389121
+        ],
+        [
+          -34.046124,
+          147.07094
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_purge_bucket_inner",
+      "distance": 20.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "purge_bucket"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 6.15,
+      "height": 3.2,
+      "base": [
+        -42.922483,
+        148.171051,
+        -0.1
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "purge_bucket"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 6.15,
+      "height": 3.2,
+      "base": [
+        -58.004747,
+        142.830142,
+        -0.1
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "purge_bucket"
+      ]
+    }
+  },
+  {
+    "command": "appearance.assign",
+    "params": {
+      "bodies": [
+        "purge_bucket"
+      ],
+      "color": "#1f2124",
+      "pbr": {
+        "metallic": 0.0,
+        "roughness": 0.55,
+        "dielectric_ior": 1.5
+      }
+    }
+  }
+]

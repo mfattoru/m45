@@ -1,0 +1,99 @@
+[
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "clearance",
+      "expression": "0.25",
+      "unit": "mm",
+      "comment": "Per-side XY fit clearance"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "thickness",
+      "expression": "1.5",
+      "unit": "mm",
+      "comment": "Inlay plate thickness"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_inlay_bot",
+      "offset": 0.0
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        6.15,
+        11.15
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_inlay_top",
+      "offset": 1.5
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        7.65,
+        12.65
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.loft",
+    "params": {
+      "sections": [
+        {
+          "sketch": "sk_inlay_bot"
+        },
+        {
+          "sketch": "sk_inlay_top"
+        }
+      ],
+      "operation": "new",
+      "body_name": "vertex_accent_inlay"
+    }
+  },
+  {
+    "command": "appearance.assign",
+    "params": {
+      "bodies": [
+        "vertex_accent_inlay"
+      ],
+      "color": "#22b14c",
+      "pbr": {
+        "metallic": 0.0,
+        "roughness": 0.45,
+        "dielectric_ior": 1.5
+      }
+    }
+  }
+]

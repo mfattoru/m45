@@ -1,0 +1,1851 @@
+[
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "eho",
+      "expression": "24.0",
+      "unit": "mm",
+      "comment": "Effector hole offset"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "lpt",
+      "expression": "3.0",
+      "unit": "mm",
+      "comment": "Lower plate thickness"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_lower_plate_outer",
+      "offset": -3.0
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -17.5,
+          -22.9378222
+        ],
+        [
+          -17.5,
+          -29.0
+        ],
+        [
+          17.5,
+          -29.0
+        ],
+        [
+          17.5,
+          -22.9378222
+        ],
+        [
+          28.6147367,
+          -3.6865335
+        ],
+        [
+          33.8647367,
+          -0.6554446
+        ],
+        [
+          16.3647367,
+          29.6554446
+        ],
+        [
+          11.1147367,
+          26.6243557
+        ],
+        [
+          -11.1147367,
+          26.6243557
+        ],
+        [
+          -16.3647367,
+          29.6554446
+        ],
+        [
+          -33.8647367,
+          -0.6554446
+        ],
+        [
+          -28.6147367,
+          -3.6865335
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_lower_plate_outer",
+      "distance": 3.0,
+      "operation": "new",
+      "direction": "positive",
+      "body_name": "lower_plate"
+    }
+  },
+  {
+    "command": "solid.fillet",
+    "params": {
+      "edges": [
+        [
+          -17.5,
+          -22.9378222,
+          -1.5
+        ],
+        [
+          -17.5,
+          -29.0,
+          -1.5
+        ],
+        [
+          17.5,
+          -29.0,
+          -1.5
+        ],
+        [
+          17.5,
+          -22.9378222,
+          -1.5
+        ],
+        [
+          28.6147367,
+          -3.6865335,
+          -1.5
+        ],
+        [
+          33.8647367,
+          -0.6554446,
+          -1.5
+        ],
+        [
+          16.3647367,
+          29.6554446,
+          -1.5
+        ],
+        [
+          11.1147367,
+          26.6243557,
+          -1.5
+        ],
+        [
+          -11.1147367,
+          26.6243557,
+          -1.5
+        ],
+        [
+          -16.3647367,
+          29.6554446,
+          -1.5
+        ],
+        [
+          -33.8647367,
+          -0.6554446,
+          -1.5
+        ],
+        [
+          -28.6147367,
+          -3.6865335,
+          -1.5
+        ]
+      ],
+      "radius": 2.0,
+      "body": "lower_plate",
+      "tangent_chain": false
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_lower_plate_holes",
+      "offset": -3.5
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        -12.0,
+        -24.0
+      ],
+      "diameter": 3.1
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        12.0,
+        -24.0
+      ],
+      "diameter": 3.1
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        26.784609690826528,
+        1.6076951545867324
+      ],
+      "diameter": 3.1
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        14.78460969082653,
+        22.39230484541326
+      ],
+      "diameter": 3.1
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        -14.784609690826516,
+        22.39230484541327
+      ],
+      "diameter": 3.1
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        -26.784609690826528,
+        1.6076951545867502
+      ],
+      "diameter": 3.1
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_lower_plate_holes",
+      "distance": 4.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "lower_plate"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_lower_plate_cool_120",
+      "offset": -3.5
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -7.8588112,
+          -16.8881397
+        ],
+        [
+          -18.5549636,
+          1.6381397
+        ],
+        [
+          -23.751116,
+          -7.3618603
+        ],
+        [
+          -18.251116,
+          -16.8881397
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_lower_plate_cool_120",
+      "distance": 4.0,
+      "operation": "new",
+      "direction": "positive",
+      "body_name": "__tmp_lower_plate_cool_120"
+    }
+  },
+  {
+    "command": "solid.fillet",
+    "params": {
+      "edges": [
+        [
+          -7.8588112,
+          -16.8881397,
+          -1.5
+        ],
+        [
+          -18.5549636,
+          1.6381397,
+          -1.5
+        ],
+        [
+          -23.751116,
+          -7.3618603,
+          -1.5
+        ],
+        [
+          -18.251116,
+          -16.8881397,
+          -1.5
+        ]
+      ],
+      "radius": 1.0,
+      "body": "__tmp_lower_plate_cool_120",
+      "tangent_chain": false
+    }
+  },
+  {
+    "command": "solid.combine",
+    "params": {
+      "target": "lower_plate",
+      "tools": [
+        "__tmp_lower_plate_cool_120"
+      ],
+      "operation": "cut",
+      "keep_tools": false
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_lower_plate_cool_240",
+      "offset": -3.5
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          18.5549636,
+          1.6381397
+        ],
+        [
+          7.8588112,
+          -16.8881397
+        ],
+        [
+          18.251116,
+          -16.8881397
+        ],
+        [
+          23.751116,
+          -7.3618603
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_lower_plate_cool_240",
+      "distance": 4.0,
+      "operation": "new",
+      "direction": "positive",
+      "body_name": "__tmp_lower_plate_cool_240"
+    }
+  },
+  {
+    "command": "solid.fillet",
+    "params": {
+      "edges": [
+        [
+          18.5549636,
+          1.6381397,
+          -1.5
+        ],
+        [
+          7.8588112,
+          -16.8881397,
+          -1.5
+        ],
+        [
+          18.251116,
+          -16.8881397,
+          -1.5
+        ],
+        [
+          23.751116,
+          -7.3618603,
+          -1.5
+        ]
+      ],
+      "radius": 1.0,
+      "body": "__tmp_lower_plate_cool_240",
+      "tangent_chain": false
+    }
+  },
+  {
+    "command": "solid.combine",
+    "params": {
+      "target": "lower_plate",
+      "tools": [
+        "__tmp_lower_plate_cool_240"
+      ],
+      "operation": "cut",
+      "keep_tools": false
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_lower_plate_hotend_cut",
+      "offset": -3.5
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -6.4,
+          -11.696152422706632
+        ],
+        [
+          6.4,
+          -11.696152422706632
+        ],
+        [
+          9.4,
+          -6.5
+        ],
+        [
+          9.4,
+          9.0
+        ],
+        [
+          -9.4,
+          9.0
+        ],
+        [
+          -9.4,
+          -6.5
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_lower_plate_hotend_cut",
+      "distance": 4.0,
+      "operation": "new",
+      "direction": "positive",
+      "body_name": "__tmp_lower_plate_hm"
+    }
+  },
+  {
+    "command": "solid.fillet",
+    "params": {
+      "edges": [
+        [
+          -6.4,
+          -11.696152422706632,
+          -1.5
+        ],
+        [
+          6.4,
+          -11.696152422706632,
+          -1.5
+        ],
+        [
+          9.4,
+          -6.5,
+          -1.5
+        ],
+        [
+          9.4,
+          9.0,
+          -1.5
+        ],
+        [
+          -9.4,
+          9.0,
+          -1.5
+        ],
+        [
+          -9.4,
+          -6.5,
+          -1.5
+        ]
+      ],
+      "radius": 1.0,
+      "body": "__tmp_lower_plate_hm",
+      "tangent_chain": false
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 5.0,
+      "height": 5.0,
+      "base": [
+        -10.5,
+        0.0,
+        -4.0
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "__tmp_lower_plate_hm"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 5.0,
+      "height": 5.0,
+      "base": [
+        10.5,
+        0.0,
+        -4.0
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "__tmp_lower_plate_hm"
+      ]
+    }
+  },
+  {
+    "command": "solid.combine",
+    "params": {
+      "target": "lower_plate",
+      "tools": [
+        "__tmp_lower_plate_hm"
+      ],
+      "operation": "cut",
+      "keep_tools": false
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 2.6,
+      "height": 4.0,
+      "base": [
+        -10.5,
+        0.0,
+        -3.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "lower_plate"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 2.6,
+      "height": 4.0,
+      "base": [
+        10.5,
+        0.0,
+        -3.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "lower_plate"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_lower_plate_center_hull",
+      "offset": -3.5
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -24.6506351,
+          -5.8038476
+        ],
+        [
+          -17.351597,
+          -18.4461524
+        ],
+        [
+          17.351597,
+          -18.4461524
+        ],
+        [
+          24.6506351,
+          -5.8038476
+        ],
+        [
+          19.4544827,
+          3.1961524
+        ],
+        [
+          7.2990381,
+          24.25
+        ],
+        [
+          -7.2990381,
+          24.25
+        ],
+        [
+          -19.4544827,
+          3.1961524
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_lower_plate_center_hull",
+      "distance": 4.0,
+      "operation": "new",
+      "direction": "positive",
+      "body_name": "__tmp_lower_plate_chull"
+    }
+  },
+  {
+    "command": "solid.fillet",
+    "params": {
+      "edges": [
+        [
+          -24.6506351,
+          -5.8038476,
+          -1.5
+        ],
+        [
+          -17.351597,
+          -18.4461524,
+          -1.5
+        ],
+        [
+          17.351597,
+          -18.4461524,
+          -1.5
+        ],
+        [
+          24.6506351,
+          -5.8038476,
+          -1.5
+        ],
+        [
+          19.4544827,
+          3.1961524,
+          -1.5
+        ],
+        [
+          7.2990381,
+          24.25,
+          -1.5
+        ],
+        [
+          -7.2990381,
+          24.25,
+          -1.5
+        ],
+        [
+          -19.4544827,
+          3.1961524,
+          -1.5
+        ]
+      ],
+      "radius": 1.0,
+      "body": "__tmp_lower_plate_chull",
+      "tangent_chain": false
+    }
+  },
+  {
+    "command": "solid.combine",
+    "params": {
+      "target": "lower_plate",
+      "tools": [
+        "__tmp_lower_plate_chull"
+      ],
+      "operation": "cut",
+      "keep_tools": false
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          -24.0,
+          -3.5
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk___tmp_lp_pockets_1"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -15.7527767,
+          0.0
+        ],
+        [
+          -13.8763884,
+          -3.25
+        ],
+        [
+          -8.1236116,
+          -3.25
+        ],
+        [
+          -6.2472233,
+          -0.0
+        ],
+        [
+          -8.1236116,
+          3.25
+        ],
+        [
+          -13.8763884,
+          3.25
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk___tmp_lp_pockets_1",
+      "distance": 4.0,
+      "operation": "new",
+      "direction": "positive",
+      "body_name": "__ins___tmp_lp_pockets_1"
+    }
+  },
+  {
+    "command": "solid.fillet",
+    "params": {
+      "edges": [
+        [
+          -15.7527767,
+          -24.0,
+          -1.5
+        ],
+        [
+          -13.8763884,
+          -27.25,
+          -1.5
+        ],
+        [
+          -8.1236116,
+          -27.25,
+          -1.5
+        ],
+        [
+          -6.2472233,
+          -24.0,
+          -1.5
+        ],
+        [
+          -8.1236116,
+          -20.75,
+          -1.5
+        ],
+        [
+          -13.8763884,
+          -20.75,
+          -1.5
+        ]
+      ],
+      "radius": 1.0,
+      "body": "__ins___tmp_lp_pockets_1",
+      "tangent_chain": false
+    }
+  },
+  {
+    "command": "body.rename",
+    "params": {
+      "body": "__ins___tmp_lp_pockets_1",
+      "name": "__tmp_lp_pockets"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          -24.0,
+          -3.5
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk___tmp_lp_pockets_2"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          6.2472233,
+          0.0
+        ],
+        [
+          8.1236116,
+          -3.25
+        ],
+        [
+          13.8763884,
+          -3.25
+        ],
+        [
+          15.7527767,
+          -0.0
+        ],
+        [
+          13.8763884,
+          3.25
+        ],
+        [
+          8.1236116,
+          3.25
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk___tmp_lp_pockets_2",
+      "distance": 4.0,
+      "operation": "new",
+      "direction": "positive",
+      "body_name": "__ins___tmp_lp_pockets_2"
+    }
+  },
+  {
+    "command": "solid.fillet",
+    "params": {
+      "edges": [
+        [
+          6.2472233,
+          -24.0,
+          -1.5
+        ],
+        [
+          8.1236116,
+          -27.25,
+          -1.5
+        ],
+        [
+          13.8763884,
+          -27.25,
+          -1.5
+        ],
+        [
+          15.7527767,
+          -24.0,
+          -1.5
+        ],
+        [
+          13.8763884,
+          -20.75,
+          -1.5
+        ],
+        [
+          8.1236116,
+          -20.75,
+          -1.5
+        ]
+      ],
+      "radius": 1.0,
+      "body": "__ins___tmp_lp_pockets_2",
+      "tangent_chain": false
+    }
+  },
+  {
+    "command": "solid.combine",
+    "params": {
+      "target": "__tmp_lp_pockets",
+      "tools": [
+        "__ins___tmp_lp_pockets_2"
+      ],
+      "operation": "join",
+      "keep_tools": false
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          -24.0,
+          -3.5
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk___tmp_lp_pockets_3"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -4.7527767,
+          0.0
+        ],
+        [
+          -2.8763884,
+          -3.25
+        ],
+        [
+          2.8763884,
+          -3.25
+        ],
+        [
+          4.7527767,
+          -0.0
+        ],
+        [
+          2.8763884,
+          3.25
+        ],
+        [
+          -2.8763884,
+          3.25
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk___tmp_lp_pockets_3",
+      "distance": 4.0,
+      "operation": "new",
+      "direction": "positive",
+      "body_name": "__ins___tmp_lp_pockets_3"
+    }
+  },
+  {
+    "command": "solid.fillet",
+    "params": {
+      "edges": [
+        [
+          -4.7527767,
+          -24.0,
+          -1.5
+        ],
+        [
+          -2.8763884,
+          -27.25,
+          -1.5
+        ],
+        [
+          2.8763884,
+          -27.25,
+          -1.5
+        ],
+        [
+          4.7527767,
+          -24.0,
+          -1.5
+        ],
+        [
+          2.8763884,
+          -20.75,
+          -1.5
+        ],
+        [
+          -2.8763884,
+          -20.75,
+          -1.5
+        ]
+      ],
+      "radius": 1.0,
+      "body": "__ins___tmp_lp_pockets_3",
+      "tangent_chain": false
+    }
+  },
+  {
+    "command": "solid.combine",
+    "params": {
+      "target": "__tmp_lp_pockets",
+      "tools": [
+        "__ins___tmp_lp_pockets_3"
+      ],
+      "operation": "join",
+      "keep_tools": false
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          20.784609691,
+          12.0,
+          -3.5
+        ],
+        "x_dir": [
+          -0.5,
+          0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          -0.866025404,
+          -0.5,
+          0.0
+        ]
+      },
+      "name": "sk___tmp_lp_pockets_4"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -15.7527767,
+          0.0
+        ],
+        [
+          -13.8763884,
+          -3.25
+        ],
+        [
+          -8.1236116,
+          -3.25
+        ],
+        [
+          -6.2472233,
+          -0.0
+        ],
+        [
+          -8.1236116,
+          3.25
+        ],
+        [
+          -13.8763884,
+          3.25
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk___tmp_lp_pockets_4",
+      "distance": 4.0,
+      "operation": "new",
+      "direction": "positive",
+      "body_name": "__ins___tmp_lp_pockets_4"
+    }
+  },
+  {
+    "command": "solid.fillet",
+    "params": {
+      "edges": [
+        [
+          28.660998041,
+          -1.642304802,
+          -1.5
+        ],
+        [
+          30.537386453,
+          1.607695133,
+          -1.5
+        ],
+        [
+          27.660998053,
+          6.589745984,
+          -1.5
+        ],
+        [
+          23.908221341,
+          6.589745919,
+          -1.5
+        ],
+        [
+          22.031832929,
+          3.339745984,
+          -1.5
+        ],
+        [
+          24.908221329,
+          -1.642304867,
+          -1.5
+        ]
+      ],
+      "radius": 1.0,
+      "body": "__ins___tmp_lp_pockets_4",
+      "tangent_chain": false
+    }
+  },
+  {
+    "command": "solid.combine",
+    "params": {
+      "target": "__tmp_lp_pockets",
+      "tools": [
+        "__ins___tmp_lp_pockets_4"
+      ],
+      "operation": "join",
+      "keep_tools": false
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          20.784609691,
+          12.0,
+          -3.5
+        ],
+        "x_dir": [
+          -0.5,
+          0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          -0.866025404,
+          -0.5,
+          0.0
+        ]
+      },
+      "name": "sk___tmp_lp_pockets_5"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          6.2472233,
+          0.0
+        ],
+        [
+          8.1236116,
+          -3.25
+        ],
+        [
+          13.8763884,
+          -3.25
+        ],
+        [
+          15.7527767,
+          -0.0
+        ],
+        [
+          13.8763884,
+          3.25
+        ],
+        [
+          8.1236116,
+          3.25
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk___tmp_lp_pockets_5",
+      "distance": 4.0,
+      "operation": "new",
+      "direction": "positive",
+      "body_name": "__ins___tmp_lp_pockets_5"
+    }
+  },
+  {
+    "command": "solid.fillet",
+    "params": {
+      "edges": [
+        [
+          17.660998041,
+          17.410254081,
+          -1.5
+        ],
+        [
+          19.537386453,
+          20.660254016,
+          -1.5
+        ],
+        [
+          16.660998053,
+          25.642304867,
+          -1.5
+        ],
+        [
+          12.908221341,
+          25.642304802,
+          -1.5
+        ],
+        [
+          11.031832929,
+          22.392304867,
+          -1.5
+        ],
+        [
+          13.908221329,
+          17.410254016,
+          -1.5
+        ]
+      ],
+      "radius": 1.0,
+      "body": "__ins___tmp_lp_pockets_5",
+      "tangent_chain": false
+    }
+  },
+  {
+    "command": "solid.combine",
+    "params": {
+      "target": "__tmp_lp_pockets",
+      "tools": [
+        "__ins___tmp_lp_pockets_5"
+      ],
+      "operation": "join",
+      "keep_tools": false
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          20.784609691,
+          12.0,
+          -3.5
+        ],
+        "x_dir": [
+          -0.5,
+          0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          -0.866025404,
+          -0.5,
+          0.0
+        ]
+      },
+      "name": "sk___tmp_lp_pockets_6"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -4.7527767,
+          0.0
+        ],
+        [
+          -2.8763884,
+          -3.25
+        ],
+        [
+          2.8763884,
+          -3.25
+        ],
+        [
+          4.7527767,
+          -0.0
+        ],
+        [
+          2.8763884,
+          3.25
+        ],
+        [
+          -2.8763884,
+          3.25
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk___tmp_lp_pockets_6",
+      "distance": 4.0,
+      "operation": "new",
+      "direction": "positive",
+      "body_name": "__ins___tmp_lp_pockets_6"
+    }
+  },
+  {
+    "command": "solid.fillet",
+    "params": {
+      "edges": [
+        [
+          23.160998041,
+          7.883974639,
+          -1.5
+        ],
+        [
+          25.037386453,
+          11.133974574,
+          -1.5
+        ],
+        [
+          22.160998053,
+          16.116025426,
+          -1.5
+        ],
+        [
+          18.408221341,
+          16.116025361,
+          -1.5
+        ],
+        [
+          16.531832929,
+          12.866025426,
+          -1.5
+        ],
+        [
+          19.408221329,
+          7.883974574,
+          -1.5
+        ]
+      ],
+      "radius": 1.0,
+      "body": "__ins___tmp_lp_pockets_6",
+      "tangent_chain": false
+    }
+  },
+  {
+    "command": "solid.combine",
+    "params": {
+      "target": "__tmp_lp_pockets",
+      "tools": [
+        "__ins___tmp_lp_pockets_6"
+      ],
+      "operation": "join",
+      "keep_tools": false
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -20.784609691,
+          12.0,
+          -3.5
+        ],
+        "x_dir": [
+          -0.5,
+          -0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          0.866025404,
+          -0.5,
+          0.0
+        ]
+      },
+      "name": "sk___tmp_lp_pockets_7"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -15.7527767,
+          0.0
+        ],
+        [
+          -13.8763884,
+          -3.25
+        ],
+        [
+          -8.1236116,
+          -3.25
+        ],
+        [
+          -6.2472233,
+          -0.0
+        ],
+        [
+          -8.1236116,
+          3.25
+        ],
+        [
+          -13.8763884,
+          3.25
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk___tmp_lp_pockets_7",
+      "distance": 4.0,
+      "operation": "new",
+      "direction": "positive",
+      "body_name": "__ins___tmp_lp_pockets_7"
+    }
+  },
+  {
+    "command": "solid.fillet",
+    "params": {
+      "edges": [
+        [
+          -12.908221341,
+          25.642304802,
+          -1.5
+        ],
+        [
+          -16.660998053,
+          25.642304867,
+          -1.5
+        ],
+        [
+          -19.537386453,
+          20.660254016,
+          -1.5
+        ],
+        [
+          -17.660998041,
+          17.410254081,
+          -1.5
+        ],
+        [
+          -13.908221329,
+          17.410254016,
+          -1.5
+        ],
+        [
+          -11.031832929,
+          22.392304867,
+          -1.5
+        ]
+      ],
+      "radius": 1.0,
+      "body": "__ins___tmp_lp_pockets_7",
+      "tangent_chain": false
+    }
+  },
+  {
+    "command": "solid.combine",
+    "params": {
+      "target": "__tmp_lp_pockets",
+      "tools": [
+        "__ins___tmp_lp_pockets_7"
+      ],
+      "operation": "join",
+      "keep_tools": false
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -20.784609691,
+          12.0,
+          -3.5
+        ],
+        "x_dir": [
+          -0.5,
+          -0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          0.866025404,
+          -0.5,
+          0.0
+        ]
+      },
+      "name": "sk___tmp_lp_pockets_8"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          6.2472233,
+          0.0
+        ],
+        [
+          8.1236116,
+          -3.25
+        ],
+        [
+          13.8763884,
+          -3.25
+        ],
+        [
+          15.7527767,
+          -0.0
+        ],
+        [
+          13.8763884,
+          3.25
+        ],
+        [
+          8.1236116,
+          3.25
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk___tmp_lp_pockets_8",
+      "distance": 4.0,
+      "operation": "new",
+      "direction": "positive",
+      "body_name": "__ins___tmp_lp_pockets_8"
+    }
+  },
+  {
+    "command": "solid.fillet",
+    "params": {
+      "edges": [
+        [
+          -23.908221341,
+          6.589745919,
+          -1.5
+        ],
+        [
+          -27.660998053,
+          6.589745984,
+          -1.5
+        ],
+        [
+          -30.537386453,
+          1.607695133,
+          -1.5
+        ],
+        [
+          -28.660998041,
+          -1.642304802,
+          -1.5
+        ],
+        [
+          -24.908221329,
+          -1.642304867,
+          -1.5
+        ],
+        [
+          -22.031832929,
+          3.339745984,
+          -1.5
+        ]
+      ],
+      "radius": 1.0,
+      "body": "__ins___tmp_lp_pockets_8",
+      "tangent_chain": false
+    }
+  },
+  {
+    "command": "solid.combine",
+    "params": {
+      "target": "__tmp_lp_pockets",
+      "tools": [
+        "__ins___tmp_lp_pockets_8"
+      ],
+      "operation": "join",
+      "keep_tools": false
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -20.784609691,
+          12.0,
+          -3.5
+        ],
+        "x_dir": [
+          -0.5,
+          -0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          0.866025404,
+          -0.5,
+          0.0
+        ]
+      },
+      "name": "sk___tmp_lp_pockets_9"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -4.7527767,
+          0.0
+        ],
+        [
+          -2.8763884,
+          -3.25
+        ],
+        [
+          2.8763884,
+          -3.25
+        ],
+        [
+          4.7527767,
+          -0.0
+        ],
+        [
+          2.8763884,
+          3.25
+        ],
+        [
+          -2.8763884,
+          3.25
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk___tmp_lp_pockets_9",
+      "distance": 4.0,
+      "operation": "new",
+      "direction": "positive",
+      "body_name": "__ins___tmp_lp_pockets_9"
+    }
+  },
+  {
+    "command": "solid.fillet",
+    "params": {
+      "edges": [
+        [
+          -18.408221341,
+          16.116025361,
+          -1.5
+        ],
+        [
+          -22.160998053,
+          16.116025426,
+          -1.5
+        ],
+        [
+          -25.037386453,
+          11.133974574,
+          -1.5
+        ],
+        [
+          -23.160998041,
+          7.883974639,
+          -1.5
+        ],
+        [
+          -19.408221329,
+          7.883974574,
+          -1.5
+        ],
+        [
+          -16.531832929,
+          12.866025426,
+          -1.5
+        ]
+      ],
+      "radius": 1.0,
+      "body": "__ins___tmp_lp_pockets_9",
+      "tangent_chain": false
+    }
+  },
+  {
+    "command": "solid.combine",
+    "params": {
+      "target": "__tmp_lp_pockets",
+      "tools": [
+        "__ins___tmp_lp_pockets_9"
+      ],
+      "operation": "join",
+      "keep_tools": false
+    }
+  },
+  {
+    "command": "solid.combine",
+    "params": {
+      "target": "lower_plate",
+      "tools": [
+        "__tmp_lp_pockets"
+      ],
+      "operation": "cut",
+      "keep_tools": false
+    }
+  },
+  {
+    "command": "appearance.assign",
+    "params": {
+      "bodies": [
+        "lower_plate"
+      ],
+      "color": "#1f2124",
+      "pbr": {
+        "metallic": 0.0,
+        "roughness": 0.55,
+        "dielectric_ior": 1.5
+      }
+    }
+  }
+]

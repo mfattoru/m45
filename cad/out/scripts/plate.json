@@ -1,0 +1,1315 @@
+[
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "eho",
+      "expression": "22.5",
+      "unit": "mm",
+      "comment": "Effector hole offset"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "pt",
+      "expression": "3.0",
+      "unit": "mm",
+      "comment": "Plate thickness"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "offcenter",
+      "expression": "0.0",
+      "unit": "mm",
+      "comment": "Hotend mount Y offset"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_plate_outer",
+      "offset": 0.0
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -17.5,
+          -21.4378222
+        ],
+        [
+          -17.5,
+          -27.5
+        ],
+        [
+          17.5,
+          -27.5
+        ],
+        [
+          17.5,
+          -21.4378222
+        ],
+        [
+          27.3156986,
+          -4.4365335
+        ],
+        [
+          32.5656986,
+          -1.4054446
+        ],
+        [
+          15.0656986,
+          28.9054446
+        ],
+        [
+          9.8156986,
+          25.8743557
+        ],
+        [
+          -9.8156986,
+          25.8743557
+        ],
+        [
+          -15.0656986,
+          28.9054446
+        ],
+        [
+          -32.5656986,
+          -1.4054446
+        ],
+        [
+          -27.3156986,
+          -4.4365335
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_plate_outer",
+      "distance": 3.0,
+      "operation": "new",
+      "direction": "positive",
+      "body_name": "plate"
+    }
+  },
+  {
+    "command": "solid.fillet",
+    "params": {
+      "edges": [
+        [
+          -17.5,
+          -21.4378222,
+          1.5
+        ],
+        [
+          -17.5,
+          -27.5,
+          1.5
+        ],
+        [
+          17.5,
+          -27.5,
+          1.5
+        ],
+        [
+          17.5,
+          -21.4378222,
+          1.5
+        ],
+        [
+          27.3156986,
+          -4.4365335,
+          1.5
+        ],
+        [
+          32.5656986,
+          -1.4054446,
+          1.5
+        ],
+        [
+          15.0656986,
+          28.9054446,
+          1.5
+        ],
+        [
+          9.8156986,
+          25.8743557,
+          1.5
+        ],
+        [
+          -9.8156986,
+          25.8743557,
+          1.5
+        ],
+        [
+          -15.0656986,
+          28.9054446,
+          1.5
+        ],
+        [
+          -32.5656986,
+          -1.4054446,
+          1.5
+        ],
+        [
+          -27.3156986,
+          -4.4365335,
+          1.5
+        ]
+      ],
+      "radius": 2.0,
+      "body": "plate",
+      "tangent_chain": false
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_plate_holes",
+      "offset": -0.5
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        -12.0,
+        -22.5
+      ],
+      "diameter": 3.1
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        12.0,
+        -22.5
+      ],
+      "diameter": 3.1
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        25.48557158514987,
+        0.8576951545867324
+      ],
+      "diameter": 3.1
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        13.485571585149872,
+        21.64230484541326
+      ],
+      "diameter": 3.1
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        -13.485571585149858,
+        21.64230484541327
+      ],
+      "diameter": 3.1
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        -25.48557158514987,
+        0.8576951545867502
+      ],
+      "diameter": 3.1
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_plate_holes",
+      "distance": 4.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "plate"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          -22.5,
+          -0.5
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_3"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -8.0,
+          -2.0
+        ],
+        [
+          8.0,
+          -2.0
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        8.0,
+        -1.0
+      ],
+      "start": [
+        8.0,
+        -2.0
+      ],
+      "end": [
+        9.0,
+        -1.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          9.0,
+          -1.0
+        ],
+        [
+          9.0,
+          1.0
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        8.0,
+        1.0
+      ],
+      "start": [
+        9.0,
+        1.0
+      ],
+      "end": [
+        8.0,
+        2.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          8.0,
+          2.0
+        ],
+        [
+          -8.0,
+          2.0
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -8.0,
+        1.0
+      ],
+      "start": [
+        -8.0,
+        2.0
+      ],
+      "end": [
+        -9.0,
+        1.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -9.0,
+          1.0
+        ],
+        [
+          -9.0,
+          -1.0
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -8.0,
+        -1.0
+      ],
+      "start": [
+        -9.0,
+        -1.0
+      ],
+      "end": [
+        -8.0,
+        -2.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_3",
+      "distance": 4.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "plate"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          19.485571585,
+          11.25,
+          -0.5
+        ],
+        "x_dir": [
+          -0.5,
+          0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          -0.866025404,
+          -0.5,
+          0.0
+        ]
+      },
+      "name": "sk_4"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -8.0,
+          -2.0
+        ],
+        [
+          8.0,
+          -2.0
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        8.0,
+        -1.0
+      ],
+      "start": [
+        8.0,
+        -2.0
+      ],
+      "end": [
+        9.0,
+        -1.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          9.0,
+          -1.0
+        ],
+        [
+          9.0,
+          1.0
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        8.0,
+        1.0
+      ],
+      "start": [
+        9.0,
+        1.0
+      ],
+      "end": [
+        8.0,
+        2.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          8.0,
+          2.0
+        ],
+        [
+          -8.0,
+          2.0
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -8.0,
+        1.0
+      ],
+      "start": [
+        -8.0,
+        2.0
+      ],
+      "end": [
+        -9.0,
+        1.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -9.0,
+          1.0
+        ],
+        [
+          -9.0,
+          -1.0
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -8.0,
+        -1.0
+      ],
+      "start": [
+        -9.0,
+        -1.0
+      ],
+      "end": [
+        -8.0,
+        -2.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_4",
+      "distance": 4.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "plate"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -19.485571585,
+          11.25,
+          -0.5
+        ],
+        "x_dir": [
+          -0.5,
+          -0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          0.866025404,
+          -0.5,
+          0.0
+        ]
+      },
+      "name": "sk_5"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -8.0,
+          -2.0
+        ],
+        [
+          8.0,
+          -2.0
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        8.0,
+        -1.0
+      ],
+      "start": [
+        8.0,
+        -2.0
+      ],
+      "end": [
+        9.0,
+        -1.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          9.0,
+          -1.0
+        ],
+        [
+          9.0,
+          1.0
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        8.0,
+        1.0
+      ],
+      "start": [
+        9.0,
+        1.0
+      ],
+      "end": [
+        8.0,
+        2.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          8.0,
+          2.0
+        ],
+        [
+          -8.0,
+          2.0
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -8.0,
+        1.0
+      ],
+      "start": [
+        -8.0,
+        2.0
+      ],
+      "end": [
+        -9.0,
+        1.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -9.0,
+          1.0
+        ],
+        [
+          -9.0,
+          -1.0
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -8.0,
+        -1.0
+      ],
+      "start": [
+        -9.0,
+        -1.0
+      ],
+      "end": [
+        -8.0,
+        -2.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_5",
+      "distance": 4.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "plate"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_plate_front_cut",
+      "offset": -0.5
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -8.0,
+          19.0
+        ],
+        [
+          8.0,
+          19.0
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        8.0,
+        20.0
+      ],
+      "start": [
+        8.0,
+        19.0
+      ],
+      "end": [
+        9.0,
+        20.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          9.0,
+          20.0
+        ],
+        [
+          9.0,
+          22.0
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        8.0,
+        22.0
+      ],
+      "start": [
+        9.0,
+        22.0
+      ],
+      "end": [
+        8.0,
+        23.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          8.0,
+          23.0
+        ],
+        [
+          -8.0,
+          23.0
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -8.0,
+        22.0
+      ],
+      "start": [
+        -8.0,
+        23.0
+      ],
+      "end": [
+        -9.0,
+        22.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -9.0,
+          22.0
+        ],
+        [
+          -9.0,
+          20.0
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -8.0,
+        20.0
+      ],
+      "start": [
+        -9.0,
+        20.0
+      ],
+      "end": [
+        -8.0,
+        19.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_plate_front_cut",
+      "distance": 4.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "plate"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_plate_cool_120",
+      "offset": -0.5
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -7.2092922,
+          -16.5131397
+        ],
+        [
+          -17.9054446,
+          2.0131397
+        ],
+        [
+          -23.101597,
+          -6.9868603
+        ],
+        [
+          -17.601597,
+          -16.5131397
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_plate_cool_120",
+      "distance": 4.0,
+      "operation": "new",
+      "direction": "positive",
+      "body_name": "__tmp_plate_cool_120"
+    }
+  },
+  {
+    "command": "solid.fillet",
+    "params": {
+      "edges": [
+        [
+          -7.2092922,
+          -16.5131397,
+          1.5
+        ],
+        [
+          -17.9054446,
+          2.0131397,
+          1.5
+        ],
+        [
+          -23.101597,
+          -6.9868603,
+          1.5
+        ],
+        [
+          -17.601597,
+          -16.5131397,
+          1.5
+        ]
+      ],
+      "radius": 1.0,
+      "body": "__tmp_plate_cool_120",
+      "tangent_chain": false
+    }
+  },
+  {
+    "command": "solid.combine",
+    "params": {
+      "target": "plate",
+      "tools": [
+        "__tmp_plate_cool_120"
+      ],
+      "operation": "cut",
+      "keep_tools": false
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_plate_cool_240",
+      "offset": -0.5
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          17.9054446,
+          2.0131397
+        ],
+        [
+          7.2092922,
+          -16.5131397
+        ],
+        [
+          17.601597,
+          -16.5131397
+        ],
+        [
+          23.101597,
+          -6.9868603
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_plate_cool_240",
+      "distance": 4.0,
+      "operation": "new",
+      "direction": "positive",
+      "body_name": "__tmp_plate_cool_240"
+    }
+  },
+  {
+    "command": "solid.fillet",
+    "params": {
+      "edges": [
+        [
+          17.9054446,
+          2.0131397,
+          1.5
+        ],
+        [
+          7.2092922,
+          -16.5131397,
+          1.5
+        ],
+        [
+          17.601597,
+          -16.5131397,
+          1.5
+        ],
+        [
+          23.101597,
+          -6.9868603,
+          1.5
+        ]
+      ],
+      "radius": 1.0,
+      "body": "__tmp_plate_cool_240",
+      "tangent_chain": false
+    }
+  },
+  {
+    "command": "solid.combine",
+    "params": {
+      "target": "plate",
+      "tools": [
+        "__tmp_plate_cool_240"
+      ],
+      "operation": "cut",
+      "keep_tools": false
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_plate_hotend_cut",
+      "offset": -0.5
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -6.4,
+          -11.696152422706632
+        ],
+        [
+          6.4,
+          -11.696152422706632
+        ],
+        [
+          9.4,
+          -6.5
+        ],
+        [
+          9.4,
+          9.0
+        ],
+        [
+          -9.4,
+          9.0
+        ],
+        [
+          -9.4,
+          -6.5
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_plate_hotend_cut",
+      "distance": 4.0,
+      "operation": "new",
+      "direction": "positive",
+      "body_name": "__tmp_plate_hm"
+    }
+  },
+  {
+    "command": "solid.fillet",
+    "params": {
+      "edges": [
+        [
+          -6.4,
+          -11.696152422706632,
+          1.5
+        ],
+        [
+          6.4,
+          -11.696152422706632,
+          1.5
+        ],
+        [
+          9.4,
+          -6.5,
+          1.5
+        ],
+        [
+          9.4,
+          9.0,
+          1.5
+        ],
+        [
+          -9.4,
+          9.0,
+          1.5
+        ],
+        [
+          -9.4,
+          -6.5,
+          1.5
+        ]
+      ],
+      "radius": 1.0,
+      "body": "__tmp_plate_hm",
+      "tangent_chain": false
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 5.0,
+      "height": 5.0,
+      "base": [
+        -10.5,
+        0.0,
+        -1.0
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "__tmp_plate_hm"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 5.0,
+      "height": 5.0,
+      "base": [
+        10.5,
+        0.0,
+        -1.0
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "__tmp_plate_hm"
+      ]
+    }
+  },
+  {
+    "command": "solid.combine",
+    "params": {
+      "target": "plate",
+      "tools": [
+        "__tmp_plate_hm"
+      ],
+      "operation": "cut",
+      "keep_tools": false
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 2.6,
+      "height": 4.0,
+      "base": [
+        -10.5,
+        0.0,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "plate"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 2.6,
+      "height": 4.0,
+      "base": [
+        10.5,
+        0.0,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "plate"
+      ]
+    }
+  },
+  {
+    "command": "appearance.assign",
+    "params": {
+      "bodies": [
+        "plate"
+      ],
+      "color": "#1f2124",
+      "pbr": {
+        "metallic": 0.0,
+        "roughness": 0.55,
+        "dielectric_ior": 1.5
+      }
+    }
+  }
+]

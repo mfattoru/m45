@@ -1,0 +1,223 @@
+[
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "ball_d",
+      "expression": "9.524999999999999",
+      "unit": "mm",
+      "comment": "3/8 inch precision ball diameter"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "span",
+      "expression": "50.0",
+      "unit": "mm",
+      "comment": "Center-to-center ball distance"
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 34.3,
+      "width": 16.0,
+      "height": 7.1,
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "operation": "new",
+      "body_name": "barbell"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 11.0,
+      "height": 100.0,
+      "base": [
+        -50.0,
+        0.0,
+        0.0
+      ],
+      "axis": "X",
+      "operation": "intersect",
+      "targets": [
+        "barbell"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 100.0,
+      "width": 100.0,
+      "height": 100.0,
+      "corner": [
+        -50.0,
+        -103.95,
+        -102.15
+      ],
+      "operation": "cut",
+      "targets": [
+        "barbell"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 4.75,
+      "height": 10.0,
+      "base": [
+        -17.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "operation": "join",
+      "targets": [
+        "barbell"
+      ]
+    }
+  },
+  {
+    "command": "solid.sphere",
+    "params": {
+      "diameter": 9.524999999999999,
+      "center": [
+        -25.0,
+        0.0,
+        0.0
+      ],
+      "operation": "join",
+      "targets": [
+        "barbell"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 4.75,
+      "height": 10.0,
+      "base": [
+        17.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "operation": "join",
+      "targets": [
+        "barbell"
+      ]
+    }
+  },
+  {
+    "command": "solid.sphere",
+    "params": {
+      "diameter": 9.524999999999999,
+      "center": [
+        25.0,
+        0.0,
+        0.0
+      ],
+      "operation": "join",
+      "targets": [
+        "barbell"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.5,
+      "height": 100.0,
+      "base": [
+        -12.0,
+        0.0,
+        -50.0
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "barbell"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 6.31,
+      "height": 100.0,
+      "base": [
+        -12.0,
+        0.0,
+        -1.445
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "barbell"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.5,
+      "height": 100.0,
+      "base": [
+        12.0,
+        0.0,
+        -50.0
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "barbell"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 6.31,
+      "height": 100.0,
+      "base": [
+        12.0,
+        0.0,
+        -1.445
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "barbell"
+      ]
+    }
+  },
+  {
+    "command": "appearance.assign",
+    "params": {
+      "bodies": [
+        "barbell"
+      ],
+      "color": "#d4d8dc",
+      "pbr": {
+        "metallic": 0.92,
+        "roughness": 0.18,
+        "dielectric_ior": 1.5
+      }
+    }
+  }
+]

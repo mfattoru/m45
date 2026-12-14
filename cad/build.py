@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""Build all M45 SolidCraft CAD designs (.sc, .step, .stl, snapshots)."""
+
+from __future__ import annotations
+
+import argparse
+import importlib
+import sys
+from pathlib import Path
+from typing import Callable
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from cad.solidcraft.common import run_solidcraft, snapshot_solidcraft  # noqa: E402
+
+OUT_DIR = REPO_ROOT / "cad" / "out"
+
+PART_SPECS: dict[str, tuple[str, str, dict]] = {
+    "belt_cover": ("cad.solidcraft.belt_cover", "build", {}),
+    "barbell": ("cad.solidcraft.barbell", "build", {}),
+    "plate": ("cad.solidcraft.plate", "build", {}),
+    "lower_plate": ("cad.solidcraft.lower_plate", "build_lower_plate", {}),
+    "lower_plate_insert": ("cad.solidcraft.lower_plate", "build_lower_plate_insert", {}),
+    "tension_tool": ("cad.solidcraft.tension_tool", "build", {}),
+    "carriage": ("cad.solidcraft.carriage", "build", {}),
+    "motor_mount_upper": ("cad.solidcraft.motor_mount_upper", "build", {}),
+    "motor_mount_lower": ("cad.solidcraft.motor_mount_lower", "build", {}),
+    "vertex_lower": ("cad.solidcraft.vertex", "build", {"position": "lower"}),
+    "vertex_upper": ("cad.solidcraft.vertex", "build", {"position": "upper"}),
+    "vertex_accent_inlay": ("cad.solidcraft.vertex_accent_inlay", "build", {}),
+    "skirt": ("cad.solidcraft.skirt", "build", {}),
+    "kinematic_bed_mount": ("cad.solidcraft.kinematic_bed_mount", "build", {}),
+    "rod_end": ("cad.solidcraft.rod_end", "build", {}),
+    "bed_corner_cover": ("cad.solidcraft.bed_corner_cover", "build", {}),
+    "bed_corner_cover_left": ("cad.solidcraft.bed_corner_cover", "build", {"with_purge_station": True}),
+    "purge_bucket": ("cad.solidcraft.purge_bucket", "build", {}),
+    "m45_assembly": ("cad.solidcraft.assembly", "build", {}),
+}
+
+
+def build_part(name: str, with_stl: bool = True, with_snapshot: bool = False) -> Path:
+    if name not in PART_SPECS:
+        raise KeyError(f"Unknown part {name!r}; available: {', '.join(PART_SPECS)}")
+
+    mod_name, fn_name, kwargs = PART_SPECS[name]
+    mod = importlib.import_module(mod_name)
+    steps = getattr(mod, fn_name)(**kwargs)
+    script_path = OUT_DIR / "scripts" / f"{name}.json"
+    sc_path = OUT_DIR / "sc" / f"{name}.sc"
+    step_path = OUT_DIR / "step" / f"{name}.step"
+    stl_path = (OUT_DIR / "stl" / f"{name}.stl") if (with_stl and name != "m45_assembly") else None
+
+    run_solidcraft(
+        steps,
+        save_sc=sc_path,
+        export_step=step_path,
+        export_stl=stl_path,
+        script_out=script_path,
+    )
+    if with_snapshot:
+        snapshot_solidcraft(sc_path, OUT_DIR / "snapshots" / f"{name}.png")
+    return sc_path
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Build M45 SolidCraft CAD parts.")
+    parser.add_argument("--part", action="append", help="Part name to build (repeatable)")
+    parser.add_argument("--all", action="store_true", help="Build all parts + assembly")
+    parser.add_argument("--no-stl", action="store_true", help="Skip STL export")
+    parser.add_argument("--snapshots", action="store_true", help="Render PNG snapshots")
+    args = parser.parse_args()
+
+    targets = list(PART_SPECS.keys()) if (args.all or not args.part) else args.part
+    for name in targets:
+        print(f"Building {name}...", flush=True)
+        sc = build_part(name, with_stl=not args.no_stl, with_snapshot=args.snapshots)
+        print(f"  -> {sc.relative_to(REPO_ROOT)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

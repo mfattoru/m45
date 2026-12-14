@@ -1,0 +1,843 @@
+[
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "sl",
+      "expression": "270.0",
+      "unit": "mm",
+      "comment": "Horizontal 2040 beam length"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "thickness",
+      "expression": "3.0",
+      "unit": "mm",
+      "comment": "Cover plate thickness"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "r_inner",
+      "expression": "128.0",
+      "unit": "mm",
+      "comment": "Inner arc radius tucked under bed rim"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "screw_d",
+      "expression": "5.3",
+      "unit": "mm",
+      "comment": "M5 mounting hole diameter"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "lip_height",
+      "expression": "22.5",
+      "unit": "mm",
+      "comment": "Sloped bed shroud crest height"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "bed_gap",
+      "expression": "3.0",
+      "unit": "mm",
+      "comment": "Radial thermal air gap from r=135 mm heated bed"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_bed_corner_cover"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -57.014317,
+          169.436327
+        ],
+        [
+          57.014317,
+          169.436327
+        ],
+        [
+          102.97882,
+          89.823474
+        ],
+        [
+          95.336094,
+          85.410943
+        ],
+        [
+          90.041301,
+          90.975623
+        ],
+        [
+          84.422261,
+          96.212691
+        ],
+        [
+          78.499207,
+          101.103286
+        ],
+        [
+          72.29347,
+          105.629798
+        ],
+        [
+          65.827396,
+          109.775926
+        ],
+        [
+          59.124271,
+          113.526739
+        ],
+        [
+          52.208233,
+          116.868731
+        ],
+        [
+          45.104188,
+          119.789867
+        ],
+        [
+          37.837718,
+          122.279627
+        ],
+        [
+          30.434991,
+          124.329045
+        ],
+        [
+          22.922664,
+          125.930741
+        ],
+        [
+          15.32779,
+          127.078947
+        ],
+        [
+          7.677719,
+          127.769529
+        ],
+        [
+          0.0,
+          128.0
+        ],
+        [
+          -7.677719,
+          127.769529
+        ],
+        [
+          -15.32779,
+          127.078947
+        ],
+        [
+          -22.922664,
+          125.930741
+        ],
+        [
+          -30.434991,
+          124.329045
+        ],
+        [
+          -37.837718,
+          122.279627
+        ],
+        [
+          -45.104188,
+          119.789867
+        ],
+        [
+          -52.208233,
+          116.868731
+        ],
+        [
+          -59.124271,
+          113.526739
+        ],
+        [
+          -65.827396,
+          109.775926
+        ],
+        [
+          -72.29347,
+          105.629798
+        ],
+        [
+          -78.499207,
+          101.103286
+        ],
+        [
+          -84.422261,
+          96.212691
+        ],
+        [
+          -90.041301,
+          90.975623
+        ],
+        [
+          -95.336094,
+          85.410943
+        ],
+        [
+          -102.97882,
+          89.823474
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_bed_corner_cover",
+      "distance": 3.0,
+      "operation": "new",
+      "direction": "positive",
+      "body_name": "bed_corner_cover_left"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "x_dir": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_rear_bevel"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          166.43632726513775,
+          -1.0
+        ],
+        [
+          179.43632726513775,
+          -1.0
+        ],
+        [
+          179.43632726513775,
+          4.0
+        ],
+        [
+          169.43632726513775,
+          3.0
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_rear_bevel",
+      "distance": 220.0,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "bed_corner_cover_left"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -116.12881982,
+          67.047005384,
+          3.0
+        ],
+        "x_dir": [
+          0.5,
+          0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          -0.612372436,
+          0.353553391,
+          0.707106781
+        ]
+      },
+      "name": "sk_3"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        110.0,
+        0.7071067811865476
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_3",
+      "distance": 1.4142135623730951,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "bed_corner_cover_left"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          116.12881982,
+          67.047005384,
+          3.0
+        ],
+        "x_dir": [
+          0.5,
+          -0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          0.612372436,
+          0.353553391,
+          0.707106781
+        ]
+      },
+      "name": "sk_4"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        110.0,
+        0.7071067811865476
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_4",
+      "distance": 1.4142135623730951,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "bed_corner_cover_left"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "x_dir": [
+          0.64278761,
+          0.766044443,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_slope_profile"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          138.0,
+          0.0
+        ],
+        [
+          162.0,
+          0.0
+        ],
+        [
+          162.0,
+          3.0
+        ],
+        [
+          141.0,
+          22.5
+        ],
+        [
+          138.0,
+          22.5
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.revolve",
+    "params": {
+      "sketch": "sk_slope_profile",
+      "axis": "Z",
+      "angle": -80.0,
+      "operation": "new",
+      "body_name": "__slope_rev"
+    }
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_bed_corner_cover",
+      "distance": 24.5,
+      "operation": "new",
+      "direction": "positive",
+      "body_name": "__deck_clip"
+    }
+  },
+  {
+    "command": "solid.combine",
+    "params": {
+      "target": "__slope_rev",
+      "tools": [
+        "__deck_clip"
+      ],
+      "operation": "intersect",
+      "keep_tools": false
+    }
+  },
+  {
+    "command": "solid.combine",
+    "params": {
+      "target": "bed_corner_cover_left",
+      "tools": [
+        "__slope_rev"
+      ],
+      "operation": "join",
+      "keep_tools": false
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_brush_housing"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -29.596188,
+          145.888538
+        ],
+        [
+          -68.810074,
+          132.002173
+        ],
+        [
+          -64.871153,
+          120.879004
+        ],
+        [
+          -25.657267,
+          134.765369
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_brush_housing",
+      "distance": 21.5,
+      "operation": "join",
+      "direction": "positive",
+      "targets": [
+        "bed_corner_cover_left"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_brush_pocket",
+      "offset": 19.3
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -30.813857,
+          143.335642
+        ],
+        [
+          -66.257177,
+          130.784504
+        ],
+        [
+          -63.4532,
+          122.866315
+        ],
+        [
+          -28.00988,
+          135.417453
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_brush_pocket",
+      "distance": 24.5,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "bed_corner_cover_left"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_bucket_plinth"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -38.427951,
+          165.436327
+        ],
+        [
+          -57.014317,
+          165.436327
+        ],
+        [
+          -69.165537,
+          144.389797
+        ],
+        [
+          -65.428321,
+          133.836224
+        ],
+        [
+          -31.493227,
+          145.853271
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_bucket_plinth",
+      "distance": 4.0,
+      "operation": "join",
+      "direction": "positive",
+      "targets": [
+        "bed_corner_cover_left"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_bucket_bay",
+      "offset": 4.0
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -38.145259,
+          165.836327
+        ],
+        [
+          -57.245257,
+          165.836327
+        ],
+        [
+          -69.604148,
+          144.4301
+        ],
+        [
+          -65.671855,
+          133.325645
+        ],
+        [
+          -30.982648,
+          145.609737
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_bucket_bay",
+      "distance": 24.5,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "bed_corner_cover_left"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 6.15,
+      "height": 3.2,
+      "base": [
+        -42.922483,
+        148.171051,
+        0.9
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "bed_corner_cover_left"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 2.0,
+      "height": 6.0,
+      "base": [
+        -42.922483,
+        148.171051,
+        -1.0
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "bed_corner_cover_left"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 6.15,
+      "height": 3.2,
+      "base": [
+        -58.004747,
+        142.830142,
+        0.9
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "bed_corner_cover_left"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 2.0,
+      "height": 6.0,
+      "base": [
+        -58.004747,
+        142.830142,
+        -1.0
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "bed_corner_cover_left"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 5.3,
+      "height": 5.0,
+      "base": [
+        -73.20061658979718,
+        125.4008344562721,
+        -1.0
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "bed_corner_cover_left"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 10.0,
+      "height": 24.5,
+      "base": [
+        -73.20061658979718,
+        125.4008344562721,
+        3.0
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "bed_corner_cover_left"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 5.3,
+      "height": 5.0,
+      "base": [
+        73.20061658979718,
+        125.4008344562721,
+        -1.0
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "bed_corner_cover_left"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 10.0,
+      "height": 24.5,
+      "base": [
+        73.20061658979718,
+        125.4008344562721,
+        3.0
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "bed_corner_cover_left"
+      ]
+    }
+  },
+  {
+    "command": "appearance.assign",
+    "params": {
+      "bodies": [
+        "bed_corner_cover_left"
+      ],
+      "color": "#1f2124",
+      "pbr": {
+        "metallic": 0.0,
+        "roughness": 0.55,
+        "dielectric_ior": 1.5
+      }
+    }
+  }
+]

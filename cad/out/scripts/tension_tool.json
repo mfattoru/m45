@@ -1,0 +1,355 @@
+[
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "pusher_c_profile"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -2.4660881460051907,
+          -10.438684649451979
+        ],
+        [
+          13.5,
+          -3.0
+        ],
+        [
+          13.5,
+          13.5
+        ],
+        [
+          -3.0,
+          13.5
+        ],
+        [
+          -10.438684649451979,
+          -2.46608814600519
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -5.0,
+        -5.0
+      ],
+      "start": [
+        -10.438684649451979,
+        -2.46608814600519
+      ],
+      "end": [
+        -2.4660881460051907,
+        -10.438684649451979
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "pusher_c_profile",
+      "distance": 20.0,
+      "operation": "new",
+      "direction": "symmetric",
+      "body_name": "tension_tool"
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 24.0,
+      "width": 24.0,
+      "height": 30.0,
+      "corner": [
+        0.0,
+        0.0,
+        -15.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "tension_tool"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          41.365746699,
+          -29.344931419,
+          -50.0
+        ],
+        "x_dir": [
+          0.707106781,
+          0.707106781,
+          0.0
+        ],
+        "y_dir": [
+          -0.707106781,
+          0.707106781,
+          0.0
+        ]
+      },
+      "name": "sk_2"
+    }
+  },
+  {
+    "command": "sketch.rectangle.two_point",
+    "params": {
+      "p0": [
+        0.0,
+        0.0
+      ],
+      "p1": [
+        100.0,
+        100.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_2",
+      "distance": 100.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "tension_tool"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 5.6,
+      "height": 50.0,
+      "base": [
+        10.0,
+        -2.4,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        -50.0,
+        0.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "tension_tool"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.3,
+      "height": 100.0,
+      "base": [
+        10.0,
+        47.6,
+        -0.0
+      ],
+      "axis": [
+        0.0,
+        -50.0,
+        0.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "tension_tool"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 5.6,
+      "height": 50.0,
+      "base": [
+        -2.4,
+        10.0,
+        0.0
+      ],
+      "axis": [
+        -50.0,
+        0.0,
+        0.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "tension_tool"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.3,
+      "height": 100.0,
+      "base": [
+        47.6,
+        10.0,
+        -0.0
+      ],
+      "axis": [
+        -50.0,
+        0.0,
+        0.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "tension_tool"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 10.5,
+      "height": 50.0,
+      "base": [
+        -5.0,
+        -5.0,
+        1.0
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "tension_tool"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 5.2,
+      "height": 100.0,
+      "base": [
+        -5.0,
+        -5.0,
+        -50.0
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "tension_tool"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "pusher_c_hex",
+      "offset": -14.0
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -1.7544260999999999,
+          -1.7544260999999999
+        ],
+        [
+          -6.1879625,
+          -0.5664635999999996
+        ],
+        [
+          -9.433536400000001,
+          -3.8120374999999997
+        ],
+        [
+          -8.2455739,
+          -8.2455739
+        ],
+        [
+          -3.8120374999999997,
+          -9.433536400000001
+        ],
+        [
+          -0.5664635999999996,
+          -6.1879625
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "pusher_c_hex",
+      "distance": 8.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "tension_tool"
+      ]
+    }
+  },
+  {
+    "command": "solid.move",
+    "params": {
+      "bodies": [
+        "tension_tool"
+      ],
+      "matrix": [
+        -0.707106781,
+        0.707106781,
+        0.0,
+        0.0,
+        -0.0,
+        -0.0,
+        -1.0,
+        0.0,
+        -0.707106781,
+        -0.707106781,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "copy": false
+    }
+  },
+  {
+    "command": "appearance.assign",
+    "params": {
+      "bodies": [
+        "tension_tool"
+      ],
+      "color": "#22b14c",
+      "pbr": {
+        "metallic": 0.0,
+        "roughness": 0.45,
+        "dielectric_ior": 1.5
+      }
+    }
+  }
+]

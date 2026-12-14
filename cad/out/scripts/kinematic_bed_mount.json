@@ -1,0 +1,501 @@
+[
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "pin_d",
+      "expression": "3.0",
+      "unit": "mm",
+      "comment": "Steel dowel pin diameter"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "pin_len",
+      "expression": "20.0",
+      "unit": "mm",
+      "comment": "Steel dowel pin length"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "pin_spacing",
+      "expression": "5.5",
+      "unit": "mm",
+      "comment": "Center-to-center dowel pin spacing"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "screw_d",
+      "expression": "5.3",
+      "unit": "mm",
+      "comment": "Mounting screw clearance diameter"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "cbore_d",
+      "expression": "10.2",
+      "unit": "mm",
+      "comment": "Mounting screw counterbore diameter"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "height",
+      "expression": "10.0",
+      "unit": "mm",
+      "comment": "Block height"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "magnet_d",
+      "expression": "8.0",
+      "unit": "mm",
+      "comment": "Embedded retention magnet diameter"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "magnet_h",
+      "expression": "3.0",
+      "unit": "mm",
+      "comment": "Embedded retention magnet height"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_kbm_outer"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -22.0,
+          -10.0
+        ],
+        [
+          22.0,
+          -10.0
+        ],
+        [
+          26.0,
+          -6.0
+        ],
+        [
+          26.0,
+          6.0
+        ],
+        [
+          22.0,
+          10.0
+        ],
+        [
+          10.0,
+          10.0
+        ],
+        [
+          10.0,
+          13.0
+        ],
+        [
+          -10.0,
+          13.0
+        ],
+        [
+          -10.0,
+          10.0
+        ],
+        [
+          -22.0,
+          10.0
+        ],
+        [
+          -26.0,
+          6.0
+        ],
+        [
+          -26.0,
+          -6.0
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_kbm_outer",
+      "distance": 10.0,
+      "operation": "new",
+      "direction": "positive",
+      "body_name": "kinematic_bed_mount"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 5.3,
+      "height": 12.0,
+      "base": [
+        -18.0,
+        0.0,
+        -1.0
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "kinematic_bed_mount"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 10.2,
+      "height": 6.5,
+      "base": [
+        -18.0,
+        0.0,
+        4.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "kinematic_bed_mount"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 5.3,
+      "height": 12.0,
+      "base": [
+        18.0,
+        0.0,
+        -1.0
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "kinematic_bed_mount"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 10.2,
+      "height": 6.5,
+      "base": [
+        18.0,
+        0.0,
+        4.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "kinematic_bed_mount"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 13.0,
+      "width": 17.5,
+      "height": 5.0,
+      "corner": [
+        -6.5,
+        -7.5,
+        6.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "kinematic_bed_mount"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 3.0,
+      "width": 17.5,
+      "height": 2.0,
+      "corner": [
+        -1.5,
+        -7.5,
+        4.5
+      ],
+      "operation": "cut",
+      "targets": [
+        "kinematic_bed_mount"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.1,
+      "height": 21.5,
+      "base": [
+        -2.75,
+        -11.0,
+        7.5
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "kinematic_bed_mount"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.1,
+      "height": 21.5,
+      "base": [
+        2.75,
+        -11.0,
+        7.5
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "kinematic_bed_mount"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 8.15,
+      "height": 4.0,
+      "base": [
+        0.0,
+        1.1,
+        2.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "kinematic_bed_mount"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 2.5,
+      "height": 10.0,
+      "base": [
+        0.0,
+        1.1,
+        -1.0
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "kinematic_bed_mount"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          -10.0,
+          10.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.707106781,
+          0.707106781
+        ]
+      },
+      "name": "sk_2"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        30.0,
+        0.848528137423857
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_2",
+      "distance": 1.697056274847714,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "kinematic_bed_mount"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -26.0,
+          0.0,
+          10.0
+        ],
+        "x_dir": [
+          0.707106781,
+          0.0,
+          -0.707106781
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_3"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        0.848528137423857,
+        12.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_3",
+      "distance": 1.697056274847714,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "kinematic_bed_mount"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          26.0,
+          0.0,
+          10.0
+        ],
+        "x_dir": [
+          0.707106781,
+          0.0,
+          -0.707106781
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_4"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        0.848528137423857,
+        12.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_4",
+      "distance": 1.697056274847714,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "kinematic_bed_mount"
+      ]
+    }
+  },
+  {
+    "command": "appearance.assign",
+    "params": {
+      "bodies": [
+        "kinematic_bed_mount"
+      ],
+      "color": "#22b14c",
+      "pbr": {
+        "metallic": 0.0,
+        "roughness": 0.45,
+        "dielectric_ior": 1.5
+      }
+    }
+  }
+]

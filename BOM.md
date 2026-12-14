@@ -7,33 +7,33 @@ files. It may still contain known or unknown omissions. In particular,
 the electronics/wiring is not covered, and general-purpose fastners
 have not been counted.
 
-This version of the BOM still uses the original 550 mm vertical
-extrusion length. A future version may switch to 600 mm which will
-require +100 mm adjustments to belt lengths and +50 mm adjustments to
-CPAP hose lengths.
+This version of the BOM reflects the updated 600 mm vertical /
+270 mm horizontal frame with the 270 mm bed (`bed final v1.1.step`)
+and 300 mm center-to-center diagonal arms.
 
 
 ### Frame
 
-- 550 mm 2040 T slot extrusions, ends M5-tapped (3)
-- 250 mm 2040 T slot extrusions (6)
+- 600 mm 2040 T slot extrusions, ends M5-tapped (3)
+- 270 mm 2040 T slot extrusions (6)
 
 ### Motion system
 
-- 450 mm MGN12C rails (3)
-- GT2 belts, 6mm (3 pieces, 1100 mm each)
-- 16T GT2 pulleys for 6mm belt (6)
-- 20T GT2 toothed idler for 6mm belt (3)
-- 42-34 0.8A NEMA17 stepper motors (6)
-- 695ZZ (5x13x4) bearings (3)
-- MF148ZZ (8x14x4) flanged bearings (3)
+- 500 mm MGN12C rails (3)
+- GT2 belts, 9mm (3 pieces, 1200 mm each)
+- 16T GT2 pulleys for 9mm belt (6)
+- 20T GT2 toothed idler for 9mm belt (3)
+- 42-34 0.8A NEMA17 stepper motors, 24 mm shaft (6)
+- 695ZZ (5x13x4) bearings (6) (3 upper + 3 lower double-shear; replaces MF148ZZ)
 - Optical endstops (3) ("RAMPS 1.4" module, 33.12x10.13 mm board, 19 mm M3 hole spacing)
 - SeeMeCNC aluminum delta joint barbells (6, sold as a set)
 - Extension springs - 0.8 mm wire diameter, 6 mm OD, 25 mm length (6)
-- 246 mm carbon fiber tubes, 6 mm OD, 4 mm ID (6)
+- 280 mm carbon fiber tubes, 6 mm OD, 4 mm ID (6) (for 300 mm center-to-center arm length with `ballcupend.scad` `ao=10`)
+- Printed delta arm ball-cup rod ends (12)
 
 ### Effector
 
+- 3 mm CNC aluminum effector top & lower plates (2)
 - Delta 5V 2510 fan (1)
 - VolcoMosq hotend (1)
 
@@ -41,13 +41,15 @@ CPAP hose lengths.
 
 - WS9290 CPAP blower with controller board (1)
 - 19mm ID CPAP hose (1)
-- 15mm ID CPAP hose (2, 500 mm each)
+- 15mm ID CPAP hose (2, 550 mm each)
 
 ### Bed
 
-- Borosilicate glass bed, 250 mm diameter, 4 mm thickness (1)
-- Round kapton heater, 24v, 240-250 mm diameter (1)
-- Adhesive magnetic sheet and spring steel plate, 250 mm diameter (1)
+- 270 mm diameter, 8 mm thickness bed (bed final v1.1) (1)
+- 3 mm × 20 mm steel dowel pins for kinematic bed mounts (6)
+- M3 DIN 1587 acorn/dome nuts for kinematic bed mounts (3)
+- Round kapton heater, 24v, 260-270 mm diameter (1)
+- Adhesive magnetic sheet and spring steel plate, 270 mm diameter (1)
 
 ### General fastners (copious quantities)
 
@@ -68,7 +70,7 @@ CPAP hose lengths.
 - 14mm M3 screws (effector barbells) (6)
 - 20mm M3 socket head screws (lower motor mounts) (9)
 - 6mm M2.5 button head screws (VolcoMosq to effector plate) (2)
-- 12mm M2.5 button head screws (carriage belt coupling) (21)
+- 16mm M2.5 button head screws (carriage belt coupling) (21)
 - 16mm M2.5 button head screws (hotend fan and frame) (4)
 
 ### Extruder

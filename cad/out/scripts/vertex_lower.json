@@ -1,0 +1,6873 @@
+[
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "sc",
+      "expression": "0.025",
+      "unit": "mm",
+      "comment": "Side clearance for extrusion slots"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "cc",
+      "expression": "0.6",
+      "unit": "mm",
+      "comment": "Corner clearance for extrusion slots"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "hd1",
+      "expression": "5.3",
+      "unit": "mm",
+      "comment": "Screw hole diameter"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "hd2",
+      "expression": "10.6",
+      "unit": "mm",
+      "comment": "Washer/head counterbore diameter"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "belt_width",
+      "expression": "9",
+      "unit": "mm",
+      "comment": "Belt width"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_vertex_block",
+      "offset": -5.0
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          70.0,
+          -40.414519
+        ],
+        [
+          70.0,
+          -30.60254
+        ],
+        [
+          37.497423,
+          25.693575
+        ],
+        [
+          30.038476,
+          30.0
+        ],
+        [
+          -30.038476,
+          30.0
+        ],
+        [
+          -37.497423,
+          25.693575
+        ],
+        [
+          -70.0,
+          -30.60254
+        ],
+        [
+          -70.0,
+          -40.414519
+        ],
+        [
+          -46.469256,
+          -54.0
+        ],
+        [
+          46.469256,
+          -54.0
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_vertex_block",
+      "distance": 50.0,
+      "operation": "new",
+      "direction": "positive",
+      "body_name": "vertex_lower"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          0.0,
+          -0.025
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_2"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        10.025,
+        20.025
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_2",
+      "distance": 45.05,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -10.0,
+          -20.0,
+          22.5
+        ],
+        "x_dir": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      },
+      "name": "sk_3"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.424264,
+          0.424264
+        ],
+        [
+          -1.159111,
+          0.0
+        ],
+        [
+          -1.583375,
+          -1.583375
+        ],
+        [
+          0.0,
+          -1.159111
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_3",
+      "distance": 46.2,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -10.0,
+          20.0,
+          22.5
+        ],
+        "x_dir": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_4"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.424264,
+          0.424264
+        ],
+        [
+          -1.159111,
+          0.0
+        ],
+        [
+          -1.583375,
+          -1.583375
+        ],
+        [
+          0.0,
+          -1.159111
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_4",
+      "distance": 46.2,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          10.0,
+          -20.0,
+          22.5
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      },
+      "name": "sk_5"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.424264,
+          0.424264
+        ],
+        [
+          -1.159111,
+          0.0
+        ],
+        [
+          -1.583375,
+          -1.583375
+        ],
+        [
+          0.0,
+          -1.159111
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_5",
+      "distance": 46.2,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          10.0,
+          20.0,
+          22.5
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_6"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.424264,
+          0.424264
+        ],
+        [
+          -1.159111,
+          0.0
+        ],
+        [
+          -1.583375,
+          -1.583375
+        ],
+        [
+          0.0,
+          -1.159111
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_6",
+      "distance": 46.2,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -10.0,
+          0.0,
+          0.0
+        ],
+        "x_dir": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "name": "sk_7"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.424264,
+          0.424264
+        ],
+        [
+          -1.159111,
+          0.0
+        ],
+        [
+          -1.583375,
+          -1.583375
+        ],
+        [
+          0.0,
+          -1.159111
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_7",
+      "distance": 41.2,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -10.0,
+          0.0,
+          45.0
+        ],
+        "x_dir": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_8"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.424264,
+          0.424264
+        ],
+        [
+          -1.159111,
+          0.0
+        ],
+        [
+          -1.583375,
+          -1.583375
+        ],
+        [
+          0.0,
+          -1.159111
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_8",
+      "distance": 41.2,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          10.0,
+          0.0,
+          0.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "name": "sk_9"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.424264,
+          0.424264
+        ],
+        [
+          -1.159111,
+          0.0
+        ],
+        [
+          -1.583375,
+          -1.583375
+        ],
+        [
+          0.0,
+          -1.159111
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_9",
+      "distance": 41.2,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          10.0,
+          0.0,
+          45.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_10"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.424264,
+          0.424264
+        ],
+        [
+          -1.159111,
+          0.0
+        ],
+        [
+          -1.583375,
+          -1.583375
+        ],
+        [
+          0.0,
+          -1.159111
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_10",
+      "distance": 41.2,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          -20.0,
+          0.0
+        ],
+        "x_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "y_dir": [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      },
+      "name": "sk_11"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.424264,
+          0.424264
+        ],
+        [
+          -1.159111,
+          0.0
+        ],
+        [
+          -1.583375,
+          -1.583375
+        ],
+        [
+          0.0,
+          -1.159111
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_11",
+      "distance": 21.2,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          -20.0,
+          45.0
+        ],
+        "x_dir": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "y_dir": [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      },
+      "name": "sk_12"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.424264,
+          0.424264
+        ],
+        [
+          -1.159111,
+          0.0
+        ],
+        [
+          -1.583375,
+          -1.583375
+        ],
+        [
+          0.0,
+          -1.159111
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_12",
+      "distance": 21.2,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          20.0,
+          0.0
+        ],
+        "x_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_13"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.424264,
+          0.424264
+        ],
+        [
+          -1.159111,
+          0.0
+        ],
+        [
+          -1.583375,
+          -1.583375
+        ],
+        [
+          0.0,
+          -1.159111
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_13",
+      "distance": 21.2,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          20.0,
+          45.0
+        ],
+        "x_dir": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_14"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.424264,
+          0.424264
+        ],
+        [
+          -1.159111,
+          0.0
+        ],
+        [
+          -1.583375,
+          -1.583375
+        ],
+        [
+          0.0,
+          -1.159111
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_14",
+      "distance": 21.2,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 20.0,
+      "width": 40.0,
+      "height": 50.0,
+      "center": [
+        0.0,
+        0.0,
+        25.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          -10.0,
+          10.0
+        ],
+        "x_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_15"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -2.65,
+          0.0
+        ],
+        [
+          -2.65,
+          -2.65
+        ],
+        [
+          0.0,
+          -2.65
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        0.0,
+        -2.65
+      ],
+      "end": [
+        -2.65,
+        0.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_15",
+      "distance": 200.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          14.0,
+          -10.0,
+          10.0
+        ],
+        "x_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_16"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -5.3,
+          0.0
+        ],
+        [
+          -5.3,
+          -5.3
+        ],
+        [
+          0.0,
+          -5.3
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        0.0,
+        -5.3
+      ],
+      "end": [
+        -5.3,
+        0.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_16",
+      "distance": 200.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          -10.0,
+          10.0
+        ],
+        "x_dir": [
+          -0.0,
+          0.0,
+          -1.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_17"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -2.65,
+          0.0
+        ],
+        [
+          -2.65,
+          -2.65
+        ],
+        [
+          0.0,
+          -2.65
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        0.0,
+        -2.65
+      ],
+      "end": [
+        -2.65,
+        0.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_17",
+      "distance": 200.0,
+      "operation": "cut",
+      "direction": "negative",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -14.0,
+          -10.0,
+          10.0
+        ],
+        "x_dir": [
+          -0.0,
+          0.0,
+          -1.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_18"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -5.3,
+          0.0
+        ],
+        [
+          -5.3,
+          -5.3
+        ],
+        [
+          0.0,
+          -5.3
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        0.0,
+        -5.3
+      ],
+      "end": [
+        -5.3,
+        0.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_18",
+      "distance": 200.0,
+      "operation": "cut",
+      "direction": "negative",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          -10.0,
+          30.0
+        ],
+        "x_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_19"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -2.65,
+          0.0
+        ],
+        [
+          -2.65,
+          -2.65
+        ],
+        [
+          0.0,
+          -2.65
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        0.0,
+        -2.65
+      ],
+      "end": [
+        -2.65,
+        0.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_19",
+      "distance": 200.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          14.0,
+          -10.0,
+          30.0
+        ],
+        "x_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_20"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -5.3,
+          0.0
+        ],
+        [
+          -5.3,
+          -5.3
+        ],
+        [
+          0.0,
+          -5.3
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        0.0,
+        -5.3
+      ],
+      "end": [
+        -5.3,
+        0.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_20",
+      "distance": 200.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          -10.0,
+          30.0
+        ],
+        "x_dir": [
+          -0.0,
+          0.0,
+          -1.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_21"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -2.65,
+          0.0
+        ],
+        [
+          -2.65,
+          -2.65
+        ],
+        [
+          0.0,
+          -2.65
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        0.0,
+        -2.65
+      ],
+      "end": [
+        -2.65,
+        0.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_21",
+      "distance": 200.0,
+      "operation": "cut",
+      "direction": "negative",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -14.0,
+          -10.0,
+          30.0
+        ],
+        "x_dir": [
+          -0.0,
+          0.0,
+          -1.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_22"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -5.3,
+          0.0
+        ],
+        [
+          -5.3,
+          -5.3
+        ],
+        [
+          0.0,
+          -5.3
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        0.0,
+        -5.3
+      ],
+      "end": [
+        -5.3,
+        0.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_22",
+      "distance": 200.0,
+      "operation": "cut",
+      "direction": "negative",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          10.0,
+          10.0
+        ],
+        "x_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_23"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -2.65,
+          0.0
+        ],
+        [
+          -2.65,
+          -2.65
+        ],
+        [
+          0.0,
+          -2.65
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        0.0,
+        -2.65
+      ],
+      "end": [
+        -2.65,
+        0.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_23",
+      "distance": 200.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          14.0,
+          10.0,
+          10.0
+        ],
+        "x_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_24"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -5.3,
+          0.0
+        ],
+        [
+          -5.3,
+          -5.3
+        ],
+        [
+          0.0,
+          -5.3
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        0.0,
+        -5.3
+      ],
+      "end": [
+        -5.3,
+        0.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_24",
+      "distance": 200.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          10.0,
+          10.0
+        ],
+        "x_dir": [
+          -0.0,
+          0.0,
+          -1.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_25"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -2.65,
+          0.0
+        ],
+        [
+          -2.65,
+          -2.65
+        ],
+        [
+          0.0,
+          -2.65
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        0.0,
+        -2.65
+      ],
+      "end": [
+        -2.65,
+        0.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_25",
+      "distance": 200.0,
+      "operation": "cut",
+      "direction": "negative",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -14.0,
+          10.0,
+          10.0
+        ],
+        "x_dir": [
+          -0.0,
+          0.0,
+          -1.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_26"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -5.3,
+          0.0
+        ],
+        [
+          -5.3,
+          -5.3
+        ],
+        [
+          0.0,
+          -5.3
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        0.0,
+        -5.3
+      ],
+      "end": [
+        -5.3,
+        0.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_26",
+      "distance": 200.0,
+      "operation": "cut",
+      "direction": "negative",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          10.0,
+          30.0
+        ],
+        "x_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_27"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -2.65,
+          0.0
+        ],
+        [
+          -2.65,
+          -2.65
+        ],
+        [
+          0.0,
+          -2.65
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        0.0,
+        -2.65
+      ],
+      "end": [
+        -2.65,
+        0.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_27",
+      "distance": 200.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          14.0,
+          10.0,
+          30.0
+        ],
+        "x_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_28"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -5.3,
+          0.0
+        ],
+        [
+          -5.3,
+          -5.3
+        ],
+        [
+          0.0,
+          -5.3
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        0.0,
+        -5.3
+      ],
+      "end": [
+        -5.3,
+        0.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_28",
+      "distance": 200.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          10.0,
+          30.0
+        ],
+        "x_dir": [
+          -0.0,
+          0.0,
+          -1.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_29"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -2.65,
+          0.0
+        ],
+        [
+          -2.65,
+          -2.65
+        ],
+        [
+          0.0,
+          -2.65
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        0.0,
+        -2.65
+      ],
+      "end": [
+        -2.65,
+        0.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_29",
+      "distance": 200.0,
+      "operation": "cut",
+      "direction": "negative",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -14.0,
+          10.0,
+          30.0
+        ],
+        "x_dir": [
+          -0.0,
+          0.0,
+          -1.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_30"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -5.3,
+          0.0
+        ],
+        [
+          -5.3,
+          -5.3
+        ],
+        [
+          0.0,
+          -5.3
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        0.0,
+        -5.3
+      ],
+      "end": [
+        -5.3,
+        0.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_30",
+      "distance": 200.0,
+      "operation": "cut",
+      "direction": "negative",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          0.0,
+          10.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "name": "sk_31"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -1.873833,
+          -1.873833
+        ],
+        [
+          0.0,
+          -3.7476659
+        ],
+        [
+          1.873833,
+          -1.873833
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        1.873833,
+        -1.873833
+      ],
+      "end": [
+        -1.873833,
+        -1.873833
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_31",
+      "distance": 200.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          24.0,
+          10.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "name": "sk_32"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -3.7476659,
+          -3.7476659
+        ],
+        [
+          0.0,
+          -7.4953319
+        ],
+        [
+          3.7476659,
+          -3.7476659
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        3.7476659,
+        -3.7476659
+      ],
+      "end": [
+        -3.7476659,
+        -3.7476659
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_32",
+      "distance": 200.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          0.0,
+          10.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          -0.0,
+          -1.0
+        ]
+      },
+      "name": "sk_33"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -1.873833,
+          -1.873833
+        ],
+        [
+          0.0,
+          -3.7476659
+        ],
+        [
+          1.873833,
+          -1.873833
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        1.873833,
+        -1.873833
+      ],
+      "end": [
+        -1.873833,
+        -1.873833
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_33",
+      "distance": 200.0,
+      "operation": "cut",
+      "direction": "negative",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          -24.0,
+          10.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          -0.0,
+          -1.0
+        ]
+      },
+      "name": "sk_34"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -3.7476659,
+          -3.7476659
+        ],
+        [
+          0.0,
+          -7.4953319
+        ],
+        [
+          3.7476659,
+          -3.7476659
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        3.7476659,
+        -3.7476659
+      ],
+      "end": [
+        -3.7476659,
+        -3.7476659
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_34",
+      "distance": 200.0,
+      "operation": "cut",
+      "direction": "negative",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          0.0,
+          30.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "name": "sk_35"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -1.873833,
+          -1.873833
+        ],
+        [
+          0.0,
+          -3.7476659
+        ],
+        [
+          1.873833,
+          -1.873833
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        1.873833,
+        -1.873833
+      ],
+      "end": [
+        -1.873833,
+        -1.873833
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_35",
+      "distance": 200.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          24.0,
+          30.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "name": "sk_36"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -3.7476659,
+          -3.7476659
+        ],
+        [
+          0.0,
+          -7.4953319
+        ],
+        [
+          3.7476659,
+          -3.7476659
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        3.7476659,
+        -3.7476659
+      ],
+      "end": [
+        -3.7476659,
+        -3.7476659
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_36",
+      "distance": 200.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          0.0,
+          30.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          -0.0,
+          -1.0
+        ]
+      },
+      "name": "sk_37"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -1.873833,
+          -1.873833
+        ],
+        [
+          0.0,
+          -3.7476659
+        ],
+        [
+          1.873833,
+          -1.873833
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        1.873833,
+        -1.873833
+      ],
+      "end": [
+        -1.873833,
+        -1.873833
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_37",
+      "distance": 200.0,
+      "operation": "cut",
+      "direction": "negative",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          -24.0,
+          30.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          -0.0,
+          -1.0
+        ]
+      },
+      "name": "sk_38"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -3.7476659,
+          -3.7476659
+        ],
+        [
+          0.0,
+          -7.4953319
+        ],
+        [
+          3.7476659,
+          -3.7476659
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        3.7476659,
+        -3.7476659
+      ],
+      "end": [
+        -3.7476659,
+        -3.7476659
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_38",
+      "distance": 200.0,
+      "operation": "cut",
+      "direction": "negative",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          -10.0,
+          0.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_39"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -3.7476659,
+          -3.7476659
+        ],
+        [
+          0.0,
+          -7.4953319
+        ],
+        [
+          3.7476659,
+          -3.7476659
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        3.7476659,
+        -3.7476659
+      ],
+      "end": [
+        -3.7476659,
+        -3.7476659
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_39",
+      "distance": 200.0,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          10.0,
+          0.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_40"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -3.7476659,
+          -3.7476659
+        ],
+        [
+          0.0,
+          -7.4953319
+        ],
+        [
+          3.7476659,
+          -3.7476659
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        3.7476659,
+        -3.7476659
+      ],
+      "end": [
+        -3.7476659,
+        -3.7476659
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_40",
+      "distance": 200.0,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          50.20061659,
+          -32.309002353,
+          -0.025
+        ],
+        "x_dir": [
+          0.5,
+          -0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          0.866025404,
+          0.5,
+          0.0
+        ]
+      },
+      "name": "sk_41"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        17.025,
+        10.025
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_41",
+      "distance": 40.05,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          33.040362552,
+          -22.586570489,
+          20.0
+        ],
+        "x_dir": [
+          -0.5,
+          0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          -0.866025404,
+          -0.5,
+          0.0
+        ]
+      },
+      "name": "sk_42"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.424264,
+          0.424264
+        ],
+        [
+          -1.159111,
+          0.0
+        ],
+        [
+          -1.583375,
+          -1.583375
+        ],
+        [
+          0.0,
+          -1.159111
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_42",
+      "distance": 41.2,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          50.360870628,
+          -12.586570489,
+          20.0
+        ],
+        "x_dir": [
+          -0.5,
+          0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          0.866025404,
+          0.5,
+          0.0
+        ]
+      },
+      "name": "sk_43"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.424264,
+          0.424264
+        ],
+        [
+          -1.159111,
+          0.0
+        ],
+        [
+          -1.583375,
+          -1.583375
+        ],
+        [
+          0.0,
+          -1.159111
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_43",
+      "distance": 41.2,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          50.040362552,
+          -52.031434218,
+          20.0
+        ],
+        "x_dir": [
+          0.5,
+          -0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          -0.866025404,
+          -0.5,
+          0.0
+        ]
+      },
+      "name": "sk_44"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.424264,
+          0.424264
+        ],
+        [
+          -1.159111,
+          0.0
+        ],
+        [
+          -1.583375,
+          -1.583375
+        ],
+        [
+          0.0,
+          -1.159111
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_44",
+      "distance": 41.2,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          67.360870628,
+          -42.031434218,
+          20.0
+        ],
+        "x_dir": [
+          0.5,
+          -0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          0.866025404,
+          0.5,
+          0.0
+        ]
+      },
+      "name": "sk_45"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.424264,
+          0.424264
+        ],
+        [
+          -1.159111,
+          0.0
+        ],
+        [
+          -1.583375,
+          -1.583375
+        ],
+        [
+          0.0,
+          -1.159111
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_45",
+      "distance": 41.2,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          41.70061659,
+          -17.586570489,
+          0.0
+        ],
+        "x_dir": [
+          -0.5,
+          0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "name": "sk_46"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.424264,
+          0.424264
+        ],
+        [
+          -1.159111,
+          0.0
+        ],
+        [
+          -1.583375,
+          -1.583375
+        ],
+        [
+          0.0,
+          -1.159111
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_46",
+      "distance": 21.2,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          41.70061659,
+          -17.586570489,
+          40.0
+        ],
+        "x_dir": [
+          -0.5,
+          0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_47"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.424264,
+          0.424264
+        ],
+        [
+          -1.159111,
+          0.0
+        ],
+        [
+          -1.583375,
+          -1.583375
+        ],
+        [
+          0.0,
+          -1.159111
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_47",
+      "distance": 21.2,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          58.70061659,
+          -47.031434218,
+          0.0
+        ],
+        "x_dir": [
+          0.5,
+          -0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "name": "sk_48"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.424264,
+          0.424264
+        ],
+        [
+          -1.159111,
+          0.0
+        ],
+        [
+          -1.583375,
+          -1.583375
+        ],
+        [
+          0.0,
+          -1.159111
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_48",
+      "distance": 21.2,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          58.70061659,
+          -47.031434218,
+          40.0
+        ],
+        "x_dir": [
+          0.5,
+          -0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_49"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.424264,
+          0.424264
+        ],
+        [
+          -1.159111,
+          0.0
+        ],
+        [
+          -1.583375,
+          -1.583375
+        ],
+        [
+          0.0,
+          -1.159111
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_49",
+      "distance": 21.2,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          41.540362552,
+          -37.309002353,
+          0.0
+        ],
+        "x_dir": [
+          0.0,
+          -0.0,
+          -1.0
+        ],
+        "y_dir": [
+          -0.866025404,
+          -0.5,
+          0.0
+        ]
+      },
+      "name": "sk_50"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.424264,
+          0.424264
+        ],
+        [
+          -1.159111,
+          0.0
+        ],
+        [
+          -1.583375,
+          -1.583375
+        ],
+        [
+          0.0,
+          -1.159111
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_50",
+      "distance": 35.2,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          41.540362552,
+          -37.309002353,
+          40.0
+        ],
+        "x_dir": [
+          0.0,
+          -0.0,
+          1.0
+        ],
+        "y_dir": [
+          -0.866025404,
+          -0.5,
+          0.0
+        ]
+      },
+      "name": "sk_51"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.424264,
+          0.424264
+        ],
+        [
+          -1.159111,
+          0.0
+        ],
+        [
+          -1.583375,
+          -1.583375
+        ],
+        [
+          0.0,
+          -1.159111
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_51",
+      "distance": 35.2,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          58.860870628,
+          -27.309002353,
+          0.0
+        ],
+        "x_dir": [
+          0.0,
+          -0.0,
+          -1.0
+        ],
+        "y_dir": [
+          0.866025404,
+          0.5,
+          0.0
+        ]
+      },
+      "name": "sk_52"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.424264,
+          0.424264
+        ],
+        [
+          -1.159111,
+          0.0
+        ],
+        [
+          -1.583375,
+          -1.583375
+        ],
+        [
+          0.0,
+          -1.159111
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_52",
+      "distance": 35.2,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          58.860870628,
+          -27.309002353,
+          40.0
+        ],
+        "x_dir": [
+          0.0,
+          -0.0,
+          1.0
+        ],
+        "y_dir": [
+          0.866025404,
+          0.5,
+          0.0
+        ]
+      },
+      "name": "sk_53"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.424264,
+          0.424264
+        ],
+        [
+          -1.159111,
+          0.0
+        ],
+        [
+          -1.583375,
+          -1.583375
+        ],
+        [
+          0.0,
+          -1.159111
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_53",
+      "distance": 35.2,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          49.660254038,
+          -31.373066959,
+          10.0
+        ],
+        "x_dir": [
+          0.5,
+          -0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "name": "sk_54"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.0,
+          -2.65
+        ],
+        [
+          2.65,
+          -2.65
+        ],
+        [
+          2.65,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        2.65,
+        0.0
+      ],
+      "end": [
+        0.0,
+        -2.65
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_54",
+      "distance": 200.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          60.052558883,
+          -25.373066959,
+          10.0
+        ],
+        "x_dir": [
+          0.5,
+          -0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "name": "sk_55"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.0,
+          -5.3
+        ],
+        [
+          5.3,
+          -5.3
+        ],
+        [
+          5.3,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        5.3,
+        0.0
+      ],
+      "end": [
+        0.0,
+        -5.3
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_55",
+      "distance": 200.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          49.660254038,
+          -31.373066959,
+          30.0
+        ],
+        "x_dir": [
+          0.5,
+          -0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "name": "sk_56"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.0,
+          -2.65
+        ],
+        [
+          2.65,
+          -2.65
+        ],
+        [
+          2.65,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        2.65,
+        0.0
+      ],
+      "end": [
+        0.0,
+        -2.65
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_56",
+      "distance": 200.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          60.052558883,
+          -25.373066959,
+          30.0
+        ],
+        "x_dir": [
+          0.5,
+          -0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "name": "sk_57"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.0,
+          -5.3
+        ],
+        [
+          5.3,
+          -5.3
+        ],
+        [
+          5.3,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        5.3,
+        0.0
+      ],
+      "end": [
+        0.0,
+        -5.3
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_57",
+      "distance": 200.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          46.160254038,
+          -25.310889132,
+          30.0
+        ],
+        "x_dir": [
+          0.5,
+          -0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_58"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          2.65,
+          0.0
+        ],
+        [
+          2.65,
+          2.65
+        ],
+        [
+          0.0,
+          2.65
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        0.0,
+        2.65
+      ],
+      "end": [
+        2.65,
+        0.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_58",
+      "distance": 200.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          34.035898385,
+          -32.310889132,
+          30.0
+        ],
+        "x_dir": [
+          0.5,
+          -0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_59"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          5.3,
+          0.0
+        ],
+        [
+          5.3,
+          5.3
+        ],
+        [
+          0.0,
+          5.3
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        0.0,
+        5.3
+      ],
+      "end": [
+        5.3,
+        0.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_59",
+      "distance": 200.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -50.20061659,
+          -32.309002353,
+          -0.025
+        ],
+        "x_dir": [
+          -0.5,
+          -0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          -0.866025404,
+          0.5,
+          0.0
+        ]
+      },
+      "name": "sk_60"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        17.025,
+        10.025
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_60",
+      "distance": 40.05,
+      "operation": "cut",
+      "direction": "negative",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -33.040362552,
+          -22.586570489,
+          20.0
+        ],
+        "x_dir": [
+          0.5,
+          0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          0.866025404,
+          -0.5,
+          0.0
+        ]
+      },
+      "name": "sk_61"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.424264,
+          0.424264
+        ],
+        [
+          -1.159111,
+          0.0
+        ],
+        [
+          -1.583375,
+          -1.583375
+        ],
+        [
+          0.0,
+          -1.159111
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_61",
+      "distance": 41.2,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -50.360870628,
+          -12.586570489,
+          20.0
+        ],
+        "x_dir": [
+          0.5,
+          0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          -0.866025404,
+          0.5,
+          0.0
+        ]
+      },
+      "name": "sk_62"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.424264,
+          0.424264
+        ],
+        [
+          -1.159111,
+          0.0
+        ],
+        [
+          -1.583375,
+          -1.583375
+        ],
+        [
+          0.0,
+          -1.159111
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_62",
+      "distance": 41.2,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -50.040362552,
+          -52.031434218,
+          20.0
+        ],
+        "x_dir": [
+          -0.5,
+          -0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          0.866025404,
+          -0.5,
+          0.0
+        ]
+      },
+      "name": "sk_63"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.424264,
+          0.424264
+        ],
+        [
+          -1.159111,
+          0.0
+        ],
+        [
+          -1.583375,
+          -1.583375
+        ],
+        [
+          0.0,
+          -1.159111
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_63",
+      "distance": 41.2,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -67.360870628,
+          -42.031434218,
+          20.0
+        ],
+        "x_dir": [
+          -0.5,
+          -0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          -0.866025404,
+          0.5,
+          0.0
+        ]
+      },
+      "name": "sk_64"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.424264,
+          0.424264
+        ],
+        [
+          -1.159111,
+          0.0
+        ],
+        [
+          -1.583375,
+          -1.583375
+        ],
+        [
+          0.0,
+          -1.159111
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_64",
+      "distance": 41.2,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -41.70061659,
+          -17.586570489,
+          0.0
+        ],
+        "x_dir": [
+          0.5,
+          0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          -0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "name": "sk_65"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.424264,
+          0.424264
+        ],
+        [
+          -1.159111,
+          0.0
+        ],
+        [
+          -1.583375,
+          -1.583375
+        ],
+        [
+          0.0,
+          -1.159111
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_65",
+      "distance": 21.2,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -41.70061659,
+          -17.586570489,
+          40.0
+        ],
+        "x_dir": [
+          0.5,
+          0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_66"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.424264,
+          0.424264
+        ],
+        [
+          -1.159111,
+          0.0
+        ],
+        [
+          -1.583375,
+          -1.583375
+        ],
+        [
+          0.0,
+          -1.159111
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_66",
+      "distance": 21.2,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -58.70061659,
+          -47.031434218,
+          0.0
+        ],
+        "x_dir": [
+          -0.5,
+          -0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          -0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "name": "sk_67"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.424264,
+          0.424264
+        ],
+        [
+          -1.159111,
+          0.0
+        ],
+        [
+          -1.583375,
+          -1.583375
+        ],
+        [
+          0.0,
+          -1.159111
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_67",
+      "distance": 21.2,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -58.70061659,
+          -47.031434218,
+          40.0
+        ],
+        "x_dir": [
+          -0.5,
+          -0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_68"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.424264,
+          0.424264
+        ],
+        [
+          -1.159111,
+          0.0
+        ],
+        [
+          -1.583375,
+          -1.583375
+        ],
+        [
+          0.0,
+          -1.159111
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_68",
+      "distance": 21.2,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -41.540362552,
+          -37.309002353,
+          0.0
+        ],
+        "x_dir": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "y_dir": [
+          0.866025404,
+          -0.5,
+          0.0
+        ]
+      },
+      "name": "sk_69"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.424264,
+          0.424264
+        ],
+        [
+          -1.159111,
+          0.0
+        ],
+        [
+          -1.583375,
+          -1.583375
+        ],
+        [
+          0.0,
+          -1.159111
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_69",
+      "distance": 35.2,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -41.540362552,
+          -37.309002353,
+          40.0
+        ],
+        "x_dir": [
+          -0.0,
+          -0.0,
+          1.0
+        ],
+        "y_dir": [
+          0.866025404,
+          -0.5,
+          0.0
+        ]
+      },
+      "name": "sk_70"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.424264,
+          0.424264
+        ],
+        [
+          -1.159111,
+          0.0
+        ],
+        [
+          -1.583375,
+          -1.583375
+        ],
+        [
+          0.0,
+          -1.159111
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_70",
+      "distance": 35.2,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -58.860870628,
+          -27.309002353,
+          0.0
+        ],
+        "x_dir": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "y_dir": [
+          -0.866025404,
+          0.5,
+          0.0
+        ]
+      },
+      "name": "sk_71"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.424264,
+          0.424264
+        ],
+        [
+          -1.159111,
+          0.0
+        ],
+        [
+          -1.583375,
+          -1.583375
+        ],
+        [
+          0.0,
+          -1.159111
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_71",
+      "distance": 35.2,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -58.860870628,
+          -27.309002353,
+          40.0
+        ],
+        "x_dir": [
+          -0.0,
+          -0.0,
+          1.0
+        ],
+        "y_dir": [
+          -0.866025404,
+          0.5,
+          0.0
+        ]
+      },
+      "name": "sk_72"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.424264,
+          0.424264
+        ],
+        [
+          -1.159111,
+          0.0
+        ],
+        [
+          -1.583375,
+          -1.583375
+        ],
+        [
+          0.0,
+          -1.159111
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_72",
+      "distance": 35.2,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -49.660254038,
+          -31.373066959,
+          10.0
+        ],
+        "x_dir": [
+          -0.5,
+          -0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          -0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "name": "sk_73"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.0,
+          -2.65
+        ],
+        [
+          2.65,
+          -2.65
+        ],
+        [
+          2.65,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        2.65,
+        0.0
+      ],
+      "end": [
+        0.0,
+        -2.65
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_73",
+      "distance": 200.0,
+      "operation": "cut",
+      "direction": "negative",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -60.052558883,
+          -25.373066959,
+          10.0
+        ],
+        "x_dir": [
+          -0.5,
+          -0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          -0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "name": "sk_74"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.0,
+          -5.3
+        ],
+        [
+          5.3,
+          -5.3
+        ],
+        [
+          5.3,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        5.3,
+        0.0
+      ],
+      "end": [
+        0.0,
+        -5.3
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_74",
+      "distance": 200.0,
+      "operation": "cut",
+      "direction": "negative",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -49.660254038,
+          -31.373066959,
+          30.0
+        ],
+        "x_dir": [
+          -0.5,
+          -0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          -0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "name": "sk_75"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.0,
+          -2.65
+        ],
+        [
+          2.65,
+          -2.65
+        ],
+        [
+          2.65,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        2.65,
+        0.0
+      ],
+      "end": [
+        0.0,
+        -2.65
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_75",
+      "distance": 200.0,
+      "operation": "cut",
+      "direction": "negative",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -60.052558883,
+          -25.373066959,
+          30.0
+        ],
+        "x_dir": [
+          -0.5,
+          -0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          -0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "name": "sk_76"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.0,
+          -5.3
+        ],
+        [
+          5.3,
+          -5.3
+        ],
+        [
+          5.3,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        5.3,
+        0.0
+      ],
+      "end": [
+        0.0,
+        -5.3
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_76",
+      "distance": 200.0,
+      "operation": "cut",
+      "direction": "negative",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -46.160254038,
+          -25.310889132,
+          30.0
+        ],
+        "x_dir": [
+          -0.5,
+          -0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_77"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          2.65,
+          0.0
+        ],
+        [
+          2.65,
+          2.65
+        ],
+        [
+          0.0,
+          2.65
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        0.0,
+        2.65
+      ],
+      "end": [
+        2.65,
+        0.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_77",
+      "distance": 200.0,
+      "operation": "cut",
+      "direction": "negative",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -34.035898385,
+          -32.310889132,
+          30.0
+        ],
+        "x_dir": [
+          -0.5,
+          -0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          -0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_78"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          5.3,
+          0.0
+        ],
+        [
+          5.3,
+          5.3
+        ],
+        [
+          0.0,
+          5.3
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        0.0,
+        5.3
+      ],
+      "end": [
+        5.3,
+        0.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_78",
+      "distance": 200.0,
+      "operation": "cut",
+      "direction": "negative",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          30.0,
+          45.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.707106781,
+          0.707106781
+        ]
+      },
+      "name": "sk_79"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        60.0,
+        2.8284271247461903
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_79",
+      "distance": 5.656854249492381,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          54.248711306,
+          -3.320508076,
+          -5.0
+        ],
+        "x_dir": [
+          0.5,
+          -0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          0.612372436,
+          0.353553391,
+          0.707106781
+        ]
+      },
+      "name": "sk_80"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        60.0,
+        2.4748737341529163
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_80",
+      "distance": 4.949747468305833,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          54.248711306,
+          -3.320508076,
+          45.0
+        ],
+        "x_dir": [
+          0.5,
+          -0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          0.612372436,
+          0.353553391,
+          0.707106781
+        ]
+      },
+      "name": "sk_81"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        60.0,
+        2.4748737341529163
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_81",
+      "distance": 4.949747468305833,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -54.248711306,
+          -3.320508076,
+          -5.0
+        ],
+        "x_dir": [
+          -0.5,
+          -0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          -0.612372436,
+          0.353553391,
+          0.707106781
+        ]
+      },
+      "name": "sk_82"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        60.0,
+        2.4748737341529163
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_82",
+      "distance": 4.949747468305833,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -54.248711306,
+          -3.320508076,
+          45.0
+        ],
+        "x_dir": [
+          -0.5,
+          -0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          -0.612372436,
+          0.353553391,
+          0.707106781
+        ]
+      },
+      "name": "sk_83"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        60.0,
+        2.4748737341529163
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_83",
+      "distance": 4.949747468305833,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -19.5,
+          28.4,
+          24.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_vpock_in_-1"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        6.4,
+        11.4
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -19.5,
+          30.0,
+          24.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_vpock_out_-1"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        8.0,
+        13.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.loft",
+    "params": {
+      "sections": [
+        {
+          "sketch": "sk_vpock_in_-1"
+        },
+        {
+          "sketch": "sk_vpock_out_-1"
+        }
+      ],
+      "operation": "cut",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 16.0,
+      "width": 2.0,
+      "height": 26.0,
+      "center": [
+        -19.5,
+        31.0,
+        24.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          19.5,
+          28.4,
+          24.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_vpock_in_1"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        6.4,
+        11.4
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          19.5,
+          30.0,
+          24.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_vpock_out_1"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        8.0,
+        13.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.loft",
+    "params": {
+      "sections": [
+        {
+          "sketch": "sk_vpock_in_1"
+        },
+        {
+          "sketch": "sk_vpock_out_1"
+        }
+      ],
+      "operation": "cut",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 16.0,
+      "width": 2.0,
+      "height": 26.0,
+      "center": [
+        19.5,
+        31.0,
+        24.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          52.1996732,
+          -2.77146997,
+          20.0
+        ],
+        "x_dir": [
+          0.5,
+          -0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "name": "sk_flank_in_0"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        26.0,
+        1.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          53.498711306,
+          -2.02146997,
+          20.0
+        ],
+        "x_dir": [
+          0.5,
+          -0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "name": "sk_flank_out_0"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        27.5,
+        2.5
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.loft",
+    "params": {
+      "sections": [
+        {
+          "sketch": "sk_flank_in_0"
+        },
+        {
+          "sketch": "sk_flank_out_0"
+        }
+      ],
+      "operation": "cut",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          53.498711306,
+          -2.02146997,
+          20.0
+        ],
+        "x_dir": [
+          0.5,
+          -0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "name": "sk_90"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        27.5,
+        2.5
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_90",
+      "distance": 2.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -52.1996732,
+          -2.77146997,
+          20.0
+        ],
+        "x_dir": [
+          -0.5,
+          -0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          -0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "name": "sk_flank_in_1"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        26.0,
+        1.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -53.498711306,
+          -2.02146997,
+          20.0
+        ],
+        "x_dir": [
+          -0.5,
+          -0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          -0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "name": "sk_flank_out_1"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        27.5,
+        2.5
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.loft",
+    "params": {
+      "sections": [
+        {
+          "sketch": "sk_flank_in_1"
+        },
+        {
+          "sketch": "sk_flank_out_1"
+        }
+      ],
+      "operation": "cut",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -53.498711306,
+          -2.02146997,
+          20.0
+        ],
+        "x_dir": [
+          -0.5,
+          -0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          -0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "name": "sk_93"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        27.5,
+        2.5
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_93",
+      "distance": 2.0,
+      "operation": "cut",
+      "direction": "negative",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 10.6,
+      "top_diameter": 12.6,
+      "height": 1.0,
+      "base": [
+        0.0,
+        29.2,
+        10.0
+      ],
+      "axis": "Y",
+      "operation": "cut",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 10.6,
+      "top_diameter": 12.6,
+      "height": 1.0,
+      "base": [
+        0.0,
+        29.2,
+        30.0
+      ],
+      "axis": "Y",
+      "operation": "cut",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 10.6,
+      "top_diameter": 12.6,
+      "height": 1.0,
+      "base": [
+        64.555890983,
+        -22.773066959,
+        10.0
+      ],
+      "axis": [
+        0.8660254039999984,
+        0.5,
+        0.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 10.6,
+      "top_diameter": 12.6,
+      "height": 1.0,
+      "base": [
+        64.555890983,
+        -22.773066959,
+        30.0
+      ],
+      "axis": [
+        0.8660254039999984,
+        0.5,
+        0.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 10.6,
+      "top_diameter": 12.6,
+      "height": 1.0,
+      "base": [
+        -64.555890983,
+        -22.773066959,
+        10.0
+      ],
+      "axis": [
+        -0.8660254039999984,
+        0.5,
+        0.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 10.6,
+      "top_diameter": 12.6,
+      "height": 1.0,
+      "base": [
+        -64.555890983,
+        -22.773066959,
+        30.0
+      ],
+      "axis": [
+        -0.8660254039999984,
+        0.5,
+        0.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -16.0,
+          28.2,
+          43.2
+        ],
+        "x_dir": [
+          0.707106781,
+          0.5,
+          -0.5
+        ],
+        "y_dir": [
+          -0.707106781,
+          0.5,
+          -0.5
+        ]
+      },
+      "name": "sk_94"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        1.2,
+        1.2
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_94",
+      "distance": 12.0,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -8.0,
+          28.2,
+          43.2
+        ],
+        "x_dir": [
+          0.707106781,
+          0.5,
+          -0.5
+        ],
+        "y_dir": [
+          -0.707106781,
+          0.5,
+          -0.5
+        ]
+      },
+      "name": "sk_95"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        1.2,
+        1.2
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_95",
+      "distance": 12.0,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          28.2,
+          43.2
+        ],
+        "x_dir": [
+          0.707106781,
+          0.5,
+          -0.5
+        ],
+        "y_dir": [
+          -0.707106781,
+          0.5,
+          -0.5
+        ]
+      },
+      "name": "sk_96"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        1.2,
+        1.2
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_96",
+      "distance": 12.0,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          8.0,
+          28.2,
+          43.2
+        ],
+        "x_dir": [
+          0.707106781,
+          0.5,
+          -0.5
+        ],
+        "y_dir": [
+          -0.707106781,
+          0.5,
+          -0.5
+        ]
+      },
+      "name": "sk_97"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        1.2,
+        1.2
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_97",
+      "distance": 12.0,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          16.0,
+          28.2,
+          43.2
+        ],
+        "x_dir": [
+          0.707106781,
+          0.5,
+          -0.5
+        ],
+        "y_dir": [
+          -0.707106781,
+          0.5,
+          -0.5
+        ]
+      },
+      "name": "sk_98"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        1.2,
+        1.2
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_98",
+      "distance": 12.0,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          -91.923881554,
+          91.923881554
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.707106781,
+          -0.707106781
+        ]
+      },
+      "name": "sk_99"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        80.0,
+        80.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_99",
+      "distance": 160.0,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          67.882250994,
+          -67.882250994
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.707106781,
+          -0.707106781
+        ]
+      },
+      "name": "sk_100"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        80.0,
+        80.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_100",
+      "distance": 160.0,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "vertex_lower"
+      ]
+    }
+  },
+  {
+    "command": "solid.move",
+    "params": {
+      "bodies": [
+        "vertex_lower"
+      ],
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.707106781,
+        0.707106781,
+        0.0,
+        0.0,
+        -0.707106781,
+        0.707106781,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "copy": false
+    }
+  },
+  {
+    "command": "appearance.assign",
+    "params": {
+      "bodies": [
+        "vertex_lower"
+      ],
+      "color": "#1f2124",
+      "pbr": {
+        "metallic": 0.0,
+        "roughness": 0.55,
+        "dielectric_ior": 1.5
+      }
+    }
+  }
+]

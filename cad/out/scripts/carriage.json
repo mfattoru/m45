@@ -1,0 +1,2808 @@
+[
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "th",
+      "expression": "0.75",
+      "unit": "mm",
+      "comment": "Belt tooth height"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "bt",
+      "expression": "1.38",
+      "unit": "mm",
+      "comment": "Belt total thickness"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "pld",
+      "expression": "0.254",
+      "unit": "mm",
+      "comment": "Pitch line distance"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "belt_width",
+      "expression": "9",
+      "unit": "mm",
+      "comment": "Belt width"
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 30.65,
+      "width": 46.5,
+      "height": 48.0,
+      "corner": [
+        -19.5,
+        -16.5,
+        -17.0
+      ],
+      "operation": "new",
+      "body_name": "carriage"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 19.0,
+      "height": 50.0,
+      "base": [
+        -23.0,
+        -15.0,
+        -18.0
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "carriage"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 19.0,
+      "height": 50.0,
+      "base": [
+        -23.0,
+        35.0,
+        -18.0
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "carriage"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 10.1,
+      "width": 27.0,
+      "height": 50.0,
+      "corner": [
+        -13.0,
+        -3.5,
+        -18.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "carriage"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 100.0,
+      "width": 100.0,
+      "height": 50.0,
+      "corner": [
+        -3.0,
+        -4.7,
+        -18.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "carriage"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 100.0,
+      "width": 100.0,
+      "height": 50.0,
+      "corner": [
+        -13.0,
+        -1.0,
+        -18.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "carriage"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 2.0,
+      "width": 100.0,
+      "height": 50.0,
+      "corner": [
+        -20.45,
+        -50.0,
+        -46.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "carriage"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 4.613876853447539,
+      "top_diameter": 3.4,
+      "height": 1.0,
+      "base": [
+        0.0,
+        0.0,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "new",
+      "body_name": "__sh_1"
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 3.4,
+      "top_diameter": 4.613876853447539,
+      "height": 1.0,
+      "base": [
+        0.0,
+        0.0,
+        2.2
+      ],
+      "axis": "Z",
+      "operation": "join",
+      "targets": [
+        "__sh_1"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.4,
+      "height": 2.7,
+      "base": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": "Z",
+      "operation": "join",
+      "targets": [
+        "__sh_1"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_1"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.8995554,
+          1.4424978
+        ],
+        [
+          0.0,
+          2.0034692
+        ],
+        [
+          -0.8995554,
+          1.4424978
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        -0.8995554,
+        1.4424978
+      ],
+      "end": [
+        0.8995554,
+        1.4424978
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_1",
+      "distance": 3.7,
+      "operation": "join",
+      "direction": "positive",
+      "targets": [
+        "__sh_1"
+      ],
+      "start_offset": -0.5
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 6.0,
+      "height": 2.8,
+      "base": [
+        0.0,
+        0.0,
+        2.7
+      ],
+      "axis": "Z",
+      "operation": "join",
+      "targets": [
+        "__sh_1"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_2"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          1.5874508,
+          2.5455844
+        ],
+        [
+          0.0,
+          3.5355339
+        ],
+        [
+          -1.5874508,
+          2.5455844
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        -1.5874508,
+        2.5455844
+      ],
+      "end": [
+        1.5874508,
+        2.5455844
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_2",
+      "distance": 3.3,
+      "operation": "join",
+      "direction": "positive",
+      "targets": [
+        "__sh_1"
+      ],
+      "start_offset": 2.7
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 6.0,
+      "top_diameter": 8.142135623730951,
+      "height": 1.0,
+      "base": [
+        0.0,
+        0.0,
+        5.0
+      ],
+      "axis": "Z",
+      "operation": "join",
+      "targets": [
+        "__sh_1"
+      ]
+    }
+  },
+  {
+    "command": "solid.move",
+    "params": {
+      "bodies": [
+        "__sh_1"
+      ],
+      "matrix": [
+        0.0,
+        0.0,
+        -1.0,
+        -13.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -7.5,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "copy": false
+    }
+  },
+  {
+    "command": "solid.combine",
+    "params": {
+      "target": "carriage",
+      "tools": [
+        "__sh_1"
+      ],
+      "operation": "cut",
+      "keep_tools": false
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 4.613876853447539,
+      "top_diameter": 3.4,
+      "height": 1.0,
+      "base": [
+        0.0,
+        0.0,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "new",
+      "body_name": "__sh_2"
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 3.4,
+      "top_diameter": 4.613876853447539,
+      "height": 1.0,
+      "base": [
+        0.0,
+        0.0,
+        2.2
+      ],
+      "axis": "Z",
+      "operation": "join",
+      "targets": [
+        "__sh_2"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.4,
+      "height": 2.7,
+      "base": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": "Z",
+      "operation": "join",
+      "targets": [
+        "__sh_2"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_3"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.8995554,
+          1.4424978
+        ],
+        [
+          0.0,
+          2.0034692
+        ],
+        [
+          -0.8995554,
+          1.4424978
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        -0.8995554,
+        1.4424978
+      ],
+      "end": [
+        0.8995554,
+        1.4424978
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_3",
+      "distance": 3.7,
+      "operation": "join",
+      "direction": "positive",
+      "targets": [
+        "__sh_2"
+      ],
+      "start_offset": -0.5
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 6.0,
+      "height": 3.8,
+      "base": [
+        0.0,
+        0.0,
+        2.7
+      ],
+      "axis": "Z",
+      "operation": "join",
+      "targets": [
+        "__sh_2"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_4"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          1.5874508,
+          2.5455844
+        ],
+        [
+          0.0,
+          3.5355339
+        ],
+        [
+          -1.5874508,
+          2.5455844
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        -1.5874508,
+        2.5455844
+      ],
+      "end": [
+        1.5874508,
+        2.5455844
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_4",
+      "distance": 4.3,
+      "operation": "join",
+      "direction": "positive",
+      "targets": [
+        "__sh_2"
+      ],
+      "start_offset": 2.7
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 6.0,
+      "top_diameter": 8.142135623730951,
+      "height": 1.0,
+      "base": [
+        0.0,
+        0.0,
+        6.0
+      ],
+      "axis": "Z",
+      "operation": "join",
+      "targets": [
+        "__sh_2"
+      ]
+    }
+  },
+  {
+    "command": "solid.move",
+    "params": {
+      "bodies": [
+        "__sh_2"
+      ],
+      "matrix": [
+        0.0,
+        0.0,
+        -1.0,
+        -13.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        7.5,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "copy": false
+    }
+  },
+  {
+    "command": "solid.combine",
+    "params": {
+      "target": "carriage",
+      "tools": [
+        "__sh_2"
+      ],
+      "operation": "cut",
+      "keep_tools": false
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 4.613876853447539,
+      "top_diameter": 3.4,
+      "height": 1.0,
+      "base": [
+        0.0,
+        0.0,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "new",
+      "body_name": "__sh_3"
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 3.4,
+      "top_diameter": 4.613876853447539,
+      "height": 1.0,
+      "base": [
+        0.0,
+        0.0,
+        2.2
+      ],
+      "axis": "Z",
+      "operation": "join",
+      "targets": [
+        "__sh_3"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.4,
+      "height": 2.7,
+      "base": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": "Z",
+      "operation": "join",
+      "targets": [
+        "__sh_3"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_5"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.8995554,
+          1.4424978
+        ],
+        [
+          0.0,
+          2.0034692
+        ],
+        [
+          -0.8995554,
+          1.4424978
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        -0.8995554,
+        1.4424978
+      ],
+      "end": [
+        0.8995554,
+        1.4424978
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_5",
+      "distance": 3.7,
+      "operation": "join",
+      "direction": "positive",
+      "targets": [
+        "__sh_3"
+      ],
+      "start_offset": -0.5
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 6.0,
+      "height": 2.8,
+      "base": [
+        0.0,
+        0.0,
+        2.7
+      ],
+      "axis": "Z",
+      "operation": "join",
+      "targets": [
+        "__sh_3"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_6"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          1.5874508,
+          2.5455844
+        ],
+        [
+          0.0,
+          3.5355339
+        ],
+        [
+          -1.5874508,
+          2.5455844
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        -1.5874508,
+        2.5455844
+      ],
+      "end": [
+        1.5874508,
+        2.5455844
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_6",
+      "distance": 3.3,
+      "operation": "join",
+      "direction": "positive",
+      "targets": [
+        "__sh_3"
+      ],
+      "start_offset": 2.7
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 6.0,
+      "top_diameter": 8.142135623730951,
+      "height": 1.0,
+      "base": [
+        0.0,
+        0.0,
+        5.0
+      ],
+      "axis": "Z",
+      "operation": "join",
+      "targets": [
+        "__sh_3"
+      ]
+    }
+  },
+  {
+    "command": "solid.move",
+    "params": {
+      "bodies": [
+        "__sh_3"
+      ],
+      "matrix": [
+        0.0,
+        0.0,
+        -1.0,
+        -13.0,
+        0.0,
+        1.0,
+        0.0,
+        20.0,
+        1.0,
+        0.0,
+        0.0,
+        -7.5,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "copy": false
+    }
+  },
+  {
+    "command": "solid.combine",
+    "params": {
+      "target": "carriage",
+      "tools": [
+        "__sh_3"
+      ],
+      "operation": "cut",
+      "keep_tools": false
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 4.613876853447539,
+      "top_diameter": 3.4,
+      "height": 1.0,
+      "base": [
+        0.0,
+        0.0,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "new",
+      "body_name": "__sh_4"
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 3.4,
+      "top_diameter": 4.613876853447539,
+      "height": 1.0,
+      "base": [
+        0.0,
+        0.0,
+        2.2
+      ],
+      "axis": "Z",
+      "operation": "join",
+      "targets": [
+        "__sh_4"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.4,
+      "height": 2.7,
+      "base": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": "Z",
+      "operation": "join",
+      "targets": [
+        "__sh_4"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_7"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.8995554,
+          1.4424978
+        ],
+        [
+          0.0,
+          2.0034692
+        ],
+        [
+          -0.8995554,
+          1.4424978
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        -0.8995554,
+        1.4424978
+      ],
+      "end": [
+        0.8995554,
+        1.4424978
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_7",
+      "distance": 3.7,
+      "operation": "join",
+      "direction": "positive",
+      "targets": [
+        "__sh_4"
+      ],
+      "start_offset": -0.5
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 6.0,
+      "height": 3.8,
+      "base": [
+        0.0,
+        0.0,
+        2.7
+      ],
+      "axis": "Z",
+      "operation": "join",
+      "targets": [
+        "__sh_4"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_8"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          1.5874508,
+          2.5455844
+        ],
+        [
+          0.0,
+          3.5355339
+        ],
+        [
+          -1.5874508,
+          2.5455844
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        -1.5874508,
+        2.5455844
+      ],
+      "end": [
+        1.5874508,
+        2.5455844
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_8",
+      "distance": 4.3,
+      "operation": "join",
+      "direction": "positive",
+      "targets": [
+        "__sh_4"
+      ],
+      "start_offset": 2.7
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 6.0,
+      "top_diameter": 8.142135623730951,
+      "height": 1.0,
+      "base": [
+        0.0,
+        0.0,
+        6.0
+      ],
+      "axis": "Z",
+      "operation": "join",
+      "targets": [
+        "__sh_4"
+      ]
+    }
+  },
+  {
+    "command": "solid.move",
+    "params": {
+      "bodies": [
+        "__sh_4"
+      ],
+      "matrix": [
+        0.0,
+        0.0,
+        -1.0,
+        -13.0,
+        0.0,
+        1.0,
+        0.0,
+        20.0,
+        1.0,
+        0.0,
+        0.0,
+        7.5,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "copy": false
+    }
+  },
+  {
+    "command": "solid.combine",
+    "params": {
+      "target": "carriage",
+      "tools": [
+        "__sh_4"
+      ],
+      "operation": "cut",
+      "keep_tools": false
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "YZ",
+      "name": "sk_print_slot_in_0",
+      "offset": -18.45
+    }
+  },
+  {
+    "command": "sketch.slot.center_to_center",
+    "params": {
+      "p0": [
+        0.0,
+        -2.5
+      ],
+      "p1": [
+        0.0,
+        7.5
+      ],
+      "width": 4.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "YZ",
+      "name": "sk_print_slot_out_0",
+      "offset": -19.65
+    }
+  },
+  {
+    "command": "sketch.slot.center_to_center",
+    "params": {
+      "p0": [
+        0.0,
+        -2.5
+      ],
+      "p1": [
+        0.0,
+        7.5
+      ],
+      "width": 7.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.loft",
+    "params": {
+      "sections": [
+        {
+          "sketch": "sk_print_slot_in_0"
+        },
+        {
+          "sketch": "sk_print_slot_out_0"
+        }
+      ],
+      "operation": "cut",
+      "targets": [
+        "carriage"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "YZ",
+      "name": "sk_print_slot_in_1",
+      "offset": -18.45
+    }
+  },
+  {
+    "command": "sketch.slot.center_to_center",
+    "params": {
+      "p0": [
+        20.0,
+        -2.5
+      ],
+      "p1": [
+        20.0,
+        7.5
+      ],
+      "width": 4.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "YZ",
+      "name": "sk_print_slot_out_1",
+      "offset": -19.65
+    }
+  },
+  {
+    "command": "sketch.slot.center_to_center",
+    "params": {
+      "p0": [
+        20.0,
+        -2.5
+      ],
+      "p1": [
+        20.0,
+        7.5
+      ],
+      "width": 7.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.loft",
+    "params": {
+      "sections": [
+        {
+          "sketch": "sk_print_slot_in_1"
+        },
+        {
+          "sketch": "sk_print_slot_out_1"
+        }
+      ],
+      "operation": "cut",
+      "targets": [
+        "carriage"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 4.2067700722609915,
+      "top_diameter": 3.1,
+      "height": 1.0,
+      "base": [
+        0.0,
+        0.0,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "new",
+      "body_name": "__sh_5"
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 3.1,
+      "top_diameter": 4.2067700722609915,
+      "height": 1.0,
+      "base": [
+        0.0,
+        0.0,
+        1.1
+      ],
+      "axis": "Z",
+      "operation": "join",
+      "targets": [
+        "__sh_5"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.1,
+      "height": 1.6,
+      "base": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": "Z",
+      "operation": "join",
+      "targets": [
+        "__sh_5"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_13"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.8201829,
+          1.3152186
+        ],
+        [
+          0.0,
+          1.8266925
+        ],
+        [
+          -0.8201829,
+          1.3152186
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        -0.8201829,
+        1.3152186
+      ],
+      "end": [
+        0.8201829,
+        1.3152186
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_13",
+      "distance": 2.6,
+      "operation": "join",
+      "direction": "positive",
+      "targets": [
+        "__sh_5"
+      ],
+      "start_offset": -0.5
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 3.1,
+      "top_diameter": 4.2067700722609915,
+      "height": 1.0,
+      "base": [
+        0.0,
+        0.0,
+        1.1
+      ],
+      "axis": "Z",
+      "operation": "join",
+      "targets": [
+        "__sh_5"
+      ]
+    }
+  },
+  {
+    "command": "solid.move",
+    "params": {
+      "bodies": [
+        "__sh_5"
+      ],
+      "matrix": [
+        0.0,
+        0.0,
+        -1.0,
+        -16.9,
+        0.0,
+        1.0,
+        0.0,
+        -2.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "copy": false
+    }
+  },
+  {
+    "command": "solid.combine",
+    "params": {
+      "target": "carriage",
+      "tools": [
+        "__sh_5"
+      ],
+      "operation": "cut",
+      "keep_tools": false
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -10.5,
+          -2.0,
+          -0.0
+        ],
+        "x_dir": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_14"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.0,
+          3.1754265
+        ],
+        [
+          -2.75,
+          1.5877132
+        ],
+        [
+          -2.75,
+          -1.5877132
+        ],
+        [
+          0.0,
+          -3.1754265
+        ],
+        [
+          2.75,
+          -1.5877132
+        ],
+        [
+          2.75,
+          1.5877132
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_14",
+      "distance": 6.4,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "carriage"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 4.2067700722609915,
+      "top_diameter": 3.1,
+      "height": 1.0,
+      "base": [
+        0.0,
+        0.0,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "new",
+      "body_name": "__sh_6"
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 3.1,
+      "top_diameter": 4.2067700722609915,
+      "height": 1.0,
+      "base": [
+        0.0,
+        0.0,
+        1.1
+      ],
+      "axis": "Z",
+      "operation": "join",
+      "targets": [
+        "__sh_6"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.1,
+      "height": 1.6,
+      "base": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": "Z",
+      "operation": "join",
+      "targets": [
+        "__sh_6"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_15"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.8201829,
+          1.3152186
+        ],
+        [
+          0.0,
+          1.8266925
+        ],
+        [
+          -0.8201829,
+          1.3152186
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        -0.8201829,
+        1.3152186
+      ],
+      "end": [
+        0.8201829,
+        1.3152186
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_15",
+      "distance": 2.6,
+      "operation": "join",
+      "direction": "positive",
+      "targets": [
+        "__sh_6"
+      ],
+      "start_offset": -0.5
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 3.1,
+      "top_diameter": 4.2067700722609915,
+      "height": 1.0,
+      "base": [
+        0.0,
+        0.0,
+        1.1
+      ],
+      "axis": "Z",
+      "operation": "join",
+      "targets": [
+        "__sh_6"
+      ]
+    }
+  },
+  {
+    "command": "solid.move",
+    "params": {
+      "bodies": [
+        "__sh_6"
+      ],
+      "matrix": [
+        0.0,
+        0.0,
+        -1.0,
+        -16.9,
+        0.0,
+        1.0,
+        0.0,
+        22.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "copy": false
+    }
+  },
+  {
+    "command": "solid.combine",
+    "params": {
+      "target": "carriage",
+      "tools": [
+        "__sh_6"
+      ],
+      "operation": "cut",
+      "keep_tools": false
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -10.5,
+          22.0,
+          -0.0
+        ],
+        "x_dir": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_16"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.0,
+          3.1754265
+        ],
+        [
+          -2.75,
+          1.5877132
+        ],
+        [
+          -2.75,
+          -1.5877132
+        ],
+        [
+          0.0,
+          -3.1754265
+        ],
+        [
+          2.75,
+          -1.5877132
+        ],
+        [
+          2.75,
+          1.5877132
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_16",
+      "distance": 6.4,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "carriage"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          3.887802276,
+          -14.1,
+          -4.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "name": "sk_17"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -0.6299999999999999,
+          100.0
+        ],
+        [
+          -0.63,
+          -6.339725
+        ],
+        [
+          -0.59803,
+          -6.794882
+        ],
+        [
+          -0.502747,
+          -7.241101
+        ],
+        [
+          -0.346022,
+          -7.669619
+        ],
+        [
+          -0.130934,
+          -8.072021
+        ],
+        [
+          0.138294,
+          -8.440405
+        ],
+        [
+          0.456376,
+          -8.767536
+        ],
+        [
+          0.817063,
+          -9.04699
+        ],
+        [
+          1.213275,
+          -9.273279
+        ],
+        [
+          1.637229,
+          -9.441961
+        ],
+        [
+          2.0806,
+          -9.549721
+        ],
+        [
+          2.534681,
+          -9.594444
+        ],
+        [
+          2.990556,
+          -9.575252
+        ],
+        [
+          3.439272,
+          -9.492521
+        ],
+        [
+          3.872017,
+          -9.347877
+        ],
+        [
+          4.280293,
+          -9.144159
+        ],
+        [
+          4.656083,
+          -8.885368
+        ],
+        [
+          4.992006,
+          -8.576587
+        ],
+        [
+          5.281466,
+          -8.223879
+        ],
+        [
+          5.518779,
+          -7.83417
+        ],
+        [
+          5.699284,
+          -7.415113
+        ],
+        [
+          5.819437,
+          -6.974939
+        ],
+        [
+          5.876878,
+          -6.52229
+        ],
+        [
+          5.870479,
+          -6.066056
+        ],
+        [
+          5.800365,
+          -5.615197
+        ],
+        [
+          5.667915,
+          -5.178565
+        ],
+        [
+          5.475727,
+          -4.764736
+        ],
+        [
+          5.227578,
+          -4.381836
+        ],
+        [
+          4.92834,
+          -4.037385
+        ],
+        [
+          1.38,
+          -0.489045
+        ],
+        [
+          1.38,
+          100.0
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.75,
+          -1.81066
+        ],
+        [
+          0.75,
+          -6.339725
+        ],
+        [
+          0.76842,
+          -6.601971
+        ],
+        [
+          0.823319,
+          -6.859068
+        ],
+        [
+          0.913619,
+          -7.105966
+        ],
+        [
+          1.037545,
+          -7.337817
+        ],
+        [
+          1.192666,
+          -7.550067
+        ],
+        [
+          1.375934,
+          -7.73855
+        ],
+        [
+          1.58375,
+          -7.899562
+        ],
+        [
+          1.812034,
+          -8.029942
+        ],
+        [
+          2.056302,
+          -8.127131
+        ],
+        [
+          2.311758,
+          -8.189219
+        ],
+        [
+          2.573385,
+          -8.214987
+        ],
+        [
+          2.836045,
+          -8.203929
+        ],
+        [
+          3.094581,
+          -8.156262
+        ],
+        [
+          3.343914,
+          -8.072923
+        ],
+        [
+          3.579149,
+          -7.955547
+        ],
+        [
+          3.795667,
+          -7.806441
+        ],
+        [
+          3.989215,
+          -7.628531
+        ],
+        [
+          4.155992,
+          -7.425312
+        ],
+        [
+          4.292724,
+          -7.200775
+        ],
+        [
+          4.396725,
+          -6.959328
+        ],
+        [
+          4.465953,
+          -6.705714
+        ],
+        [
+          4.499049,
+          -6.444913
+        ],
+        [
+          4.495362,
+          -6.182046
+        ],
+        [
+          4.454965,
+          -5.922276
+        ],
+        [
+          4.378651,
+          -5.670703
+        ],
+        [
+          4.267919,
+          -5.432268
+        ],
+        [
+          4.124944,
+          -5.211654
+        ],
+        [
+          3.952532,
+          -5.013192
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_17",
+      "distance": 14.1,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "carriage"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 2.8,
+      "height": 100.0,
+      "base": [
+        6.513802276,
+        -0.0,
+        2.35
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "carriage"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 4.9,
+      "height": 2.0,
+      "base": [
+        6.513802276,
+        -15.3,
+        2.35
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "carriage"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          3.887802276,
+          -14.1,
+          18.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_18"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -0.6299999999999999,
+          100.0
+        ],
+        [
+          -0.63,
+          -6.339725
+        ],
+        [
+          -0.59803,
+          -6.794882
+        ],
+        [
+          -0.502747,
+          -7.241101
+        ],
+        [
+          -0.346022,
+          -7.669619
+        ],
+        [
+          -0.130934,
+          -8.072021
+        ],
+        [
+          0.138294,
+          -8.440405
+        ],
+        [
+          0.456376,
+          -8.767536
+        ],
+        [
+          0.817063,
+          -9.04699
+        ],
+        [
+          1.213275,
+          -9.273279
+        ],
+        [
+          1.637229,
+          -9.441961
+        ],
+        [
+          2.0806,
+          -9.549721
+        ],
+        [
+          2.534681,
+          -9.594444
+        ],
+        [
+          2.990556,
+          -9.575252
+        ],
+        [
+          3.439272,
+          -9.492521
+        ],
+        [
+          3.872017,
+          -9.347877
+        ],
+        [
+          4.280293,
+          -9.144159
+        ],
+        [
+          4.656083,
+          -8.885368
+        ],
+        [
+          4.992006,
+          -8.576587
+        ],
+        [
+          5.281466,
+          -8.223879
+        ],
+        [
+          5.518779,
+          -7.83417
+        ],
+        [
+          5.699284,
+          -7.415113
+        ],
+        [
+          5.819437,
+          -6.974939
+        ],
+        [
+          5.876878,
+          -6.52229
+        ],
+        [
+          5.870479,
+          -6.066056
+        ],
+        [
+          5.800365,
+          -5.615197
+        ],
+        [
+          5.667915,
+          -5.178565
+        ],
+        [
+          5.475727,
+          -4.764736
+        ],
+        [
+          5.227578,
+          -4.381836
+        ],
+        [
+          4.92834,
+          -4.037385
+        ],
+        [
+          1.38,
+          -0.489045
+        ],
+        [
+          1.38,
+          100.0
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.75,
+          -1.81066
+        ],
+        [
+          0.75,
+          -6.339725
+        ],
+        [
+          0.76842,
+          -6.601971
+        ],
+        [
+          0.823319,
+          -6.859068
+        ],
+        [
+          0.913619,
+          -7.105966
+        ],
+        [
+          1.037545,
+          -7.337817
+        ],
+        [
+          1.192666,
+          -7.550067
+        ],
+        [
+          1.375934,
+          -7.73855
+        ],
+        [
+          1.58375,
+          -7.899562
+        ],
+        [
+          1.812034,
+          -8.029942
+        ],
+        [
+          2.056302,
+          -8.127131
+        ],
+        [
+          2.311758,
+          -8.189219
+        ],
+        [
+          2.573385,
+          -8.214987
+        ],
+        [
+          2.836045,
+          -8.203929
+        ],
+        [
+          3.094581,
+          -8.156262
+        ],
+        [
+          3.343914,
+          -8.072923
+        ],
+        [
+          3.579149,
+          -7.955547
+        ],
+        [
+          3.795667,
+          -7.806441
+        ],
+        [
+          3.989215,
+          -7.628531
+        ],
+        [
+          4.155992,
+          -7.425312
+        ],
+        [
+          4.292724,
+          -7.200775
+        ],
+        [
+          4.396725,
+          -6.959328
+        ],
+        [
+          4.465953,
+          -6.705714
+        ],
+        [
+          4.499049,
+          -6.444913
+        ],
+        [
+          4.495362,
+          -6.182046
+        ],
+        [
+          4.454965,
+          -5.922276
+        ],
+        [
+          4.378651,
+          -5.670703
+        ],
+        [
+          4.267919,
+          -5.432268
+        ],
+        [
+          4.124944,
+          -5.211654
+        ],
+        [
+          3.952532,
+          -5.013192
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_18",
+      "distance": 14.1,
+      "operation": "cut",
+      "direction": "negative",
+      "targets": [
+        "carriage"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 2.8,
+      "height": 100.0,
+      "base": [
+        6.513802276,
+        -0.0,
+        11.65
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "carriage"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 4.9,
+      "height": 2.0,
+      "base": [
+        6.513802276,
+        -15.3,
+        11.65
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "carriage"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 2.8,
+      "height": 100.0,
+      "base": [
+        0.4,
+        0.0,
+        7.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "carriage"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 4.9,
+      "height": 2.0,
+      "base": [
+        0.4,
+        -15.3,
+        7.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "carriage"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 2.8,
+      "height": 100.0,
+      "base": [
+        0.4,
+        -0.0,
+        -10.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "carriage"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 4.9,
+      "height": 2.0,
+      "base": [
+        0.4,
+        -15.3,
+        -10.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "carriage"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 2.8,
+      "height": 100.0,
+      "base": [
+        7.6,
+        -0.0,
+        -10.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "carriage"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 4.9,
+      "height": 2.0,
+      "base": [
+        7.6,
+        -15.3,
+        -10.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "carriage"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 2.8,
+      "height": 100.0,
+      "base": [
+        0.4,
+        0.0,
+        24.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "carriage"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 4.9,
+      "height": 2.0,
+      "base": [
+        0.4,
+        -15.3,
+        24.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "carriage"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 2.8,
+      "height": 100.0,
+      "base": [
+        7.6,
+        0.0,
+        24.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "carriage"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 4.9,
+      "height": 2.0,
+      "base": [
+        7.6,
+        -15.3,
+        24.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "carriage"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 40.0,
+      "width": 100.0,
+      "height": 40.0,
+      "corner": [
+        -42.99,
+        -50.0,
+        17.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "carriage"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          8.9,
+          0.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_flag"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -30.5,
+          17.0
+        ],
+        [
+          -30.5,
+          23.5
+        ],
+        [
+          -24.0,
+          23.5
+        ],
+        [
+          -13.0,
+          17.0
+        ],
+        [
+          -13.0,
+          10.5
+        ],
+        [
+          -19.5,
+          10.5
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_flag",
+      "distance": 2.2,
+      "operation": "join",
+      "direction": "negative",
+      "targets": [
+        "carriage"
+      ]
+    }
+  },
+  {
+    "command": "solid.move",
+    "params": {
+      "bodies": [
+        "carriage"
+      ],
+      "matrix": [
+        -1.0,
+        -0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "copy": false
+    }
+  },
+  {
+    "command": "appearance.assign",
+    "params": {
+      "bodies": [
+        "carriage"
+      ],
+      "color": "#22b14c",
+      "pbr": {
+        "metallic": 0.0,
+        "roughness": 0.45,
+        "dielectric_ior": 1.5
+      }
+    }
+  }
+]

@@ -1,0 +1,3855 @@
+[
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "belt_width",
+      "expression": "9",
+      "unit": "mm",
+      "comment": "Belt width"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "nteeth",
+      "expression": "16",
+      "unit": "",
+      "comment": "Pulley tooth count"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "upper_h",
+      "expression": "31.0",
+      "unit": "mm",
+      "comment": "Upper extension height"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "lower_h",
+      "expression": "16.0",
+      "unit": "mm",
+      "comment": "Lower extension height"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "motor_standoff",
+      "expression": "4.0",
+      "unit": "mm",
+      "comment": "Extra standoff for 24 mm motor shaft"
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 40.0,
+      "width": 6.0,
+      "height": 89.0,
+      "center": [
+        0.0,
+        3.0,
+        7.5
+      ],
+      "operation": "new",
+      "body_name": "motor_mount_lower"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          3.5,
+          0.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_col_hull"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          8.581482361301928,
+          -2.7125929445207726
+        ],
+        [
+          16.674486281012612,
+          22.890205487594955
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        10.0,
+        25.0
+      ],
+      "start": [
+        16.674486281012612,
+        22.890205487594955
+      ],
+      "end": [
+        3.711720615539112,
+        28.075311753784355
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          3.711720615539112,
+          28.075311753784355
+        ],
+        [
+          -8.084930637164,
+          3.953972254865598
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        -8.084930637164,
+        3.953972254865598
+      ],
+      "end": [
+        8.581482361301928,
+        -2.7125929445207726
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_col_hull",
+      "distance": 50.0,
+      "operation": "cut",
+      "direction": "negative",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "name": "sk_2"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -3.4394767,
+          -5.5154329
+        ],
+        [
+          0.0,
+          -7.6603235
+        ],
+        [
+          3.4394767,
+          -5.5154329
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        3.4394767,
+        -5.5154329
+      ],
+      "end": [
+        -3.4394767,
+        -5.5154329
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_2",
+      "distance": 50.0,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          10.0,
+          2.3,
+          25.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "name": "sk_3"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -4.9491239,
+          -6.2853936
+        ],
+        [
+          0.0,
+          -10.1823376
+        ],
+        [
+          4.9491239,
+          -6.2853936
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        4.9491239,
+        -6.2853936
+      ],
+      "end": [
+        -4.9491239,
+        -6.2853936
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_3",
+      "distance": 150.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 100.0,
+      "width": 100.0,
+      "height": 100.0,
+      "corner": [
+        0.0,
+        3.5,
+        -9.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "radius": 6.0,
+      "height": 100.0,
+      "base": [
+        13.0,
+        7.0,
+        -9.0
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 100.0,
+      "width": 100.0,
+      "height": 100.0,
+      "corner": [
+        13.0,
+        -25.0,
+        -9.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          25.0,
+          0.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "name": "sk_motor_plate"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          18.25,
+          21.0
+        ],
+        [
+          -18.25,
+          21.0
+        ],
+        [
+          -21.0,
+          18.25
+        ],
+        [
+          -21.0,
+          -18.25
+        ],
+        [
+          -18.25,
+          -21.0
+        ],
+        [
+          18.25,
+          -21.0
+        ],
+        [
+          21.0,
+          -18.25
+        ],
+        [
+          21.0,
+          18.25
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_motor_plate",
+      "distance": 8.0,
+      "operation": "new",
+      "direction": "negative",
+      "body_name": "__mp"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          25.0,
+          0.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_idler_holder"
+    }
+  },
+  {
+    "command": "sketch.slot.center_to_center",
+    "params": {
+      "p0": [
+        10.0,
+        25.0
+      ],
+      "p1": [
+        10.0,
+        15.0
+      ],
+      "width": 16.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_idler_holder",
+      "distance": 8.0,
+      "operation": "join",
+      "direction": "positive",
+      "targets": [
+        "__mp"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          16.5,
+          0.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_idler_cut"
+    }
+  },
+  {
+    "command": "sketch.slot.center_to_center",
+    "params": {
+      "p0": [
+        10.0,
+        25.0
+      ],
+      "p1": [
+        30.0,
+        18.0
+      ],
+      "width": 20.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_idler_cut",
+      "distance": 20.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "__mp"
+      ]
+    }
+  },
+  {
+    "command": "solid.combine",
+    "params": {
+      "target": "motor_mount_lower",
+      "tools": [
+        "__mp"
+      ],
+      "operation": "join",
+      "keep_tools": false
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 9.0,
+      "top_diameter": 8.0,
+      "height": 0.5,
+      "base": [
+        10.0,
+        17.0,
+        25.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "operation": "join",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 5.95,
+      "width": 6.0,
+      "height": 89.0,
+      "center": [
+        10.0,
+        -3.0,
+        7.5
+      ],
+      "operation": "join",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 14.0,
+      "top_diameter": 8.0,
+      "height": 3.0,
+      "base": [
+        10.0,
+        0.0,
+        25.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "operation": "new",
+      "body_name": "__ism"
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 5.9,
+      "width": 20.0,
+      "height": 20.0,
+      "center": [
+        10.0,
+        0.0,
+        25.0
+      ],
+      "operation": "intersect",
+      "targets": [
+        "__ism"
+      ]
+    }
+  },
+  {
+    "command": "solid.combine",
+    "params": {
+      "target": "motor_mount_lower",
+      "tools": [
+        "__ism"
+      ],
+      "operation": "join",
+      "keep_tools": false
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 6.0,
+      "width": 26.0,
+      "height": 89.0,
+      "center": [
+        -23.0,
+        -7.0,
+        7.5
+      ],
+      "operation": "join",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -18.25,
+          0.0,
+          0.0
+        ],
+        "x_dir": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_idler_cover"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          25.0,
+          21.0
+        ],
+        [
+          25.0,
+          37.0
+        ],
+        [
+          20.0,
+          42.0
+        ],
+        [
+          6.0,
+          42.0
+        ],
+        [
+          6.0,
+          52.0
+        ],
+        [
+          0.0,
+          52.0
+        ],
+        [
+          0.0,
+          29.0
+        ],
+        [
+          20.0,
+          13.0
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_idler_cover",
+      "distance": 32.75,
+      "operation": "new",
+      "direction": "positive",
+      "body_name": "__cov"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_idler_open"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          2.0,
+          0.0
+        ],
+        [
+          2.0,
+          29.0
+        ],
+        [
+          17.0,
+          39.0
+        ],
+        [
+          17.0,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_idler_open",
+      "distance": 33.0,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "__cov"
+      ]
+    }
+  },
+  {
+    "command": "solid.combine",
+    "params": {
+      "target": "motor_mount_lower",
+      "tools": [
+        "__cov"
+      ],
+      "operation": "join",
+      "keep_tools": false
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -18.25,
+          0.0,
+          0.0
+        ],
+        "x_dir": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_conduit"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.0,
+          17.0
+        ],
+        [
+          24.0,
+          3.666666666666666
+        ],
+        [
+          24.0,
+          14.666666666666666
+        ],
+        [
+          0.0,
+          28.0
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_conduit",
+      "distance": 5.5,
+      "operation": "join",
+      "direction": "positive",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 6.0,
+      "height": 10.0,
+      "base": [
+        -15.5,
+        6.0,
+        -15.5
+      ],
+      "axis": "Y",
+      "operation": "join",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -15.5,
+          6.0,
+          -21.0
+        ],
+        "x_dir": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_foot_-1"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.0,
+          5.5
+        ],
+        [
+          0.0,
+          -16.0
+        ],
+        [
+          8.5,
+          -16.0
+        ],
+        [
+          18.5,
+          0.0
+        ],
+        [
+          18.5,
+          5.5
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_foot_-1",
+      "distance": 6.0,
+      "operation": "join",
+      "direction": "symmetric",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 6.0,
+      "height": 10.0,
+      "base": [
+        15.5,
+        6.0,
+        -15.5
+      ],
+      "axis": "Y",
+      "operation": "join",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          15.5,
+          6.0,
+          -21.0
+        ],
+        "x_dir": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_foot_1"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.0,
+          5.5
+        ],
+        [
+          0.0,
+          -16.0
+        ],
+        [
+          8.5,
+          -16.0
+        ],
+        [
+          18.5,
+          0.0
+        ],
+        [
+          18.5,
+          5.5
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_foot_1",
+      "distance": 6.0,
+      "operation": "join",
+      "direction": "symmetric",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          10.0,
+          4.0,
+          46.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "name": "sk_12"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -1.1313708,
+          -1.1313708
+        ],
+        [
+          0.0,
+          -2.2627417
+        ],
+        [
+          1.1313708,
+          -1.1313708
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        1.1313708,
+        -1.1313708
+      ],
+      "end": [
+        -1.1313708,
+        -1.1313708
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_12",
+      "distance": 100.0,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          10.0,
+          4.0,
+          46.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "name": "sk_13"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -2.0152543,
+          -2.0152543
+        ],
+        [
+          0.0,
+          -4.0305087
+        ],
+        [
+          2.0152543,
+          -2.0152543
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        2.0152543,
+        -2.0152543
+      ],
+      "end": [
+        -2.0152543,
+        -2.0152543
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_13",
+      "distance": 100.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -10.0,
+          4.0,
+          46.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "name": "sk_14"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -1.1313708,
+          -1.1313708
+        ],
+        [
+          0.0,
+          -2.2627417
+        ],
+        [
+          1.1313708,
+          -1.1313708
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        1.1313708,
+        -1.1313708
+      ],
+      "end": [
+        -1.1313708,
+        -1.1313708
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_14",
+      "distance": 100.0,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -10.0,
+          4.0,
+          46.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "name": "sk_15"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -2.0152543,
+          -2.0152543
+        ],
+        [
+          0.0,
+          -4.0305087
+        ],
+        [
+          2.0152543,
+          -2.0152543
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        2.0152543,
+        -2.0152543
+      ],
+      "end": [
+        -2.0152543,
+        -2.0152543
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_15",
+      "distance": 100.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          10.0,
+          4.0,
+          -30.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "name": "sk_16"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -1.8384776,
+          -1.8384776
+        ],
+        [
+          0.0,
+          -3.6769553
+        ],
+        [
+          1.8384776,
+          -1.8384776
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        1.8384776,
+        -1.8384776
+      ],
+      "end": [
+        -1.8384776,
+        -1.8384776
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_16",
+      "distance": 100.0,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          10.0,
+          4.0,
+          -30.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "name": "sk_17"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -2.4936583,
+          -3.3172531
+        ],
+        [
+          0.0,
+          -5.1917956
+        ],
+        [
+          2.4936583,
+          -3.3172531
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        2.4936583,
+        -3.3172531
+      ],
+      "end": [
+        -2.4936583,
+        -3.3172531
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_17",
+      "distance": 100.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -10.0,
+          4.0,
+          -30.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "name": "sk_18"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -1.8384776,
+          -1.8384776
+        ],
+        [
+          0.0,
+          -3.6769553
+        ],
+        [
+          1.8384776,
+          -1.8384776
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        1.8384776,
+        -1.8384776
+      ],
+      "end": [
+        -1.8384776,
+        -1.8384776
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_18",
+      "distance": 100.0,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -10.0,
+          4.0,
+          -30.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "name": "sk_19"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -2.4936583,
+          -3.3172531
+        ],
+        [
+          0.0,
+          -5.1917956
+        ],
+        [
+          2.4936583,
+          -3.3172531
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        2.4936583,
+        -3.3172531
+      ],
+      "end": [
+        -2.4936583,
+        -3.3172531
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_19",
+      "distance": 100.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -22.0,
+          -10.0,
+          -25.0
+        ],
+        "x_dir": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_20"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          1.9445436,
+          -1.9445436
+        ],
+        [
+          3.8890873,
+          0.0
+        ],
+        [
+          1.9445436,
+          1.9445436
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        1.9445436,
+        1.9445436
+      ],
+      "end": [
+        1.9445436,
+        -1.9445436
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_20",
+      "distance": 20.0,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -22.0,
+          -10.0,
+          -25.0
+        ],
+        "x_dir": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_21"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          3.7123106,
+          -3.7123106
+        ],
+        [
+          7.4246212,
+          0.0
+        ],
+        [
+          3.7123106,
+          3.7123106
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        3.7123106,
+        3.7123106
+      ],
+      "end": [
+        3.7123106,
+        -3.7123106
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_21",
+      "distance": 20.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -22.0,
+          -10.0,
+          35.0
+        ],
+        "x_dir": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_22"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          1.9445436,
+          -1.9445436
+        ],
+        [
+          3.8890873,
+          0.0
+        ],
+        [
+          1.9445436,
+          1.9445436
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        1.9445436,
+        1.9445436
+      ],
+      "end": [
+        1.9445436,
+        -1.9445436
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_22",
+      "distance": 20.0,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -22.0,
+          -10.0,
+          35.0
+        ],
+        "x_dir": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_23"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          3.7123106,
+          -3.7123106
+        ],
+        [
+          7.4246212,
+          0.0
+        ],
+        [
+          3.7123106,
+          3.7123106
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        3.7123106,
+        3.7123106
+      ],
+      "end": [
+        3.7123106,
+        -3.7123106
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_23",
+      "distance": 20.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -22.0,
+          -10.0,
+          5.0
+        ],
+        "x_dir": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_24"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          1.9445436,
+          -1.9445436
+        ],
+        [
+          3.8890873,
+          0.0
+        ],
+        [
+          1.9445436,
+          1.9445436
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        1.9445436,
+        1.9445436
+      ],
+      "end": [
+        1.9445436,
+        -1.9445436
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_24",
+      "distance": 20.0,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -22.0,
+          -10.0,
+          5.0
+        ],
+        "x_dir": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_25"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          3.7123106,
+          -3.7123106
+        ],
+        [
+          7.4246212,
+          0.0
+        ],
+        [
+          3.7123106,
+          3.7123106
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        3.7123106,
+        3.7123106
+      ],
+      "end": [
+        3.7123106,
+        -3.7123106
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_25",
+      "distance": 20.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          24.0,
+          0.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_motor_center_open"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -12.5,
+          0.0
+        ],
+        [
+          -12.5,
+          -22.5
+        ],
+        [
+          12.5,
+          -22.5
+        ],
+        [
+          12.5,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        12.5,
+        0.0
+      ],
+      "end": [
+        6.6143783,
+        10.6066017
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          6.6143783,
+          10.6066017
+        ],
+        [
+          0.0,
+          14.7313913
+        ],
+        [
+          -6.6143783,
+          10.6066017
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        -6.6143783,
+        10.6066017
+      ],
+      "end": [
+        -12.5,
+        0.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_motor_center_open",
+      "distance": 24.0,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -15.5,
+          4.6,
+          -15.5
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_27"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          1.1313708,
+          1.1313708
+        ],
+        [
+          0.0,
+          2.2627417
+        ],
+        [
+          -1.1313708,
+          1.1313708
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        -1.1313708,
+        1.1313708
+      ],
+      "end": [
+        1.1313708,
+        1.1313708
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_27",
+      "distance": 100.0,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -15.5,
+          4.6,
+          -15.5
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_28"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          1.9445436,
+          1.9445436
+        ],
+        [
+          0.0,
+          3.8890873
+        ],
+        [
+          -1.9445436,
+          1.9445436
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        -1.9445436,
+        1.9445436
+      ],
+      "end": [
+        1.9445436,
+        1.9445436
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_28",
+      "distance": 5.61,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -15.5,
+          4.6,
+          15.5
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_29"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          1.1313708,
+          1.1313708
+        ],
+        [
+          0.0,
+          2.2627417
+        ],
+        [
+          -1.1313708,
+          1.1313708
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        -1.1313708,
+        1.1313708
+      ],
+      "end": [
+        1.1313708,
+        1.1313708
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_29",
+      "distance": 100.0,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -15.5,
+          4.6,
+          15.5
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_30"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          1.9445436,
+          1.9445436
+        ],
+        [
+          0.0,
+          3.8890873
+        ],
+        [
+          -1.9445436,
+          1.9445436
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        -1.9445436,
+        1.9445436
+      ],
+      "end": [
+        1.9445436,
+        1.9445436
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_30",
+      "distance": 5.61,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          15.5,
+          4.6,
+          -15.5
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_31"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          1.1313708,
+          1.1313708
+        ],
+        [
+          0.0,
+          2.2627417
+        ],
+        [
+          -1.1313708,
+          1.1313708
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        -1.1313708,
+        1.1313708
+      ],
+      "end": [
+        1.1313708,
+        1.1313708
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_31",
+      "distance": 100.0,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          15.5,
+          4.6,
+          -15.5
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_32"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          1.9445436,
+          1.9445436
+        ],
+        [
+          0.0,
+          3.8890873
+        ],
+        [
+          -1.9445436,
+          1.9445436
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        -1.9445436,
+        1.9445436
+      ],
+      "end": [
+        1.9445436,
+        1.9445436
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_32",
+      "distance": 5.61,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          15.5,
+          4.6,
+          15.5
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_33"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          1.1313708,
+          1.1313708
+        ],
+        [
+          0.0,
+          2.2627417
+        ],
+        [
+          -1.1313708,
+          1.1313708
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        -1.1313708,
+        1.1313708
+      ],
+      "end": [
+        1.1313708,
+        1.1313708
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_33",
+      "distance": 100.0,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          15.5,
+          23.0,
+          15.5
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_34"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          1.9445436,
+          1.9445436
+        ],
+        [
+          0.0,
+          3.8890873
+        ],
+        [
+          -1.9445436,
+          1.9445436
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        -1.9445436,
+        1.9445436
+      ],
+      "end": [
+        1.9445436,
+        1.9445436
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_34",
+      "distance": 8.1,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          10.0,
+          -7.0,
+          25.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "name": "sk_35"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -1.3493332,
+          -2.1637468
+        ],
+        [
+          0.0,
+          -3.0052038
+        ],
+        [
+          1.3493332,
+          -2.1637468
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        1.3493332,
+        -2.1637468
+      ],
+      "end": [
+        -1.3493332,
+        -2.1637468
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_35",
+      "distance": 30.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          10.0,
+          -7.0,
+          25.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "name": "sk_36"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -0.8466404,
+          -1.357645
+        ],
+        [
+          0.0,
+          -1.8856181
+        ],
+        [
+          0.8466404,
+          -1.357645
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "start": [
+        0.8466404,
+        -1.357645
+      ],
+      "end": [
+        -0.8466404,
+        -1.357645
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_36",
+      "distance": 100.0,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          10.0,
+          -8.0,
+          25.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "name": "sk_idler_flare_0"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -1.3493332,
+          -2.59649616
+        ],
+        [
+          -0.0,
+          -3.6062445599999995
+        ],
+        [
+          1.3493332,
+          -2.59649616
+        ],
+        [
+          0.0,
+          3.0599999999999996
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          10.0,
+          -7.0,
+          25.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "name": "sk_idler_flare_1"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -1.3493332,
+          -2.1637468
+        ],
+        [
+          -0.0,
+          -3.0052038
+        ],
+        [
+          1.3493332,
+          -2.1637468
+        ],
+        [
+          0.0,
+          2.55
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.loft",
+    "params": {
+      "sections": [
+        {
+          "sketch": "sk_idler_flare_0"
+        },
+        {
+          "sketch": "sk_idler_flare_1"
+        }
+      ],
+      "operation": "cut",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -2.6,
+          0.0,
+          52.0
+        ],
+        "x_dir": [
+          0.707106781,
+          0.0,
+          -0.707106781
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_39"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        5.0,
+        50.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_39",
+      "distance": 10.0,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          18.5,
+          0.0,
+          52.0
+        ],
+        "x_dir": [
+          0.707106781,
+          0.0,
+          -0.707106781
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_40"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        5.0,
+        50.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_40",
+      "distance": 10.0,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_mb_bot",
+      "offset": 0.0
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -7.5,
+          3.5
+        ],
+        [
+          1.0,
+          3.5
+        ],
+        [
+          1.0,
+          13.0
+        ],
+        [
+          0.0,
+          17.5
+        ],
+        [
+          -7.5,
+          17.5
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_mb_top",
+      "offset": 60.0
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -6.0,
+          3.5
+        ],
+        [
+          1.0,
+          3.5
+        ],
+        [
+          1.0,
+          13.0
+        ],
+        [
+          -2.5,
+          16.5
+        ],
+        [
+          -6.0,
+          16.5
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_mb_bot",
+      "distance": 1.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "solid.loft",
+    "params": {
+      "sections": [
+        {
+          "sketch": "sk_mb_bot"
+        },
+        {
+          "sketch": "sk_mb_top"
+        }
+      ],
+      "operation": "cut",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          5.0,
+          0.0,
+          0.0
+        ],
+        "x_dir": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_lower_tnut"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -11.3,
+          -75.3
+        ],
+        [
+          -1.3,
+          -75.3
+        ],
+        [
+          -1.3,
+          -25.299999999999997
+        ],
+        [
+          -6.8,
+          -22.299999999999997
+        ],
+        [
+          -7.8,
+          -22.299999999999997
+        ],
+        [
+          -11.3,
+          -25.299999999999997
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_lower_tnut",
+      "distance": 10.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 10.0,
+      "width": 10.0,
+      "height": 50.0,
+      "center": [
+        10.0,
+        -5.7,
+        67.2
+      ],
+      "operation": "cut",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -26.0,
+          6.0,
+          7.5
+        ],
+        "x_dir": [
+          0.707106781,
+          0.707106781,
+          0.0
+        ],
+        "y_dir": [
+          -0.707106781,
+          0.707106781,
+          0.0
+        ]
+      },
+      "name": "sk_44"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        2.121320343559643,
+        2.121320343559643
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_44",
+      "distance": 91.0,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -26.0,
+          -20.0,
+          7.5
+        ],
+        "x_dir": [
+          0.707106781,
+          0.707106781,
+          0.0
+        ],
+        "y_dir": [
+          -0.707106781,
+          0.707106781,
+          0.0
+        ]
+      },
+      "name": "sk_45"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        1.4142135623730951,
+        1.4142135623730951
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_45",
+      "distance": 91.0,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -23.0,
+          -20.0,
+          52.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.707106781,
+          0.707106781
+        ]
+      },
+      "name": "sk_46"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        5.0,
+        4.242640687119286
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_46",
+      "distance": 8.485281374238571,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -23.0,
+          -20.0,
+          -37.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.707106781,
+          0.707106781
+        ]
+      },
+      "name": "sk_47"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        5.0,
+        3.5355339059327378
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_47",
+      "distance": 7.0710678118654755,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -26.0,
+          -7.0,
+          52.0
+        ],
+        "x_dir": [
+          0.707106781,
+          0.0,
+          -0.707106781
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_48"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        2.8284271247461903,
+        15.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_48",
+      "distance": 5.656854249492381,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -26.0,
+          -7.0,
+          -37.0
+        ],
+        "x_dir": [
+          0.707106781,
+          0.0,
+          -0.707106781
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_49"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        2.8284271247461903,
+        15.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_49",
+      "distance": 5.656854249492381,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 10.5,
+      "top_diameter": 12.1,
+      "height": 0.8,
+      "base": [
+        -25.3,
+        -10.0,
+        -25.0
+      ],
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 10.5,
+      "top_diameter": 12.1,
+      "height": 0.8,
+      "base": [
+        -25.3,
+        -10.0,
+        35.0
+      ],
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 10.5,
+      "top_diameter": 12.1,
+      "height": 0.8,
+      "base": [
+        -25.3,
+        -10.0,
+        5.0
+      ],
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "motor_mount_lower"
+      ]
+    }
+  },
+  {
+    "command": "appearance.assign",
+    "params": {
+      "bodies": [
+        "motor_mount_lower"
+      ],
+      "color": "#1f2124",
+      "pbr": {
+        "metallic": 0.0,
+        "roughness": 0.55,
+        "dielectric_ior": 1.5
+      }
+    }
+  }
+]
