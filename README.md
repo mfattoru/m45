@@ -12,3 +12,11 @@ and instructions will be added as they are finished.
 As a source repository, thus only includes and tracks the OpenSCAD
 source files. Snapshots/releases with automatically generated STLs
 will be added once a workflow for generation has been set up.
+
+## Documentation
+
+- [Project Documentation](docs/README.md)
+- [Changelog](docs/CHANGELOG.md)
+- [Bill of Materials](BOM.md)
+- [Printed Parts Guide](PRINTING.md)
+- [SolidCraft CAD Plan](PLAN.md)
