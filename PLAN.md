@@ -47,7 +47,7 @@ cad/
 | `kinematic_bed_mount` | — | `pin_d=3.0`, `pin_len=20.0`, `pin_spacing=5.5`, `screw_d=5.3`, `cbore_d=10.2`, `height=10.0`, `with_magnet=True` (`Ø8×3`), `styled=True` |
 | `rod_end` | `ballcupend.scad` | `od=15.6`, `bd=9.58`, `sd=11`, `ad=6.15`, `ao=10`, `sl=20`, `cso=-5`, `lca=55` |
 | `bed_corner_cover`, `bed_corner_cover_left` | — | `sl=270`, `thickness=3.0`, `r_inner=128.0`, `screw_d=5.3`, `lip_height=22.5`, `bed_gap=3.0` (`r_lip_in=138.0`), `lip_top_w=3.0`, `r_slope_out=162.0` (gentle-slope shroud + Ø10 M5 counterbores), `styled=True`; perpendicular KBM end faces (`s_start=26.3`, `0.3 mm` clearance); left variant adds nozzle brush tray (`37.6×8.4`), `Ø6×3` magnetic plinth & pocketed purge bucket bay |
-| `purge_bucket` | — | Removable drop-in purge bucket (`5-sided`, `2 mm` walls, `4 mm` floor, `18 mm` tall) with 2x `Ø6×3` bottom-loaded magnets |
+| `purge_bucket` | — | Removable drop-in full-corner-deck purge bucket (~36.5 ml interior capacity, `2 mm` walls, `4 mm` floor, `18 mm` tall) with 2x symmetric `Ø6×3` bottom-loaded magnets |
 | `m45_assembly` | `m45.scad` | `h=600`, `d=355.09`, `bd=270`, `sl=270`, `arm_length=300`, `eho=24`, `belt_width=9`, `bed final v1.1.step`, `Mellow All Metal NF-Crazy-Volcano v17.step`, kinematic mounts + Ø8×3 magnets, corner covers (2x standard + 1x left w/ brush & Ø6×3 magnetic purge bucket), vertex accent inlays, rod ends, 695ZZ bearings & 16T/20T pulleys |
 
 ## Verification Strategy (TDD)

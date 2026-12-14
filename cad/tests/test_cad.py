@@ -144,18 +144,18 @@ class TestSimpleParts(unittest.TestCase, CadVerificationMixin):
             "bed_corner_cover_left",
             expected_bbox_min=(-102.98, 85.41, 0.0),
             expected_bbox_max=(102.98, 169.44, 22.5),
-            min_volume=60000.0,
-            max_volume=150000.0,
+            min_volume=42000.0,
+            max_volume=100000.0,
             tol=0.5,
         )
 
     def test_purge_bucket(self) -> None:
         self.verify_part(
             "purge_bucket",
-            expected_bbox_min=(-69.17, 133.84, 0.0),
-            expected_bbox_max=(-31.49, 165.44, 18.0),
-            min_volume=3500.0,
-            max_volume=9500.0,
+            expected_bbox_min=(-69.17, 132.41, 0.0),
+            expected_bbox_max=(69.17, 166.44, 18.0),
+            min_volume=18000.0,
+            max_volume=26000.0,
             tol=0.5,
         )
 

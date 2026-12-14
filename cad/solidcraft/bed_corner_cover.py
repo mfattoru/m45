@@ -81,23 +81,37 @@ def left_purge_geometry(sl: float = 270.0, thickness: float = 3.0) -> dict[str, 
         to_tower(-18.5, 145.2),
     ])
 
-    # 5-sided purge bucket footprint on -X side (2 mm inside 60° side edge, 4 mm inside y_top)
-    p1 = to_tower(-19.0, 148.0)
-    p2 = to_tower(17.0, 148.0)
+    # Full-width corner deck purge bucket footprint behind brush & r=145 mm shroud arc
+    # (2 mm inside both 60° side edges, 3 mm inside y_top to clear 45° rear bevel, >=10.9 mm from M5 holes)
     rhs = k + 6.0
-    t3 = (rhs - (-p2[0] * c30 + p2[1] * s30)) / (-er_x * c30 + er_y * s30)
-    p3 = [round(p2[0] + t3 * er_x, 6), round(p2[1] + t3 * er_y, 6)]
-    y_btop = y_top - 4.0
-    p4 = [round(-(rhs - y_btop * s30) / c30, 6), round(y_btop, 6)]
-    t5 = (y_btop - p1[1]) / er_y
-    p5 = [round(p1[0] + t5 * er_x, 6), round(y_btop, 6)]
+    y_btop = y_top - 3.0
+    p_bl = to_tower(17.0, 148.0)
+    t_sl = (rhs - (-p_bl[0] * c30 + p_bl[1] * s30)) / (-er_x * c30 + er_y * s30)
+    p_sl = [round(p_bl[0] + t_sl * er_x, 6), round(p_bl[1] + t_sl * er_y, 6)]
+    p_tl = [round(-(rhs - y_btop * s30) / c30, 6), round(y_btop, 6)]
+    p_tr = [round((rhs - y_btop * s30) / c30, 6), round(y_btop, 6)]
+    p_sr = [round(-p_sl[0], 6), p_sl[1]]
+    p_br = [round(-p_bl[0], 6), p_bl[1]]
+    p_brush_r = to_tower(-21.0, 148.0)
 
-    bucket_outer_poly = _ensure_ccw([p1, p2, p3, p4, p5])
+    r_in = 145.0
+    ang_start = math.atan2(p_brush_r[1], p_brush_r[0]) - math.radians(3.0)
+    ang_end = math.atan2(p_br[1], p_br[0]) + math.radians(2.0)
+    n_arc = 8
+    arc_pts = [
+        [
+            round(r_in * math.cos(ang_start + (ang_end - ang_start) * (i / n_arc)), 6),
+            round(r_in * math.sin(ang_start + (ang_end - ang_start) * (i / n_arc)), 6),
+        ]
+        for i in range(n_arc + 1)
+    ]
+
+    bucket_outer_poly = _ensure_ccw([p_tl, p_sl, p_bl, p_brush_r, *arc_pts, p_br, p_sr, p_tr])
     bucket_inner_poly = _inset_ccw_polygon(bucket_outer_poly, 2.0)
 
     magnet_centers = [
-        to_tower(-9.0, 154.0),
-        to_tower(7.0, 154.0),
+        [-45.0, 152.0],
+        [45.0, 152.0],
     ]
 
     return {
