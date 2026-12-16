@@ -1,0 +1,312 @@
+[
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "k",
+      "expression": "126.094011",
+      "unit": "mm",
+      "comment": "Top 2040 beam centerline radius"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "rise",
+      "expression": "131.0",
+      "unit": "mm",
+      "comment": "Motor face height above top 2040 extrusions"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "foot_base_sk",
+      "offset": 0.0
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          19.0,
+          -10.0
+        ],
+        [
+          22.0,
+          -7.0
+        ],
+        [
+          22.0,
+          7.0
+        ],
+        [
+          19.0,
+          10.0
+        ],
+        [
+          -19.0,
+          10.0
+        ],
+        [
+          -22.0,
+          7.0
+        ],
+        [
+          -22.0,
+          -7.0
+        ],
+        [
+          -19.0,
+          -10.0
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "foot_base_sk",
+      "distance": 8.0,
+      "operation": "new",
+      "direction": "positive",
+      "body_name": "semitruck_prime_foot_l"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "foot_pyr_bot_sk",
+      "offset": 6.0
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          7.3,
+          -9.5
+        ],
+        [
+          9.5,
+          -7.3
+        ],
+        [
+          9.5,
+          7.3
+        ],
+        [
+          7.3,
+          9.5
+        ],
+        [
+          -7.3,
+          9.5
+        ],
+        [
+          -9.5,
+          7.3
+        ],
+        [
+          -9.5,
+          -7.3
+        ],
+        [
+          -7.3,
+          -9.5
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "foot_pyr_top_sk",
+      "offset": 20.0
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          9.427350427350426,
+          4.519796188034185
+        ],
+        [
+          11.427350427350426,
+          6.519796188034185
+        ],
+        [
+          11.427350427350426,
+          15.519796188034185
+        ],
+        [
+          9.427350427350426,
+          17.519796188034185
+        ],
+        [
+          -0.5726495726495733,
+          17.519796188034185
+        ],
+        [
+          -2.5726495726495733,
+          15.519796188034185
+        ],
+        [
+          -2.5726495726495733,
+          6.519796188034185
+        ],
+        [
+          -0.5726495726495733,
+          4.519796188034185
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.loft",
+    "params": {
+      "sections": [
+        {
+          "sketch": "foot_pyr_bot_sk"
+        },
+        {
+          "sketch": "foot_pyr_top_sk"
+        }
+      ],
+      "operation": "join",
+      "targets": [
+        "semitruck_prime_foot_l"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 6.15,
+      "height": 24.0,
+      "base": [
+        0.0,
+        0.0,
+        6.0
+      ],
+      "axis": [
+        0.24115978545708935,
+        0.6002532955308871,
+        0.7625863486075528
+      ],
+      "operation": "cut",
+      "targets": [
+        "semitruck_prime_foot_l"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 5.4,
+      "height": 12.0,
+      "base": [
+        -16.0,
+        0.0,
+        -2.0
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "semitruck_prime_foot_l"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 9.5,
+      "height": 5.0,
+      "base": [
+        -16.0,
+        0.0,
+        4.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "semitruck_prime_foot_l"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 5.4,
+      "height": 12.0,
+      "base": [
+        16.0,
+        0.0,
+        -2.0
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "semitruck_prime_foot_l"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 9.5,
+      "height": 5.0,
+      "base": [
+        16.0,
+        0.0,
+        4.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "semitruck_prime_foot_l"
+      ]
+    }
+  },
+  {
+    "command": "appearance.assign",
+    "params": {
+      "bodies": [
+        "semitruck_prime_foot_l"
+      ],
+      "color": "#7c3aed",
+      "pbr": {
+        "metallic": 0.0,
+        "roughness": 0.45,
+        "dielectric_ior": 1.5
+      }
+    }
+  }
+]

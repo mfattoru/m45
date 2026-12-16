@@ -463,29 +463,10 @@ def build_mid() -> list[dict[str, Any]]:
 
 
 def build_top() -> list[dict[str, Any]]:
-    """Build upper backpack shell with monolithic 50 mm top spacer and CPAP hose exit port."""
+    """Build upper Left-side electronics backpack shell with monolithic 50 mm top spacer and umbilical exit port."""
     b = SolidCraftBuilder()
     name = "backpack_top"
     _build_standing_end_shell(b, name)
-
-    # Top CPAP hose exit collar + Ø23 mm port centered on WS7040 outlet (Z_print = 0..4 -> z_asm = 596..600)
-    outlet_y = STANDOFF_DEPTH + WS7040_OUTLET_Z_S
-    b.cylinder(
-        diameter=29.0,
-        height=10.0,
-        base=[WS7040_OUTLET_X, outlet_y, 0.0],
-        axis="Z",
-        operation="join",
-        targets=[name],
-    )
-    b.cylinder(
-        diameter=23.0,
-        height=12.0,
-        base=[WS7040_OUTLET_X, outlet_y, -0.5],
-        axis="Z",
-        operation="cut",
-        targets=[name],
-    )
 
     # Toolhead umbilical exit collar + Ø16 mm port in top end cap (Z_print = 0..6 -> z_asm = 594..600)
     b.cylinder(
@@ -544,11 +525,8 @@ def _build_cover(variant: str) -> list[dict[str, Any]]:
                 dist_fan = math.hypot(cx - OCTOPUS_CX, cy - 150.0)
                 if 34.0 < dist_fan < 54.0:
                     continue
-            # Top cover: circular intake grille zone around WS7040 (40, 120) + 6015 fan ring over RPi4 (-64, 46)
+            # Top cover: 6015 fan mounting ring over RPi4 (-64, 46); uniform hex venting across right side
             if variant == "top":
-                dist_ws = math.hypot(cx - WS7040_CX, cy - 120.0)
-                if 24.0 < dist_ws < 38.0:
-                    continue
                 dist_rpi = math.hypot(cx - RPI_CX, cy - 46.0)
                 if 24.0 < dist_rpi < 40.0:
                     continue

@@ -1,0 +1,830 @@
+[
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "k",
+      "expression": "126.094011",
+      "unit": "mm",
+      "comment": "Top 2040 beam centerline radius"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "rise",
+      "expression": "131.0",
+      "unit": "mm",
+      "comment": "Motor face height above top 2040 extrusions"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "motor_ox",
+      "expression": "0.0",
+      "unit": "mm",
+      "comment": "Motor shaft X offset"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "motor_oy",
+      "expression": "0.0",
+      "unit": "mm",
+      "comment": "Motor shaft Y offset"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "hub_top_sk",
+      "offset": 0.0
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -22.0,
+          -34.0
+        ],
+        [
+          22.0,
+          -34.0
+        ],
+        [
+          40.444863729,
+          -2.052558883
+        ],
+        [
+          18.444863729,
+          36.052558883
+        ],
+        [
+          -18.444863729,
+          36.052558883
+        ],
+        [
+          -40.444863729,
+          -2.052558883
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "hub_mid_sk",
+      "offset": -8.0
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -26.5,
+          -41.5
+        ],
+        [
+          26.5,
+          -41.5
+        ],
+        [
+          49.190054257,
+          -2.1996732
+        ],
+        [
+          22.690054257,
+          43.6996732
+        ],
+        [
+          -22.690054257,
+          43.6996732
+        ],
+        [
+          -49.190054257,
+          -2.1996732
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "hub_bot_sk",
+      "offset": -24.0
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -30.0,
+          -52.5
+        ],
+        [
+          30.0,
+          -52.5
+        ],
+        [
+          60.466333699,
+          0.269237886
+        ],
+        [
+          30.466333699,
+          52.230762114
+        ],
+        [
+          -30.466333699,
+          52.230762114
+        ],
+        [
+          -60.466333699,
+          0.269237886
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.loft",
+    "params": {
+      "sections": [
+        {
+          "sketch": "hub_top_sk"
+        },
+        {
+          "sketch": "hub_mid_sk"
+        },
+        {
+          "sketch": "hub_bot_sk"
+        }
+      ],
+      "operation": "new",
+      "body_name": "semitruck_prime_hub"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "hub_cav_top_sk",
+      "offset": -10.0
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.0,
+          30.5
+        ],
+        [
+          -26.4137748,
+          15.25
+        ],
+        [
+          -26.4137748,
+          -15.25
+        ],
+        [
+          0.0,
+          -30.5
+        ],
+        [
+          26.4137748,
+          -15.25
+        ],
+        [
+          26.4137748,
+          15.25
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "hub_cav_bot_sk",
+      "offset": -24.5
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.0,
+          35.0
+        ],
+        [
+          -30.3108891,
+          17.5
+        ],
+        [
+          -30.3108891,
+          -17.5
+        ],
+        [
+          0.0,
+          -35.0
+        ],
+        [
+          30.3108891,
+          -17.5
+        ],
+        [
+          30.3108891,
+          17.5
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.loft",
+    "params": {
+      "sections": [
+        {
+          "sketch": "hub_cav_top_sk"
+        },
+        {
+          "sketch": "hub_cav_bot_sk"
+        }
+      ],
+      "operation": "cut",
+      "targets": [
+        "semitruck_prime_hub"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          -24.0,
+          0.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "arch_0"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -10.0,
+          -24.5
+        ],
+        [
+          10.0,
+          -24.5
+        ],
+        [
+          10.0,
+          -22.0
+        ],
+        [
+          0.0,
+          -12.0
+        ],
+        [
+          -10.0,
+          -22.0
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "arch_0",
+      "distance": 32.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "semitruck_prime_hub"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          20.784609691,
+          12.0,
+          0.0
+        ],
+        "x_dir": [
+          -0.5,
+          0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          -0.0,
+          -0.0,
+          1.0
+        ]
+      },
+      "name": "arch_120"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -10.0,
+          -24.5
+        ],
+        [
+          10.0,
+          -24.5
+        ],
+        [
+          10.0,
+          -22.0
+        ],
+        [
+          0.0,
+          -12.0
+        ],
+        [
+          -10.0,
+          -22.0
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "arch_120",
+      "distance": 32.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "semitruck_prime_hub"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -20.784609691,
+          12.0,
+          0.0
+        ],
+        "x_dir": [
+          -0.5,
+          -0.866025404,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          -0.0,
+          1.0
+        ]
+      },
+      "name": "arch_240"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -10.0,
+          -24.5
+        ],
+        [
+          10.0,
+          -24.5
+        ],
+        [
+          10.0,
+          -22.0
+        ],
+        [
+          0.0,
+          -12.0
+        ],
+        [
+          -10.0,
+          -22.0
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "arch_240",
+      "distance": 32.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "semitruck_prime_hub"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 6.15,
+      "height": 30.0,
+      "base": [
+        -17.035360858171643,
+        -31.59898681787645,
+        -4.949654605569789
+      ],
+      "axis": [
+        -0.24115978545708935,
+        -0.6002532955308871,
+        -0.7625863486075528
+      ],
+      "operation": "cut",
+      "targets": [
+        "semitruck_prime_hub"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 6.15,
+      "height": 30.0,
+      "base": [
+        17.035360858171643,
+        -31.59898681787645,
+        -4.949654605569789
+      ],
+      "axis": [
+        0.24115978545708935,
+        -0.6002532955308871,
+        -0.7625863486075528
+      ],
+      "operation": "cut",
+      "targets": [
+        "semitruck_prime_hub"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 6.15,
+      "height": 30.0,
+      "base": [
+        35.883205747551756,
+        1.0464381432451617,
+        -4.949654605564694
+      ],
+      "axis": [
+        0.6404144953620605,
+        0.09127614718870956,
+        -0.7625863486088263
+      ],
+      "operation": "cut",
+      "targets": [
+        "semitruck_prime_hub"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 6.15,
+      "height": 30.0,
+      "base": [
+        18.84784488938259,
+        30.552548674628376,
+        -4.94965460556634
+      ],
+      "axis": [
+        0.3992547099043531,
+        0.5089771483429054,
+        -0.762586348608415
+      ],
+      "operation": "cut",
+      "targets": [
+        "semitruck_prime_hub"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 6.15,
+      "height": 30.0,
+      "base": [
+        -18.84784488938259,
+        30.552548674628376,
+        -4.94965460556634
+      ],
+      "axis": [
+        -0.3992547099043531,
+        0.5089771483429054,
+        -0.762586348608415
+      ],
+      "operation": "cut",
+      "targets": [
+        "semitruck_prime_hub"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 6.15,
+      "height": 30.0,
+      "base": [
+        -35.883205747551756,
+        1.0464381432451617,
+        -4.949654605564694
+      ],
+      "axis": [
+        -0.6404144953620605,
+        0.09127614718870956,
+        -0.7625863486088263
+      ],
+      "operation": "cut",
+      "targets": [
+        "semitruck_prime_hub"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 22.5,
+      "height": 14.0,
+      "base": [
+        0.0,
+        0.0,
+        -12.0
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "semitruck_prime_hub"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.4,
+      "height": 14.0,
+      "base": [
+        -15.5,
+        -15.5,
+        -12.0
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "semitruck_prime_hub"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 6.2,
+      "height": 5.0,
+      "base": [
+        -15.5,
+        -15.5,
+        -10.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "semitruck_prime_hub"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.4,
+      "height": 14.0,
+      "base": [
+        -15.5,
+        15.5,
+        -12.0
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "semitruck_prime_hub"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 6.2,
+      "height": 5.0,
+      "base": [
+        -15.5,
+        15.5,
+        -10.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "semitruck_prime_hub"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.4,
+      "height": 14.0,
+      "base": [
+        15.5,
+        -15.5,
+        -12.0
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "semitruck_prime_hub"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 6.2,
+      "height": 5.0,
+      "base": [
+        15.5,
+        -15.5,
+        -10.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "semitruck_prime_hub"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.4,
+      "height": 14.0,
+      "base": [
+        15.5,
+        15.5,
+        -12.0
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "semitruck_prime_hub"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 6.2,
+      "height": 5.0,
+      "base": [
+        15.5,
+        15.5,
+        -10.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "semitruck_prime_hub"
+      ]
+    }
+  },
+  {
+    "command": "solid.move",
+    "params": {
+      "bodies": [
+        "semitruck_prime_hub"
+      ],
+      "matrix": [
+        -1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "copy": false
+    }
+  },
+  {
+    "command": "appearance.assign",
+    "params": {
+      "bodies": [
+        "semitruck_prime_hub"
+      ],
+      "color": "#7c3aed",
+      "pbr": {
+        "metallic": 0.0,
+        "roughness": 0.45,
+        "dielectric_ior": 1.5
+      }
+    }
+  }
+]

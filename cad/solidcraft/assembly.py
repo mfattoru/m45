@@ -55,11 +55,35 @@ def _ensure_part_steps() -> None:
         "din_mount_pmt200": ("cad.solidcraft.din_mounts", "build_pmt200", {}),
         "din_mount_octopus": ("cad.solidcraft.din_mounts", "build_octopus", {}),
         "din_mount_rpi4": ("cad.solidcraft.din_mounts", "build_rpi4", {}),
-        "din_mount_ws7040": ("cad.solidcraft.din_mounts", "build_ws7040", {}),
-        "din_mount_cpap_driver": ("cad.solidcraft.din_mounts", "build_cpap_driver", {}),
+        "cpap_muffler_intake": ("cad.solidcraft.cpap_muffler", "build_intake_muffler", {}),
+        "cpap_muffler_exhaust": ("cad.solidcraft.cpap_muffler", "build_exhaust_muffler", {}),
+        "muffler_cradle": ("cad.solidcraft.cpap_muffler", "build_muffler_cradle", {}),
+        "ws7040_acoustic_mount": ("cad.solidcraft.cpap_muffler", "build_ws7040_acoustic_mount", {}),
+        "cpap_backpack_bottom": ("cad.solidcraft.cpap_backpack", "build_bottom", {}),
+        "cpap_backpack_mid": ("cad.solidcraft.cpap_backpack", "build_mid", {}),
+        "cpap_backpack_top": ("cad.solidcraft.cpap_backpack", "build_top", {}),
+        "cpap_backpack_cover_bottom": ("cad.solidcraft.cpap_backpack", "build_cover_bottom", {}),
+        "cpap_backpack_cover_mid": ("cad.solidcraft.cpap_backpack", "build_cover_mid", {}),
+        "cpap_backpack_cover_top": ("cad.solidcraft.cpap_backpack", "build_cover_top", {}),
         "bottom_cover_sector": ("cad.solidcraft.bottom_cover", "build_sector", {}),
         "bottom_cover_backpack": ("cad.solidcraft.bottom_cover", "build_backpack_sector", {}),
         "bottom_cable_duct": ("cad.solidcraft.bottom_cover", "build_cable_duct", {}),
+        "semitruck_telescope_housing": ("cad.solidcraft.semitruck_telescope", "build_housing", {}),
+        "semitruck_telescope_insert": ("cad.solidcraft.semitruck_telescope", "build_insert", {}),
+        "semitruck_telescope_stabilizer": ("cad.solidcraft.semitruck_telescope", "build_stabilizer", {}),
+        "semitruck_ujoint_center": ("cad.solidcraft.semitruck_ujoint", "build_center", {}),
+        "semitruck_ujoint_arm": ("cad.solidcraft.semitruck_ujoint", "build_arm", {"sw": 6.0}),
+        "semitruck_ujoint_big": ("cad.solidcraft.semitruck_ujoint", "build_arm", {"sw": 10.0}),
+        "semitruck_ujoint_motorend": ("cad.solidcraft.semitruck_ujoint", "build_end", {"d_cut": True, "shaft_depth": 100.0, "shaft_diameter": 5.05}),
+        "semitruck_ujoint_3mmend": ("cad.solidcraft.semitruck_ujoint", "build_end", {"d_cut": False, "shaft_depth": 8.0, "shaft_diameter": 3.0}),
+        "semitruck_noncannonical_bottom": ("cad.solidcraft.semitruck_noncannonical", "build_bottom", {}),
+        "semitruck_noncannonical_top": ("cad.solidcraft.semitruck_noncannonical", "build_top", {}),
+        "semitruck_noncannonical_insert": ("cad.solidcraft.semitruck_noncannonical", "build_insert", {}),
+        "semitruck_noncannonical_insert_cover": ("cad.solidcraft.semitruck_noncannonical", "build_insert_cover", {}),
+        "semitruck_wormwheel_hgxv1": ("cad.solidcraft.semitruck_wormwheel", "build", {}),
+        "semitruck_prime_hub": ("cad.solidcraft.semitruck_prime_hexapod", "build_hub", {}),
+        "semitruck_prime_foot_l": ("cad.solidcraft.semitruck_prime_hexapod", "build_foot", {"mirror": True}),
+        "semitruck_prime_foot_r": ("cad.solidcraft.semitruck_prime_hexapod", "build_foot", {"mirror": False}),
     }
     import importlib
 
@@ -116,6 +140,71 @@ def _draw_profile_2020_with_offset(b: SolidCraftBuilder, cy: float) -> None:
     b.sketch_polygon(pts, closed=True)
 
 
+def _add_cpap_hose_loft(
+    b: SolidCraftBuilder,
+    body_name: str,
+    waypoints: list[tuple[tuple[float, float, float], tuple[float, float, float]]],
+    diameter: float = 22.0,
+    samples_per_seg: int = 8,
+) -> None:
+    """Loft a smooth 3D circular CPAP hose through (point, tangent) Hermite waypoints."""
+
+    def _norm(v: tuple[float, float, float]) -> tuple[float, float, float]:
+        ln = math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2])
+        return (v[0] / ln, v[1] / ln, v[2] / ln) if ln > 1e-9 else (0.0, 0.0, 1.0)
+
+    def _cross(a: tuple[float, float, float], c: tuple[float, float, float]) -> tuple[float, float, float]:
+        return (a[1] * c[2] - a[2] * c[1], a[2] * c[0] - a[0] * c[2], a[0] * c[1] - a[1] * c[0])
+
+    def _dot(a: tuple[float, float, float], c: tuple[float, float, float]) -> float:
+        return a[0] * c[0] + a[1] * c[1] + a[2] * c[2]
+
+    pts_tans: list[tuple[tuple[float, float, float], tuple[float, float, float]]] = []
+    for seg_i in range(len(waypoints) - 1):
+        p0, m0 = waypoints[seg_i]
+        p1, m1 = waypoints[seg_i + 1]
+        n_steps = samples_per_seg
+        start_k = 0 if seg_i == 0 else 1
+        for k in range(start_k, n_steps + 1):
+            t = k / n_steps
+            t2, t3 = t * t, t * t * t
+            h00 = 2 * t3 - 3 * t2 + 1
+            h10 = t3 - 2 * t2 + t
+            h01 = -2 * t3 + 3 * t2
+            h11 = t3 - t2
+            pt = tuple(h00 * p0[i] + h10 * m0[i] + h01 * p1[i] + h11 * m1[i] for i in range(3))
+            dh00 = 6 * t2 - 6 * t
+            dh10 = 3 * t2 - 4 * t + 1
+            dh01 = -6 * t2 + 6 * t
+            dh11 = 3 * t2 - 2 * t
+            tan = _norm(tuple(dh00 * p0[i] + dh10 * m0[i] + dh01 * p1[i] + dh11 * m1[i] for i in range(3)))
+            pts_tans.append((pt, tan))
+
+    # Parallel-transport frame along curve so circular cross-sections never twist
+    t0 = pts_tans[0][1]
+    ref = (1.0, 0.0, 0.0) if abs(t0[0]) < 0.85 else (0.0, 1.0, 0.0)
+    u_vec = _norm(_cross(t0, ref))
+    v_vec = _norm(_cross(t0, u_vec))
+
+    sections: list[dict[str, Any]] = []
+    for idx, (pt, tan) in enumerate(pts_tans):
+        if idx > 0:
+            # Project previous u_vec onto plane perpendicular to current tan
+            d = _dot(u_vec, tan)
+            u_proj = (u_vec[0] - d * tan[0], u_vec[1] - d * tan[1], u_vec[2] - d * tan[2])
+            u_vec = _norm(u_proj)
+            v_vec = _norm(_cross(tan, u_vec))
+        sk = b.create_sketch(
+            plane={"origin": [round(pt[0], 4), round(pt[1], 4), round(pt[2], 4)], "x_dir": list(u_vec), "y_dir": list(v_vec)},
+            name=f"sk_{body_name}_{idx}",
+        )
+        b.sketch_circle([0.0, 0.0], diameter=diameter)
+        b.finish_sketch()
+        sections.append({"sketch": sk})
+
+    b.cmd("solid.loft", sections=sections, operation="new", body_name=body_name)
+
+
 def _nema17_oct_pts(inset: float = 0.0) -> list[list[float]]:
     w_long = 21.0
     w_short = (32.0 - inset) / 2.0
@@ -131,6 +220,20 @@ def _nema17_oct_pts(inset: float = 0.0) -> list[list[float]]:
     ]
 
 
+def _z_to_dir_matrix(u: tuple[float, float, float]) -> Mat4:
+    """Minimal-rotation orthonormal Mat4 mapping +Z to unit vector u."""
+    ux, uy, uz = u
+    k_inv = 1.0 / (1.0 + uz)
+    return Mat4(
+        [
+            [1.0 - ux * ux * k_inv, -ux * uy * k_inv, ux, 0.0],
+            [-ux * uy * k_inv, 1.0 - uy * uy * k_inv, uy, 0.0],
+            [-ux, -uy, uz, 0.0],
+            [0.0, 0.0, 0.0, 1.0],
+        ]
+    )
+
+
 def _rig_delta_kinematics(
     b: SolidCraftBuilder,
     h: float,
@@ -140,8 +243,10 @@ def _rig_delta_kinematics(
     z_eff_balls: float,
     z_car: float,
     nozzle_z: float,
+    p_motor_ujoint: tuple[float, float, float],
+    p_worm_ujoint: tuple[float, float, float],
 ) -> None:
-    """Create components, rigid groups, grounding, and closed-loop Delta joints."""
+    """Create components, rigid groups, grounding, and closed-loop Delta + extruder shaft joints."""
     static_occurrences: list[str] = [
         "backpack_bottom:1",
         "backpack_mid:1",
@@ -156,15 +261,34 @@ def _rig_delta_kinematics(
         "rpi4:1",
         "cpap_driver:1",
         "ws7040:1",
+        "cpap_intake_tube_90:1",
+        "ws7040_acoustic_mount:1",
+        "cpap_muffler_intake:1",
+        "cpap_muffler_exhaust:1",
+        "cpap_backpack_bottom:1",
+        "cpap_backpack_mid:1",
+        "cpap_backpack_top:1",
+        "cpap_backpack_cover_bottom:1",
+        "cpap_backpack_cover_mid:1",
+        "cpap_backpack_cover_top:1",
         "bottom_cover_backpack:1",
         "bottom_cable_duct:1",
+        "ujoint_motorend:1",
+        "semitruck_prime_hub:1",
     ]
+    for idx in range(3):
+        static_occurrences.extend([
+            f"semitruck_prime_foot_r_{idx}:1",
+            f"semitruck_prime_foot_l_{idx}:1",
+        ])
     for idx in range(2):
         static_occurrences.append(f"bottom_cover_sector_{idx}:1")
-    for mount_key in ("lrs200", "pmt200", "octopus", "rpi4", "ws7040", "cpap_driver"):
+    for mount_key in ("lrs200", "pmt200", "octopus", "rpi4"):
         static_occurrences.append(f"din_mount_{mount_key}:1")
-    for clip_i in range(14):
+    for clip_i in range(10):
         static_occurrences.append(f"din_clip_{clip_i}:1")
+    for cradle_i in range(4):
+        static_occurrences.append(f"muffler_cradle_{cradle_i}:1")
     for idx in range(3):
         static_occurrences.extend([
             f"vertex_lower_{idx}:1",
@@ -187,7 +311,21 @@ def _rig_delta_kinematics(
     b.cmd("component.create", name="Effector", parent="root", activate=False)
     b.cmd(
         "component.move_bodies",
-        bodies=["nozzle_extender", "nozzle_extender_sock", "v6_nozzle"],
+        bodies=[
+            "nozzle_extender",
+            "nozzle_extender_sock",
+            "v6_nozzle",
+            "hgx_hob",
+            "hob_shaft_3mm",
+            "wormwheel_f3_8m_0",
+            "wormwheel_f3_8m_1",
+            "idler_mr63_0",
+            "idler_mr63_1",
+            "worm_gear",
+            "worm_shaft_3mm",
+            "worm_f3_8m_0",
+            "worm_f3_8m_1",
+        ],
         component="Effector",
     )
     b.cmd("occurrence.ground", occurrence="effector_hotend:1", grounded=False)
@@ -203,6 +341,12 @@ def _rig_delta_kinematics(
             "effector_barbell_0:1",
             "effector_barbell_1:1",
             "effector_barbell_2:1",
+            "effector_noncannonical_bottom:1",
+            "effector_noncannonical_top:1",
+            "effector_noncannonical_insert:1",
+            "effector_noncannonical_insert_cover:1",
+            "effector_wormwheel:1",
+            "effector_ujoint_3mmend:1",
         ],
     )
 
@@ -291,6 +435,77 @@ def _rig_delta_kinematics(
                 b={"occurrence": "Effector", "point": p_bot, "z": [0.0, 0.0, 1.0]},
                 quiet=True,
             )
+
+    # Semitruck Prime telescoping double-Cardan extruder shaft coupled to Effector (2x ball + 1x slider = 7 DOF)
+    b.cmd("component.create", name="Extruder_Shaft_Upper", parent="root", activate=False)
+    b.cmd(
+        "component.move_bodies",
+        bodies=["cf_tube_10x10", "bearing_603zz_0", "bearing_603zz_1", "bearing_603zz_2", "bearing_603zz_3"],
+        component="Extruder_Shaft_Upper",
+    )
+    b.cmd(
+        "joint.rigid_group",
+        occurrences=[
+            "Extruder_Shaft_Upper:1",
+            "ujoint_top_center:1",
+            "ujoint_big:1",
+            "telescope_housing:1",
+            "telescope_insert_0:1",
+            "telescope_insert_1:1",
+            "telescope_insert_2:1",
+            "telescope_insert_3:1",
+        ],
+    )
+    b.cmd(
+        "joint.create",
+        type="ball",
+        name="Extruder_Top_Ball",
+        flip=True,
+        a={"occurrence": "root", "point": list(p_motor_ujoint), "z": [0.0, 0.0, 1.0]},
+        b={"occurrence": "Extruder_Shaft_Upper", "point": list(p_motor_ujoint), "z": [0.0, 0.0, 1.0]},
+        quiet=True,
+    )
+
+    b.cmd("component.create", name="Extruder_Shaft_Lower", parent="root", activate=False)
+    b.cmd("component.move_bodies", bodies=["cf_tube_6x6"], component="Extruder_Shaft_Lower")
+    b.cmd(
+        "joint.rigid_group",
+        occurrences=[
+            "Extruder_Shaft_Lower:1",
+            "telescope_stabilizer:1",
+            "ujoint_bot_arm:1",
+            "ujoint_bot_center:1",
+        ],
+    )
+    du_x = p_motor_ujoint[0] - p_worm_ujoint[0]
+    du_y = p_motor_ujoint[1] - p_worm_ujoint[1]
+    du_z = p_motor_ujoint[2] - p_worm_ujoint[2]
+    du_norm = math.sqrt(du_x * du_x + du_y * du_y + du_z * du_z)
+    u_slide = [du_x / du_norm, du_y / du_norm, du_z / du_norm]
+    p_slide_mid = [
+        0.5 * (p_motor_ujoint[0] + p_worm_ujoint[0]),
+        0.5 * (p_motor_ujoint[1] + p_worm_ujoint[1]),
+        0.5 * (p_motor_ujoint[2] + p_worm_ujoint[2]),
+    ]
+    b.cmd(
+        "joint.create",
+        type="slider",
+        name="Extruder_Telescope_Slide",
+        flip=True,
+        limits=[[-40.0, 230.0]],
+        a={"occurrence": "Extruder_Shaft_Upper", "point": p_slide_mid, "z": u_slide},
+        b={"occurrence": "Extruder_Shaft_Lower", "point": p_slide_mid, "z": u_slide},
+        quiet=True,
+    )
+    b.cmd(
+        "joint.create",
+        type="ball",
+        name="Extruder_Bot_Ball",
+        flip=True,
+        a={"occurrence": "Extruder_Shaft_Lower", "point": list(p_worm_ujoint), "z": [0.0, 0.0, 1.0]},
+        b={"occurrence": "Effector", "point": list(p_worm_ujoint), "z": [0.0, 0.0, 1.0]},
+        quiet=True,
+    )
 
 
 def build(
@@ -776,6 +991,254 @@ def build(
         t_ebb = t_eff @ Mat4.rotate_z(a_deg) @ Mat4.translate(0.0, -eho, 7.1 / 2.0)
         b.cmd("file.insert_step", path=str(STEP_DIR / "barbell.step"), name=f"effector_barbell_{idx}", matrix=t_ebb.flat16(), link=False)
 
+    # Semitruck Noncannonical (HGX v1) toolhead extruder mounted on NF-Crazy heatsink top (z_eff=35.1)
+    from cad.solidcraft import semitruck_noncannonical as nc
+
+    t_nc = t_eff @ Mat4.translate(0.0, 0.0, 35.1 + 11.25) @ Mat4.rotate_z(90.0 - nc.SA)
+    b.cmd(
+        "file.insert_step",
+        path=str(STEP_DIR / "semitruck_noncannonical_bottom.step"),
+        name="effector_noncannonical_bottom",
+        matrix=t_nc.flat16(),
+        link=False,
+    )
+    b.cmd(
+        "file.insert_step",
+        path=str(STEP_DIR / "semitruck_noncannonical_top.step"),
+        name="effector_noncannonical_top",
+        matrix=(t_nc @ Mat4.rotate_y(180.0)).flat16(),
+        link=False,
+    )
+    b.cmd(
+        "file.insert_step",
+        path=str(STEP_DIR / "semitruck_noncannonical_insert.step"),
+        name="effector_noncannonical_insert",
+        matrix=(t_nc @ Mat4.rotate_x(90.0)).flat16(),
+        link=False,
+    )
+    b.cmd(
+        "file.insert_step",
+        path=str(STEP_DIR / "semitruck_noncannonical_insert_cover.step"),
+        name="effector_noncannonical_insert_cover",
+        matrix=(t_nc @ Mat4.rotate_y(90.0)).flat16(),
+        link=False,
+    )
+    t_ww = t_nc @ Mat4.translate(nc.X_HOB, -5.0, 0.0) @ Mat4.rotate_x(-90.0)
+    b.cmd(
+        "file.insert_step",
+        path=str(STEP_DIR / "semitruck_wormwheel_hgxv1.step"),
+        name="effector_wormwheel",
+        matrix=t_ww.flat16(),
+        link=False,
+    )
+
+    # Effector extruder hardware: HGX hob + shaft, F3-8M thrust bearings, MR63 idlers, 0.5m worm + 3 mm shaft
+    b.cylinder(
+        diameter=nc.HOD,
+        height=3.0,
+        base=t_nc.point((nc.X_HOB, 1.5, 0.0)),
+        axis=t_nc.vec((0.0, -1.0, 0.0)),
+        operation="new",
+        body_name="hgx_hob",
+    )
+    b.cylinder(
+        diameter=3.0,
+        height=16.0,
+        base=t_nc.point((nc.X_HOB, 5.0, 0.0)),
+        axis=t_nc.vec((0.0, -1.0, 0.0)),
+        operation="new",
+        body_name="hob_shaft_3mm",
+    )
+    for f_idx, y_f3 in enumerate((5.05, -7.55)):
+        b.cylinder(
+            diameter=8.0,
+            height=3.5,
+            base=t_nc.point((nc.X_HOB, y_f3, 0.0)),
+            axis=t_nc.vec((0.0, -1.0, 0.0)),
+            operation="new",
+            body_name=f"wormwheel_f3_8m_{f_idx}",
+        )
+        b.cylinder(
+            diameter=3.2,
+            height=3.7,
+            base=t_nc.point((nc.X_HOB, y_f3 + 0.1, 0.0)),
+            axis=t_nc.vec((0.0, -1.0, 0.0)),
+            operation="cut",
+            targets=[f"wormwheel_f3_8m_{f_idx}"],
+        )
+    for id_idx, a_id in enumerate((-nc.IBA / 2.0, nc.IBA / 2.0)):
+        t_id = t_nc @ Mat4.translate(nc.X_HOB, 0.0, 0.0) @ Mat4.rotate_y(a_id) @ Mat4.translate(-nc.HR - 2.0 * nc.FR - nc.BR + nc.IPL, 0.0, 0.0)
+        b.cylinder(
+            diameter=nc.IBD,
+            height=2.0,
+            base=t_id.point((0.0, 1.0, 0.0)),
+            axis=t_id.vec((0.0, -1.0, 0.0)),
+            operation="new",
+            body_name=f"idler_mr63_{id_idx}",
+        )
+        b.cylinder(
+            diameter=3.0,
+            height=2.4,
+            base=t_id.point((0.0, 1.2, 0.0)),
+            axis=t_id.vec((0.0, -1.0, 0.0)),
+            operation="cut",
+            targets=[f"idler_mr63_{id_idx}"],
+        )
+
+    b.cylinder(
+        diameter=nc.WOD,
+        height=nc.WL + nc.WSL,
+        base=t_nc.point((nc.X_WORM, nc.Y_WORM, -nc.WL / 2.0)),
+        axis=t_nc.vec((0.0, 0.0, 1.0)),
+        operation="new",
+        body_name="worm_gear",
+    )
+    b.cylinder(
+        diameter=3.0,
+        height=35.0,
+        base=t_nc.point((nc.X_WORM, nc.Y_WORM, -nc.WL / 2.0 - nc.WBT)),
+        axis=t_nc.vec((0.0, 0.0, 1.0)),
+        operation="new",
+        body_name="worm_shaft_3mm",
+    )
+    for w_idx, z_w_b in enumerate((-nc.WL / 2.0 - nc.WBT, nc.WL / 2.0 + nc.WSL)):
+        b.cylinder(
+            diameter=nc.WBD,
+            height=nc.WBT,
+            base=t_nc.point((nc.X_WORM, nc.Y_WORM, z_w_b)),
+            axis=t_nc.vec((0.0, 0.0, 1.0)),
+            operation="new",
+            body_name=f"worm_f3_8m_{w_idx}",
+        )
+        b.cylinder(
+            diameter=3.2,
+            height=nc.WBT + 0.4,
+            base=t_nc.point((nc.X_WORM, nc.Y_WORM, z_w_b - 0.2)),
+            axis=t_nc.vec((0.0, 0.0, 1.0)),
+            operation="cut",
+            targets=[f"worm_f3_8m_{w_idx}"],
+        )
+
+    # Lower 3 mm worm-shaft U-joint clamp (joint center at z_nc = 40.25)
+    t_uj_bot_end = t_nc @ Mat4.translate(nc.X_WORM, nc.Y_WORM, 40.25) @ Mat4.rotate_x(-90.0)
+    b.cmd(
+        "file.insert_step",
+        path=str(STEP_DIR / "semitruck_ujoint_3mmend.step"),
+        name="effector_ujoint_3mmend",
+        matrix=t_uj_bot_end.flat16(),
+        link=False,
+    )
+
+    # Semitruck Prime Leadshine 42CM06 (centered at bed (0,0)) + 6-rod hexapod mount + tilted telescoping Cardan shaft
+    from cad.solidcraft import semitruck_prime_hexapod as hx
+
+    p_worm_uj = t_uj_bot_end.point((0.0, 0.0, 0.0))
+    motor_ox, motor_oy = hx.DEFAULT_MOTOR_OX, hx.DEFAULT_MOTOR_OY
+    z_motor_face = h + hx.DEFAULT_RISE   # 731.0 when h=600
+    z_motor_ujoint = z_motor_face - 38.0  # 693.0 (24 mm shaft tip at Z=707 = 14 mm above U-joint center)
+    p_motor_uj = (motor_ox, motor_oy, z_motor_ujoint)
+    du = (p_motor_uj[0] - p_worm_uj[0], p_motor_uj[1] - p_worm_uj[1], p_motor_uj[2] - p_worm_uj[2])
+    l_shaft_home = math.sqrt(du[0] * du[0] + du[1] * du[1] + du[2] * du[2])
+    u_shaft = (du[0] / l_shaft_home, du[1] / l_shaft_home, du[2] / l_shaft_home)
+    m_shaft = _z_to_dir_matrix(u_shaft)
+    t_upper_origin = Mat4.translate(*p_motor_uj) @ m_shaft
+    t_lower_origin = Mat4.translate(*p_worm_uj) @ m_shaft
+
+    # Top hub (flip back from print orientation so motor face sits flush at z_motor_face)
+    b.cmd(
+        "file.insert_step",
+        path=str(STEP_DIR / "semitruck_prime_hub.step"),
+        name="semitruck_prime_hub",
+        matrix=(Mat4.translate(0.0, 0.0, z_motor_face) @ Mat4.rotate_y(180.0)).flat16(),
+        link=False,
+    )
+    for idx_hx, a_deg in enumerate((0.0, 120.0, 240.0)):
+        t_tower = Mat4.rotate_z(a_deg)
+        b.cmd(
+            "file.insert_step",
+            path=str(STEP_DIR / "semitruck_prime_foot_r.step"),
+            name=f"semitruck_prime_foot_r_{idx_hx}",
+            matrix=(t_tower @ Mat4.translate(hx.FOOT_S, -k, h)).flat16(),
+            link=False,
+        )
+        b.cmd(
+            "file.insert_step",
+            path=str(STEP_DIR / "semitruck_prime_foot_l.step"),
+            name=f"semitruck_prime_foot_l_{idx_hx}",
+            matrix=(t_tower @ Mat4.translate(-hx.FOOT_S, -k, h)).flat16(),
+            link=False,
+        )
+
+    # 6x Ø6x4 mm CF hexapod strut tubes spanning exact foot socket bottom to hub socket bottom
+    for s_idx, side, pf, ph, vu, rod_len in hx.strut_endpoints(k=k, rise=hx.DEFAULT_RISE, h=h):
+        s_tag = "l" if side < 0 else "r"
+        strut_name = f"prime_strut_{s_idx}_{s_tag}"
+        # Sketch perpendicular to vu at pf, extrude ring along +vu by rod_len
+        ref = (1.0, 0.0, 0.0) if abs(vu[0]) < 0.85 else (0.0, 1.0, 0.0)
+        ux = (vu[1] * ref[2] - vu[2] * ref[1], vu[2] * ref[0] - vu[0] * ref[2], vu[0] * ref[1] - vu[1] * ref[0])
+        u_norm = math.sqrt(ux[0] ** 2 + ux[1] ** 2 + ux[2] ** 2)
+        u_dir = [ux[0] / u_norm, ux[1] / u_norm, ux[2] / u_norm]
+        v_dir = [vu[1] * u_dir[2] - vu[2] * u_dir[1], vu[2] * u_dir[0] - vu[0] * u_dir[2], vu[0] * u_dir[1] - vu[1] * u_dir[0]]
+        sk_st = b.create_sketch(
+            plane={"origin": list(pf), "x_dir": u_dir, "y_dir": v_dir},
+            name=f"sk_{strut_name}",
+        )
+        b.sketch_circle([0.0, 0.0], diameter=hx.ROD_OD)
+        b.sketch_circle([0.0, 0.0], diameter=4.0)
+        b.finish_sketch()
+        b.extrude(sk_st, distance=rod_len, operation="new", body_name=strut_name)
+
+    # Leadshine 42CM06 NEMA17 (42x42x48 mm, downward 24 mm 5 mm shaft centered on (0,0))
+    b.cylinder(diameter=5.0, height=24.0, base=[motor_ox, motor_oy, z_motor_face - 24.0], axis="Z", operation="new", body_name="motor_extruder")
+    b.cylinder(diameter=22.0, height=2.0, base=[motor_ox, motor_oy, z_motor_face - 2.0], axis="Z", operation="join", targets=["motor_extruder"])
+    for seg_idx, (z_off, seg_h, inset) in enumerate(((0.0, 10.0, 0.0), (10.0, 28.0, 3.0), (38.0, 10.0, 0.0))):
+        sk_em = b.create_sketch("XY", offset=z_motor_face + z_off, name=f"sk_em_{seg_idx}")
+        b.sketch_polygon([[motor_ox + px, motor_oy + py] for px, py in _nema17_oct_pts(inset)], closed=True)
+        b.finish_sketch()
+        b.extrude(sk_em, distance=seg_h, operation="join", targets=["motor_extruder"])
+
+    # Upper motor-end U-joint (vertical on motor shaft) + upper Cardan shaft aligned along u_shaft
+    t_uj_mot = Mat4.translate(motor_ox, motor_oy, z_motor_ujoint) @ Mat4.rotate_x(90.0)
+    b.cmd("file.insert_step", path=str(STEP_DIR / "semitruck_ujoint_motorend.step"), name="ujoint_motorend", matrix=t_uj_mot.flat16(), link=False)
+    b.cmd("file.insert_step", path=str(STEP_DIR / "semitruck_ujoint_center.step"), name="ujoint_top_center", matrix=t_upper_origin.flat16(), link=False)
+    t_uj_big = t_upper_origin @ Mat4.rotate_z(90.0) @ Mat4.rotate_x(-90.0)
+    b.cmd("file.insert_step", path=str(STEP_DIR / "semitruck_ujoint_big.step"), name="ujoint_big", matrix=t_uj_big.flat16(), link=False)
+
+    # Outer 10x10 CF square tube (248 mm, 8.5x8.5 mm square ID) rotated 45 deg to match ujoint_big socket
+    l_outer_cf = 248.0
+    z_outer_bot_local = -16.0 - l_outer_cf
+    sk_cf10 = b.create_sketch_t(t_upper_origin @ Mat4.translate(0.0, 0.0, z_outer_bot_local) @ Mat4.rotate_z(45.0), name="sk_cf_outer_10x10")[0]
+    b.sketch_rect_center(0.0, 0.0, 10.0, 10.0)
+    b.sketch_rect_center(0.0, 0.0, 8.5, 8.5)
+    b.finish_sketch()
+    b.extrude(sk_cf10, distance=l_outer_cf, operation="new", body_name="cf_tube_10x10")
+
+    # Telescoping coupler (housing + 4x inserts + 4x 603ZZ bearings) at bottom end of 10x10 tube
+    z_tele_local = z_outer_bot_local - 10.0
+    t_tele = t_upper_origin @ Mat4.translate(0.0, 0.0, z_tele_local) @ Mat4.rotate_z(45.0)
+    b.cmd("file.insert_step", path=str(STEP_DIR / "semitruck_telescope_housing.step"), name="telescope_housing", matrix=t_tele.flat16(), link=False)
+    for ins_i, a_ins in enumerate((0.0, 90.0, 180.0, 270.0)):
+        t_ins = t_tele @ Mat4.rotate_z(a_ins - 45.0) @ Mat4.rotate_x(90.0)
+        b.cmd("file.insert_step", path=str(STEP_DIR / "semitruck_telescope_insert.step"), name=f"telescope_insert_{ins_i}", matrix=t_ins.flat16(), link=False)
+        t_603 = t_tele @ Mat4.rotate_z(a_ins) @ Mat4.translate(7.5, 0.0, 5.0) @ Mat4.rotate_x(90.0)
+        b.cylinder(diameter=9.0, height=5.0, base=t_603.point((0.0, 0.0, -2.5)), axis=t_603.vec((0.0, 0.0, 1.0)), operation="new", body_name=f"bearing_603zz_{ins_i}")
+        b.cylinder(diameter=3.0, height=5.4, base=t_603.point((0.0, 0.0, -2.7)), axis=t_603.vec((0.0, 0.0, 1.0)), operation="cut", targets=[f"bearing_603zz_{ins_i}"])
+
+    # Inner 6x6 CF square tube (267 mm, 4 mm round ID) + stabilizer + lower U-joint center & 6x6 arm along u_shaft
+    l_inner_cf = 267.0
+    z_inner_top_local = 16.0 + l_inner_cf
+    sk_cf6 = b.create_sketch_t(t_lower_origin @ Mat4.translate(0.0, 0.0, 16.0) @ Mat4.rotate_z(45.0), name="sk_cf_inner_6x6")[0]
+    b.sketch_rect_center(0.0, 0.0, 6.0, 6.0)
+    b.sketch_circle([0.0, 0.0], diameter=4.0)
+    b.finish_sketch()
+    b.extrude(sk_cf6, distance=l_inner_cf, operation="new", body_name="cf_tube_6x6")
+
+    t_stab = t_lower_origin @ Mat4.translate(0.0, 0.0, z_inner_top_local + 0.6) @ Mat4.rotate_z(45.0) @ Mat4.rotate_y(180.0)
+    b.cmd("file.insert_step", path=str(STEP_DIR / "semitruck_telescope_stabilizer.step"), name="telescope_stabilizer", matrix=t_stab.flat16(), link=False)
+    b.cmd("file.insert_step", path=str(STEP_DIR / "semitruck_ujoint_center.step"), name="ujoint_bot_center", matrix=t_lower_origin.flat16(), link=False)
+    t_uj_arm = t_lower_origin @ Mat4.rotate_z(90.0) @ Mat4.rotate_x(90.0)
+    b.cmd("file.insert_step", path=str(STEP_DIR / "semitruck_ujoint_arm.step"), name="ujoint_bot_arm", matrix=t_uj_arm.flat16(), link=False)
+
     # Modular 3-section Flat-Twin side-mount backpack on Left side face (idx=2, 240 deg)
     # Monolithic 50 mm spacers on bottom & top shells + 2 internal vertical TS35x7.5 DIN rails (x = +/-65 mm)
     from cad.solidcraft import backpack as bp
@@ -869,9 +1332,9 @@ def build(
         copy=False,
     )
 
-    # 3. 14x din_clip_heat_insert.step + 6x printable din_mount_*.step
+    # 3. 10x din_clip_heat_insert.step + 4x printable din_mount_*.step (WS7040 & CPAP driver moved to Right backpack)
     clip_idx = 0
-    for mount_key in ("lrs200", "pmt200", "octopus", "rpi4", "ws7040", "cpap_driver"):
+    for mount_key in ("lrs200", "pmt200", "octopus", "rpi4"):
         spec = dm.MOUNT_SPECS[mount_key]
         t_mount = t_bp_base @ Mat4.translate(spec["cx"], spec["cz"], dm.DIN_CLIP_Z_FLAT)
         b.cmd(
@@ -959,23 +1422,150 @@ def build(
     )
     b.cmd("file.insert_step", path=str(RPI4_STEP), name="rpi4", matrix=t_rpi.flat16(), link=False)
 
-    # 9. CPAP driver enclosure on din_mount_cpap_driver
-    drv_z0 = dm.DIN_CLIP_Z_FLAT + dm.MOUNT_SPECS["cpap_driver"]["plate_t"]
+    # Modular 3-section Right-side CPAP + Dual-Muffler Backpack (idx=1, 120 deg)
+    from cad.solidcraft import cpap_backpack as cbp
+    from cad.solidcraft import cpap_muffler as cm
+
+    t_right = Mat4.rotate_z(120.0)
+    t_cpap_base = t_right @ Mat4.translate(0.0, -v_bp_back_outer, 0.0) @ rot_side
+
+    cpap_shell_matrices = {
+        "bottom": t_right @ Mat4.translate(0.0, -v_horiz_outer, 0.0) @ Mat4.rotate_z(180.0),
+        "mid": t_right @ Mat4.translate(0.0, -v_bp_back_outer, bp.Z_BASE_MID) @ rot_side,
+        "top": t_right @ Mat4.translate(0.0, -v_horiz_outer, 600.0) @ Mat4.rotate_x(180.0),
+    }
+    for sec_name, z_base in (
+        ("bottom", bp.Z_BASE_BOTTOM),
+        ("mid", bp.Z_BASE_MID),
+        ("top", bp.Z_BASE_TOP),
+    ):
+        b.cmd(
+            "file.insert_step",
+            path=str(STEP_DIR / f"cpap_backpack_{sec_name}.step"),
+            name=f"cpap_backpack_{sec_name}",
+            matrix=cpap_shell_matrices[sec_name].flat16(),
+            link=False,
+        )
+        t_cpap_cov = t_right @ Mat4.translate(0.0, -(v_bp_back_outer + cbp.SHELL_DEPTH), z_base) @ rot_side
+        b.cmd(
+            "file.insert_step",
+            path=str(STEP_DIR / f"cpap_backpack_cover_{sec_name}.step"),
+            name=f"cpap_backpack_cover_{sec_name}",
+            matrix=t_cpap_cov.flat16(),
+            link=False,
+        )
+
+    # 9. CPAP driver enclosure on Right backpack bottom backplate standoffs
+    drv_z0 = bp.BACK_T + cbp.DRIVER_STANDOFF_H
     t_drv = (
-        t_bp_base
-        @ Mat4.translate(bp.DRIVER_CX, dm.MOUNT_SPECS["cpap_driver"]["cz"], drv_z0 + 14.55)
+        t_cpap_base
+        @ Mat4.translate(cbp.DRIVER_CX, cbp.DRIVER_CZ, drv_z0 + 14.55)
         @ Mat4.rotate_x(180.0)
     )
     b.cmd("file.insert_step", path=str(CPAP_DRIVER_STEP), name="cpap_driver", matrix=t_drv.flat16(), link=False)
 
-    # 10. 10WS7040 CPAP Blower on din_mount_ws7040 (outlet straight +Z into backpack_top Ø23 port)
+    # 10. WS7040 acoustic mount + 10WS7040 blower + 90-deg intake elbow
+    t_ws_mount = t_cpap_base @ Mat4.translate(cbp.WS7040_CX, cbp.WS7040_CZ, bp.BACK_T)
+    b.cmd(
+        "file.insert_step",
+        path=str(STEP_DIR / "ws7040_acoustic_mount.step"),
+        name="ws7040_acoustic_mount",
+        matrix=t_ws_mount.flat16(),
+        link=False,
+    )
     t_ws = (
-        t_bp_base
-        @ Mat4.translate(bp.WS7040_CX, dm.MOUNT_SPECS["ws7040"]["cz"], bp.WS7040_OUTLET_Z_S)
+        t_cpap_base
+        @ Mat4.translate(cbp.WS7040_CX, cbp.WS7040_CZ, cbp.WS7040_Z_S)
         @ Mat4.rotate_x(90.0)
         @ Mat4.rotate_y(90.0)
     )
     b.cmd("file.insert_step", path=str(WS7040_STEP), name="ws7040", matrix=t_ws.flat16(), link=False)
+
+    t_intake_elbow = (
+        t_cpap_base
+        @ Mat4.translate(cbp.WS7040_CX, cbp.WS7040_CZ, cbp.WS7040_Z_S + 24.5)
+        @ Mat4.rotate_x(180.0)
+    )
+    b.cmd(
+        "file.insert_step",
+        path=str(cm.INTAKE_TUBE_90_STEP),
+        name="cpap_intake_tube_90",
+        matrix=t_intake_elbow.flat16(),
+        link=False,
+    )
+
+    # 11. 4x muffler_cradle + dual CPAP mufflers (200 mm intake on Left, 150 mm exhaust on Right)
+    cradle_idx = 0
+    for cx, czs in (
+        (cbp.INTAKE_MUFFLER_CX, cbp.INTAKE_CRADLE_ZS),
+        (cbp.EXHAUST_MUFFLER_CX, cbp.EXHAUST_CRADLE_ZS),
+    ):
+        for cz in czs:
+            t_cr = t_cpap_base @ Mat4.translate(cx, cz, bp.BACK_T)
+            b.cmd(
+                "file.insert_step",
+                path=str(STEP_DIR / "muffler_cradle.step"),
+                name=f"muffler_cradle_{cradle_idx}",
+                matrix=t_cr.flat16(),
+                link=False,
+            )
+            cradle_idx += 1
+
+    t_muf_in = (
+        t_cpap_base
+        @ Mat4.translate(cbp.INTAKE_MUFFLER_CX, cbp.INTAKE_MUFFLER_CZ, cbp.MUFFLER_Z_S)
+        @ Mat4.rotate_x(-90.0)
+    )
+    b.cmd(
+        "file.insert_step",
+        path=str(STEP_DIR / "cpap_muffler_intake.step"),
+        name="cpap_muffler_intake",
+        matrix=t_muf_in.flat16(),
+        link=False,
+    )
+    t_muf_ex = (
+        t_cpap_base
+        @ Mat4.translate(cbp.EXHAUST_MUFFLER_CX, cbp.EXHAUST_MUFFLER_CZ, cbp.MUFFLER_Z_S)
+        @ Mat4.rotate_x(-90.0)
+    )
+    b.cmd(
+        "file.insert_step",
+        path=str(STEP_DIR / "cpap_muffler_exhaust.step"),
+        name="cpap_muffler_exhaust",
+        matrix=t_muf_ex.flat16(),
+        link=False,
+    )
+
+    # 12. 3D Ø22 mm CPAP hoses showing complete airflow path:
+    #     (a) Intake muffler bottom 22 mm outlet -> WS7040 90-deg intake elbow
+    #     (b) WS7040 scroll exhaust outlet -> Exhaust muffler bottom 22 mm diffuser inlet
+    #     (c) Exhaust muffler top 22 mm outlet -> top cap Ø23 port -> overhead arch -> effector
+    p_in_out = t_cpap_base.point((cbp.INTAKE_MUFFLER_CX, cbp.INTAKE_MUFFLER_CZ - 142.0, cbp.MUFFLER_Z_S))
+    d_in_out = t_cpap_base.vec((0.0, -90.0, 0.0))
+    p_elb_in = t_cpap_base.point((cbp.WS7040_CX - 45.0, cbp.WS7040_CZ, cbp.WS7040_Z_S + 24.5 + 34.0))
+    d_elb_in = t_cpap_base.vec((90.0, 0.0, 0.0))
+    _add_cpap_hose_loft(b, "cpap_hose_intake_to_blower", [(p_in_out, d_in_out), (p_elb_in, d_elb_in)], diameter=22.0, samples_per_seg=10)
+
+    p_ws_out = t_cpap_base.point((cbp.EXHAUST_MUFFLER_CX, cbp.WS7040_CZ + 34.8, cbp.WS7040_Z_S))
+    d_ws_out = t_cpap_base.vec((0.0, 85.0, 0.0))
+    p_ex_in = t_cpap_base.point((cbp.EXHAUST_MUFFLER_CX, cbp.EXHAUST_MUFFLER_CZ - 172.0, cbp.MUFFLER_Z_S))
+    d_ex_in = t_cpap_base.vec((0.0, 85.0, 0.0))
+    _add_cpap_hose_loft(b, "cpap_hose_blower_to_exhaust", [(p_ws_out, d_ws_out), (p_ex_in, d_ex_in)], diameter=22.0, samples_per_seg=8)
+
+    p_ex_top = t_cpap_base.point((cbp.EXHAUST_MUFFLER_CX, cbp.EXHAUST_MUFFLER_CZ + 117.0, cbp.MUFFLER_Z_S))
+    p_arch_peak = (110.0, 100.0, 745.0)
+    p_eff_in = (24.0, 20.0, z_eff_origin + 26.0)
+    _add_cpap_hose_loft(
+        b,
+        "cpap_hose_exhaust_to_effector",
+        [
+            (p_ex_top, (0.0, 0.0, 260.0)),
+            (p_arch_peak, (-220.0, -180.0, -40.0)),
+            (p_eff_in, (-30.0, -25.0, -240.0)),
+        ],
+        diameter=22.0,
+        samples_per_seg=10,
+    )
 
     # Remove the master template bodies at the origin and stock VolcanoNozzle
     b.cmd(
@@ -1036,17 +1626,38 @@ def build(
             "din_mount_pmt200",
             "din_mount_octopus",
             "din_mount_rpi4",
-            "din_mount_ws7040",
-            "din_mount_cpap_driver",
+            "cpap_backpack_bottom",
+            "cpap_backpack_mid",
+            "cpap_backpack_top",
+            "cpap_backpack_cover_bottom",
+            "cpap_backpack_cover_mid",
+            "cpap_backpack_cover_top",
+            "ws7040_acoustic_mount",
             "CPAP driver top",
             "CPAP driver bottom",
             "10WS7040 v7",
-        ],
+            "90 degree",
+            "semitruck_noncannonical_bottom",
+            "semitruck_noncannonical_top",
+            "semitruck_noncannonical_insert",
+            "semitruck_noncannonical_insert_cover",
+            "semitruck_telescope_housing",
+            "semitruck_telescope_stabilizer",
+            "semitruck_ujoint_center",
+            "semitruck_ujoint_center (2)",
+            "semitruck_ujoint_arm",
+            "semitruck_ujoint_big",
+            "semitruck_ujoint_motorend",
+            "semitruck_ujoint_3mmend",
+        ]
+        + _numbered("muffler_cradle", 4)
+        + _numbered("main body", 2)
+        + _numbered("semitruck_telescope_insert", 4),
         "printed_black",
     )
     b.assign_appearance(
         _numbered("carriage", 3)
-        + ["skirt"]
+        + ["skirt", "semitruck_wormwheel_hgxv1"]
         + _numbered("kinematic_bed_mount", 3)
         + _numbered("tension_tool", 3)
         + ["keystone_usb"],
@@ -1055,17 +1666,25 @@ def build(
     b.assign_appearance(
         _numbered("belt_cover", 3)
         + _numbered("rod_end", 12)
-        + _numbered("spring_din_clip_heat_insert v3", 14)
-        + ["lower_plate_insert", "keystone_ethernet"],
+        + _numbered("spring_din_clip_heat_insert v3", 10)
+        + ["in/outlet", "in/outlet (2)", "in/outlet (3)", "in/outlet (2) (2)"]
+        + ["lower_plate_insert", "keystone_ethernet", "semitruck_prime_hub"]
+        + _numbered("semitruck_prime_foot_r", 3)
+        + _numbered("semitruck_prime_foot_l", 3),
         "printed_purple",
     )
     b.assign_appearance([f"rail_t{i}" for i in range(3)], "steel_rail")
     b.assign_appearance([f"mgn_block_t{i}" for i in range(3)] + ["Main Relay Body"], "gunmetal")
     b.assign_appearance(["nozzle_brush"], "gunmetal")
     b.assign_appearance([f"belt_t{i}" for i in range(3)] + [f"foot_rubber_t{i}" for i in range(3)], "rubber_black")
-    b.assign_appearance([f"rod_t{i}_{j}" for i in range(3) for j in range(2)], "carbon_fiber")
     b.assign_appearance(
-        [f"motor_lower_t{i}" for i in range(3)] + [f"motor_upper_t{i}" for i in range(3)],
+        [f"rod_t{i}_{j}" for i in range(3) for j in range(2)]
+        + [f"prime_strut_{i}_{s}" for i in range(3) for s in ("l", "r")]
+        + ["cf_tube_10x10", "cf_tube_6x6"],
+        "carbon_fiber",
+    )
+    b.assign_appearance(
+        [f"motor_lower_t{i}" for i in range(3)] + [f"motor_upper_t{i}" for i in range(3)] + ["motor_extruder"],
         "motor_black",
     )
     b.assign_appearance(
@@ -1075,6 +1694,11 @@ def build(
         + [f"acorn_nut_t{i}" for i in range(3)]
         + [f"bearing_695zz_lower_t{i}" for i in range(3)]
         + [f"bearing_695zz_upper_t{i}" for i in range(3)]
+        + [f"bearing_603zz_{i}" for i in range(4)]
+        + [f"wormwheel_f3_8m_{i}" for i in range(2)]
+        + [f"worm_f3_8m_{i}" for i in range(2)]
+        + [f"idler_mr63_{i}" for i in range(2)]
+        + ["hgx_hob", "hob_shaft_3mm", "worm_shaft_3mm"]
         + _numbered("barbell", 6)
         + [f"din_rail_{i}" for i in range(2)]
         + [
@@ -1100,10 +1724,14 @@ def build(
         "aluminum_brushed",
     )
     b.assign_appearance(["Bed"], "bed_aluminum")
-    b.assign_appearance(["v6_nozzle"], "brass")
+    b.assign_appearance(["v6_nozzle", "worm_gear"], "brass")
     b.assign_appearance(["heater", "thermistor"], "copper")
     b.assign_appearance(["sock", "hiFlowInsulator"], "silicone_black")
     b.assign_appearance(["nozzle_extender_sock"], "silicone_orange")
+    b.assign_appearance(
+        ["cpap_hose_intake_to_blower", "cpap_hose_blower_to_exhaust", "cpap_hose_exhaust_to_effector"],
+        "aluminum_brushed",
+    )
 
     if kinematics:
         _rig_delta_kinematics(
@@ -1115,6 +1743,8 @@ def build(
             z_eff_balls=z_eff_balls,
             z_car=z_car,
             nozzle_z=nozzle_z,
+            p_motor_ujoint=(motor_ox, motor_oy, z_motor_ujoint),
+            p_worm_ujoint=(p_worm_uj[0], p_worm_uj[1], p_worm_uj[2]),
         )
 
     return b.steps

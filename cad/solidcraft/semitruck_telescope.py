@@ -41,7 +41,7 @@ def build_housing(tighter: float = 0.0, tighter2: float = 0.0) -> list[dict[str,
     b.add_param("tighter", tighter, "mm", "Bearing peg radial inward tightening")
     b.add_param("tighter2", tighter2, "mm", "Bearing peg pin diameter adjustment")
 
-    body = "telescope_housing"
+    body = "semitruck_telescope_housing"
 
     # 1. Top assembly base block (Z=8..15): 28x28 square (single anchor body)
     b.box(28.0, 28.0, 7.0, center=[0.0, 0.0, 11.5], operation="new", body_name=body)
@@ -159,7 +159,7 @@ def build_insert(
     b.add_param("tighter", tighter, "mm", "Bearing peg radial inward tightening")
     b.add_param("tighter2", tighter2, "mm", "Bearing peg pin diameter adjustment")
 
-    body = "telescope_insert"
+    body = "semitruck_telescope_insert"
 
     sk_body = b.create_sketch("XY", offset=0.0, name="sk_insert_body")
     poly = [[3.0 + x, 3.0 + y] for x, y in [[0, 0], [9, 0], [9, 1], [7, 3], [3, 3], [3, 7], [1, 9], [0, 9]]]
@@ -212,7 +212,7 @@ def build_insert(
 def build_stabilizer() -> list[dict[str, Any]]:
     """Build `semitruck_telescope_stabilizer` from telescope.scad."""
     b = SolidCraftBuilder()
-    body = "telescope_stabilizer"
+    body = "semitruck_telescope_stabilizer"
 
     sk_b0 = b.create_sketch("XY", offset=0.0, name="sk_stab_bot")
     b.sketch_rounded_rect(7.0, 7.0, r=1.5)

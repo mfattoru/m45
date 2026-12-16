@@ -53,7 +53,7 @@ def build_center(s: float = 12.0, bt: float = 2.0) -> list[dict[str, Any]]:
     b.add_param("s", s, "mm", "Center block cube size")
     b.add_param("bt", bt, "mm", "Bearing pocket depth offset")
 
-    body = "ujoint_center"
+    body = "semitruck_ujoint_center"
     b.box(s, s, s, center=[0.0, 0.0, 0.0], operation="new", body_name=body)
 
     h = s / 2.0
@@ -118,6 +118,7 @@ def _build_ujoint_arm_impl(
     shaft_diameter: float = 5.05,
     sw: float = 6.0,
     set_holes: bool = False,
+    body_name: str = "semitruck_ujoint_arm",
 ) -> list[dict[str, Any]]:
     b = SolidCraftBuilder()
     b.add_param("s", s, "mm", "U-joint center block size")
@@ -127,7 +128,7 @@ def _build_ujoint_arm_impl(
         b.add_param("shaft_diameter", shaft_diameter, "mm", "Clamped shaft diameter")
         b.add_param("shaft_depth", shaft_depth, "mm", "Clamped shaft depth")
 
-    body = "ujoint_arm"
+    body = body_name
     extra = 2.0 if (end or sw > 6.0) else 0.0
 
     # 1. Yoke head: hull of 4 scaled spheres intersected with 60 deg YZ fan
@@ -352,9 +353,10 @@ def _build_ujoint_arm_impl(
     return b.steps
 
 
-def build_arm(sw: float = 6.0, s: float = 12.0) -> list[dict[str, Any]]:
+def build_arm(sw: float = 6.0, s: float = 12.0, body_name: str | None = None) -> list[dict[str, Any]]:
     """Build `semitruck_ujoint_arm` (sw=6) or `semitruck_ujoint_big` (sw=10)."""
-    return _build_ujoint_arm_impl(s=s, end=False, sw=sw)
+    name = body_name or ("semitruck_ujoint_big" if sw > 6.0 else "semitruck_ujoint_arm")
+    return _build_ujoint_arm_impl(s=s, end=False, sw=sw, body_name=name)
 
 
 def build_end(
@@ -363,8 +365,10 @@ def build_end(
     shaft_diameter: float = 5.05,
     s: float = 12.0,
     set_holes: bool = False,
+    body_name: str | None = None,
 ) -> list[dict[str, Any]]:
     """Build `semitruck_ujoint_motorend`, `semitruck_ujoint_3mmend`, or `end`."""
+    name = body_name or ("semitruck_ujoint_motorend" if d_cut else "semitruck_ujoint_3mmend")
     return _build_ujoint_arm_impl(
         s=s,
         end=True,
@@ -372,4 +376,5 @@ def build_end(
         shaft_depth=shaft_depth,
         shaft_diameter=shaft_diameter,
         set_holes=set_holes,
+        body_name=name,
     )

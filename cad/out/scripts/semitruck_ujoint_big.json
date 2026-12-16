@@ -975,7 +975,7 @@
         }
       ],
       "operation": "new",
-      "body_name": "ujoint_arm"
+      "body_name": "semitruck_ujoint_big"
     }
   },
   {
@@ -1131,7 +1131,7 @@
       "operation": "intersect",
       "direction": "positive",
       "targets": [
-        "ujoint_arm"
+        "semitruck_ujoint_big"
       ]
     }
   },
@@ -1306,7 +1306,7 @@
       "operation": "join",
       "direction": "positive",
       "targets": [
-        "ujoint_arm"
+        "semitruck_ujoint_big"
       ]
     }
   },
@@ -1323,7 +1323,7 @@
       ],
       "operation": "cut",
       "targets": [
-        "ujoint_arm"
+        "semitruck_ujoint_big"
       ]
     }
   },
@@ -1340,7 +1340,7 @@
       ],
       "operation": "cut",
       "targets": [
-        "ujoint_arm"
+        "semitruck_ujoint_big"
       ]
     }
   },
@@ -1514,7 +1514,7 @@
   {
     "command": "solid.combine",
     "params": {
-      "target": "ujoint_arm",
+      "target": "semitruck_ujoint_big",
       "tools": [
         "__cav_tool"
       ],
@@ -1570,7 +1570,7 @@
       "operation": "cut",
       "direction": "positive",
       "targets": [
-        "ujoint_arm"
+        "semitruck_ujoint_big"
       ]
     }
   },
@@ -1667,7 +1667,7 @@
       ],
       "operation": "cut",
       "targets": [
-        "ujoint_arm"
+        "semitruck_ujoint_big"
       ]
     }
   },
@@ -1719,7 +1719,7 @@
       "operation": "cut",
       "direction": "positive",
       "targets": [
-        "ujoint_arm"
+        "semitruck_ujoint_big"
       ]
     }
   },
@@ -1771,7 +1771,7 @@
       "operation": "cut",
       "direction": "positive",
       "targets": [
-        "ujoint_arm"
+        "semitruck_ujoint_big"
       ]
     }
   },
@@ -1823,7 +1823,7 @@
       "operation": "cut",
       "direction": "positive",
       "targets": [
-        "ujoint_arm"
+        "semitruck_ujoint_big"
       ]
     }
   },
@@ -1875,7 +1875,7 @@
       "operation": "cut",
       "direction": "positive",
       "targets": [
-        "ujoint_arm"
+        "semitruck_ujoint_big"
       ]
     }
   },
@@ -2037,7 +2037,7 @@
   {
     "command": "solid.combine",
     "params": {
-      "target": "ujoint_arm",
+      "target": "semitruck_ujoint_big",
       "tools": [
         "__peg_0"
       ],
@@ -2203,7 +2203,7 @@
   {
     "command": "solid.combine",
     "params": {
-      "target": "ujoint_arm",
+      "target": "semitruck_ujoint_big",
       "tools": [
         "__peg_1"
       ],
@@ -2215,7 +2215,7 @@
     "command": "solid.move",
     "params": {
       "bodies": [
-        "ujoint_arm"
+        "semitruck_ujoint_big"
       ],
       "matrix": [
         -1.0,
@@ -2242,7 +2242,7 @@
     "command": "appearance.assign",
     "params": {
       "bodies": [
-        "ujoint_arm"
+        "semitruck_ujoint_big"
       ],
       "color": "#1f2124",
       "pbr": {

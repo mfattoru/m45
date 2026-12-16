@@ -22,6 +22,13 @@
   - `bottom_cover_sector` (2, `~250 × 134 × 8 mm`, prints flat on bottom face with ribs facing up, zero supports)
   - `bottom_cover_backpack` (1, `~250 × 134 × 9 mm`, prints flat on bottom face with wire slot & M3 insert bosses facing up, zero supports)
   - `bottom_cable_duct` (1, `80 × 153 × 20 mm`, prints flat on bottom floor with U-channel walls facing up)
+- Semitruck Prime + Noncannonical (HGX v1) extruder & 6-rod hexapod top motor mount (`cad/solidcraft/semitruck_*.py`):
+  - `semitruck_noncannonical_bottom` (1), `semitruck_noncannonical_top` (1), `semitruck_noncannonical_insert` (1), `semitruck_noncannonical_insert_cover` (1) — print inserts at `0.1 mm` layer height, `100%` infill, creep-resistant non-PLA material (PET/ABS/ASA/PC); minor supports on housing bolt/nut pockets
+  - `semitruck_wormwheel_hgxv1` (1) — **PET (not PETG)** recommended (grease-compatible), `0.14 mm` layer height, `100%` infill, **random seams**
+  - `semitruck_telescope_housing` (1), `semitruck_telescope_insert` (4), `semitruck_telescope_stabilizer` (1)
+  - `semitruck_ujoint_center` (2), `semitruck_ujoint_arm` (1), `semitruck_ujoint_big` (1), `semitruck_ujoint_motorend` (1), `semitruck_ujoint_3mmend` (1)
+  - `semitruck_prime_hub` (1, `~121 × 105 × 24 mm`, prints upside-down flat on motor face `Z=0` with 45° gable arches, zero supports; centered on bed `(0, 0)`)
+  - `semitruck_prime_foot_l` (3), `semitruck_prime_foot_r` (3) (`44 × 28 × 20 mm` chamfered pyramidal buttresses, print flat on `Z=0`, zero supports)
 
 Effector parts pending release are missing from the above list.
 Likewise are a number of cosmetic and quality-of-life parts for

@@ -6603,6 +6603,1801 @@
   {
     "command": "file.insert_step",
     "params": {
+      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/semitruck_noncannonical_bottom.step",
+      "name": "effector_noncannonical_bottom",
+      "matrix": [
+        0.258819045103,
+        0.965925826289,
+        0.0,
+        0.0,
+        -0.965925826289,
+        0.258819045103,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        138.240370349204,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "link": false
+    }
+  },
+  {
+    "command": "file.insert_step",
+    "params": {
+      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/semitruck_noncannonical_top.step",
+      "name": "effector_noncannonical_top",
+      "matrix": [
+        -0.258819045103,
+        0.965925826289,
+        0.0,
+        0.0,
+        0.965925826289,
+        0.258819045103,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        138.240370349204,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "link": false
+    }
+  },
+  {
+    "command": "file.insert_step",
+    "params": {
+      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/semitruck_noncannonical_insert.step",
+      "name": "effector_noncannonical_insert",
+      "matrix": [
+        0.258819045103,
+        0.0,
+        -0.965925826289,
+        0.0,
+        -0.965925826289,
+        0.0,
+        -0.258819045103,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        138.240370349204,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "link": false
+    }
+  },
+  {
+    "command": "file.insert_step",
+    "params": {
+      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/semitruck_noncannonical_insert_cover.step",
+      "name": "effector_noncannonical_insert_cover",
+      "matrix": [
+        0.0,
+        0.965925826289,
+        0.258819045103,
+        0.0,
+        -0.0,
+        0.258819045103,
+        -0.965925826289,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        138.240370349204,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "link": false
+    }
+  },
+  {
+    "command": "file.insert_step",
+    "params": {
+      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/semitruck_wormwheel_hgxv1.step",
+      "name": "effector_wormwheel",
+      "matrix": [
+        0.258819045103,
+        0.0,
+        0.965925826289,
+        -2.496277418972,
+        -0.965925826289,
+        0.0,
+        0.258819045103,
+        -10.002282368392,
+        0.0,
+        -1.0,
+        0.0,
+        138.240370349204,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "link": false
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 18.0,
+      "height": 3.0,
+      "base": [
+        3.782240452,
+        -8.319958575,
+        138.240370349
+      ],
+      "axis": [
+        -0.965925826,
+        -0.258819045,
+        0.0
+      ],
+      "operation": "new",
+      "body_name": "hgx_hob"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.0,
+      "height": 16.0,
+      "base": [
+        7.162980844,
+        -7.414091917,
+        138.240370349
+      ],
+      "axis": [
+        -0.965925826,
+        -0.258819045,
+        0.0
+      ],
+      "operation": "new",
+      "body_name": "hob_shaft_3mm"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 8.0,
+      "height": 3.5,
+      "base": [
+        7.211277135,
+        -7.401150965,
+        138.240370349
+      ],
+      "axis": [
+        -0.965925826,
+        -0.258819045,
+        0.0
+      ],
+      "operation": "new",
+      "body_name": "wormwheel_f3_8m_0"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.2,
+      "height": 3.7,
+      "base": [
+        7.307869718,
+        -7.375269061,
+        138.240370349
+      ],
+      "axis": [
+        -0.965925826,
+        -0.258819045,
+        0.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "wormwheel_f3_8m_0"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 8.0,
+      "height": 3.5,
+      "base": [
+        -4.959388276,
+        -10.662270933,
+        138.240370349
+      ],
+      "axis": [
+        -0.965925826,
+        -0.258819045,
+        0.0
+      ],
+      "operation": "new",
+      "body_name": "wormwheel_f3_8m_1"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.2,
+      "height": 3.7,
+      "base": [
+        -4.862795693,
+        -10.636389029,
+        138.240370349
+      ],
+      "axis": [
+        -0.965925826,
+        -0.258819045,
+        0.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "wormwheel_f3_8m_1"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 6.0,
+      "height": 2.0,
+      "base": [
+        -0.019418803,
+        3.936175263,
+        135.043372499
+      ],
+      "axis": [
+        -0.965925826,
+        -0.258819045,
+        0.0
+      ],
+      "operation": "new",
+      "body_name": "idler_mr63_0"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.0,
+      "height": 2.4,
+      "base": [
+        0.173766363,
+        3.987939072,
+        135.043372499
+      ],
+      "axis": [
+        -0.965925826,
+        -0.258819045,
+        0.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "idler_mr63_0"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 6.0,
+      "height": 2.0,
+      "base": [
+        -0.019418803,
+        3.936175263,
+        141.4373682
+      ],
+      "axis": [
+        -0.965925826,
+        -0.258819045,
+        0.0
+      ],
+      "operation": "new",
+      "body_name": "idler_mr63_1"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.0,
+      "height": 2.4,
+      "base": [
+        0.173766363,
+        3.987939072,
+        141.4373682
+      ],
+      "axis": [
+        -0.965925826,
+        -0.258819045,
+        0.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "idler_mr63_1"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 7.0,
+      "height": 12.2,
+      "base": [
+        0.588845599,
+        -21.516118218,
+        132.990370349
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "operation": "new",
+      "body_name": "worm_gear"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.0,
+      "height": 35.0,
+      "base": [
+        0.588845599,
+        -21.516118218,
+        129.490370349
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "operation": "new",
+      "body_name": "worm_shaft_3mm"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 8.0,
+      "height": 3.5,
+      "base": [
+        0.588845599,
+        -21.516118218,
+        129.490370349
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "operation": "new",
+      "body_name": "worm_f3_8m_0"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.2,
+      "height": 3.9,
+      "base": [
+        0.588845599,
+        -21.516118218,
+        129.290370349
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "worm_f3_8m_0"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 8.0,
+      "height": 3.5,
+      "base": [
+        0.588845599,
+        -21.516118218,
+        145.190370349
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "operation": "new",
+      "body_name": "worm_f3_8m_1"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.2,
+      "height": 3.9,
+      "base": [
+        0.588845599,
+        -21.516118218,
+        144.990370349
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "worm_f3_8m_1"
+      ]
+    }
+  },
+  {
+    "command": "file.insert_step",
+    "params": {
+      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/semitruck_ujoint_3mmend.step",
+      "name": "effector_ujoint_3mmend",
+      "matrix": [
+        0.258819045103,
+        0.0,
+        0.965925826289,
+        0.58884559865,
+        -0.965925826289,
+        0.0,
+        0.258819045103,
+        -21.516118217758,
+        0.0,
+        -1.0,
+        0.0,
+        178.490370349204,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "link": false
+    }
+  },
+  {
+    "command": "file.insert_step",
+    "params": {
+      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/semitruck_prime_hub.step",
+      "name": "semitruck_prime_hub",
+      "matrix": [
+        -1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        731.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "link": false
+    }
+  },
+  {
+    "command": "file.insert_step",
+    "params": {
+      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/semitruck_prime_foot_r.step",
+      "name": "semitruck_prime_foot_r_0",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        55.0,
+        0.0,
+        1.0,
+        0.0,
+        -126.094010767585,
+        0.0,
+        0.0,
+        1.0,
+        600.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "link": false
+    }
+  },
+  {
+    "command": "file.insert_step",
+    "params": {
+      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/semitruck_prime_foot_l.step",
+      "name": "semitruck_prime_foot_l_0",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        -55.0,
+        0.0,
+        1.0,
+        0.0,
+        -126.094010767585,
+        0.0,
+        0.0,
+        1.0,
+        600.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "link": false
+    }
+  },
+  {
+    "command": "file.insert_step",
+    "params": {
+      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/semitruck_prime_foot_r.step",
+      "name": "semitruck_prime_foot_r_1",
+      "matrix": [
+        -0.5,
+        -0.866025403784,
+        0.0,
+        81.700616589797,
+        0.866025403784,
+        -0.5,
+        0.0,
+        110.678402591937,
+        0.0,
+        0.0,
+        1.0,
+        600.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "link": false
+    }
+  },
+  {
+    "command": "file.insert_step",
+    "params": {
+      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/semitruck_prime_foot_l.step",
+      "name": "semitruck_prime_foot_l_1",
+      "matrix": [
+        -0.5,
+        -0.866025403784,
+        0.0,
+        136.700616589797,
+        0.866025403784,
+        -0.5,
+        0.0,
+        15.415608175648,
+        0.0,
+        0.0,
+        1.0,
+        600.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "link": false
+    }
+  },
+  {
+    "command": "file.insert_step",
+    "params": {
+      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/semitruck_prime_foot_r.step",
+      "name": "semitruck_prime_foot_r_2",
+      "matrix": [
+        -0.5,
+        0.866025403784,
+        0.0,
+        -136.700616589797,
+        -0.866025403784,
+        -0.5,
+        0.0,
+        15.415608175648,
+        0.0,
+        0.0,
+        1.0,
+        600.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "link": false
+    }
+  },
+  {
+    "command": "file.insert_step",
+    "params": {
+      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/semitruck_prime_foot_l.step",
+      "name": "semitruck_prime_foot_l_2",
+      "matrix": [
+        -0.5,
+        0.866025403784,
+        0.0,
+        -81.700616589797,
+        -0.866025403784,
+        -0.5,
+        0.0,
+        110.678402591937,
+        0.0,
+        0.0,
+        1.0,
+        600.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "link": false
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -55.0,
+          -126.094010768,
+          606.0
+        ],
+        "x_dir": [
+          0.0,
+          0.7857782616952256,
+          -0.6185083050753883
+        ],
+        "y_dir": [
+          -0.9704854237816839,
+          0.14915933029079537,
+          0.18949811717926607
+        ]
+      },
+      "name": "sk_prime_strut_0_l"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 6.0
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 4.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_prime_strut_0_l",
+      "distance": 153.425248311145,
+      "operation": "new",
+      "direction": "positive",
+      "body_name": "prime_strut_0_l"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          55.0,
+          -126.094010768,
+          606.0
+        ],
+        "x_dir": [
+          0.0,
+          0.7857782616952256,
+          -0.6185083050753883
+        ],
+        "y_dir": [
+          -0.9704854237816839,
+          -0.14915933029079537,
+          -0.18949811717926607
+        ]
+      },
+      "name": "sk_prime_strut_0_r"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 6.0
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 4.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_prime_strut_0_r",
+      "distance": 153.425248311145,
+      "operation": "new",
+      "direction": "positive",
+      "body_name": "prime_strut_0_r"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          136.70061659,
+          15.415608176,
+          606.0
+        ],
+        "x_dir": [
+          -0.0,
+          0.9929128682423652,
+          0.11884458792355411
+        ],
+        "y_dir": [
+          -0.7680294753870761,
+          0.07610979671498683,
+          -0.6358757927305113
+        ]
+      },
+      "name": "sk_prime_strut_1_l"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 6.0
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 4.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_prime_strut_1_l",
+      "distance": 153.4252483108362,
+      "operation": "new",
+      "direction": "positive",
+      "body_name": "prime_strut_1_l"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          81.70061659,
+          110.678402592,
+          606.0
+        ],
+        "x_dir": [
+          -0.0,
+          0.8317550583213308,
+          0.5551427951048987
+        ],
+        "y_dir": [
+          -0.9168400500500977,
+          0.22164337508903953,
+          -0.3320821237333823
+        ]
+      },
+      "name": "sk_prime_strut_1_r"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 6.0
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 4.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_prime_strut_1_r",
+      "distance": 153.42524831093877,
+      "operation": "new",
+      "direction": "positive",
+      "body_name": "prime_strut_1_r"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -81.70061659,
+          110.678402592,
+          606.0
+        ],
+        "x_dir": [
+          -0.0,
+          0.8317550583213308,
+          0.5551427951048987
+        ],
+        "y_dir": [
+          -0.9168400500500977,
+          -0.22164337508903953,
+          0.3320821237333823
+        ]
+      },
+      "name": "sk_prime_strut_2_l"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 6.0
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 4.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_prime_strut_2_l",
+      "distance": 153.42524831093877,
+      "operation": "new",
+      "direction": "positive",
+      "body_name": "prime_strut_2_l"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -136.70061659,
+          15.415608176,
+          606.0
+        ],
+        "x_dir": [
+          -0.0,
+          0.9929128682423652,
+          0.11884458792355411
+        ],
+        "y_dir": [
+          -0.7680294753870761,
+          -0.07610979671498683,
+          0.6358757927305113
+        ]
+      },
+      "name": "sk_prime_strut_2_r"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 6.0
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 4.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_prime_strut_2_r",
+      "distance": 153.4252483108362,
+      "operation": "new",
+      "direction": "positive",
+      "body_name": "prime_strut_2_r"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 5.0,
+      "height": 24.0,
+      "base": [
+        0.0,
+        0.0,
+        707.0
+      ],
+      "axis": "Z",
+      "operation": "new",
+      "body_name": "motor_extruder"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 22.0,
+      "height": 2.0,
+      "base": [
+        0.0,
+        0.0,
+        729.0
+      ],
+      "axis": "Z",
+      "operation": "join",
+      "targets": [
+        "motor_extruder"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_em_0",
+      "offset": 731.0
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          16.0,
+          21.0
+        ],
+        [
+          -16.0,
+          21.0
+        ],
+        [
+          -21.0,
+          16.0
+        ],
+        [
+          -21.0,
+          -16.0
+        ],
+        [
+          -16.0,
+          -21.0
+        ],
+        [
+          16.0,
+          -21.0
+        ],
+        [
+          21.0,
+          -16.0
+        ],
+        [
+          21.0,
+          16.0
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_em_0",
+      "distance": 10.0,
+      "operation": "join",
+      "direction": "positive",
+      "targets": [
+        "motor_extruder"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_em_1",
+      "offset": 741.0
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          14.5,
+          21.0
+        ],
+        [
+          -14.5,
+          21.0
+        ],
+        [
+          -21.0,
+          14.5
+        ],
+        [
+          -21.0,
+          -14.5
+        ],
+        [
+          -14.5,
+          -21.0
+        ],
+        [
+          14.5,
+          -21.0
+        ],
+        [
+          21.0,
+          -14.5
+        ],
+        [
+          21.0,
+          14.5
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_em_1",
+      "distance": 28.0,
+      "operation": "join",
+      "direction": "positive",
+      "targets": [
+        "motor_extruder"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_em_2",
+      "offset": 769.0
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          16.0,
+          21.0
+        ],
+        [
+          -16.0,
+          21.0
+        ],
+        [
+          -21.0,
+          16.0
+        ],
+        [
+          -21.0,
+          -16.0
+        ],
+        [
+          -16.0,
+          -21.0
+        ],
+        [
+          16.0,
+          -21.0
+        ],
+        [
+          21.0,
+          -16.0
+        ],
+        [
+          21.0,
+          16.0
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_em_2",
+      "distance": 10.0,
+      "operation": "join",
+      "direction": "positive",
+      "targets": [
+        "motor_extruder"
+      ]
+    }
+  },
+  {
+    "command": "file.insert_step",
+    "params": {
+      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/semitruck_ujoint_motorend.step",
+      "name": "ujoint_motorend",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        693.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "link": false
+    }
+  },
+  {
+    "command": "file.insert_step",
+    "params": {
+      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/semitruck_ujoint_center.step",
+      "name": "ujoint_top_center",
+      "matrix": [
+        0.999999345942,
+        2.3898946e-05,
+        -0.001143479086,
+        0.0,
+        2.3898946e-05,
+        0.999126744677,
+        0.04178214331,
+        0.0,
+        0.001143479086,
+        -0.04178214331,
+        0.999126090619,
+        693.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "link": false
+    }
+  },
+  {
+    "command": "file.insert_step",
+    "params": {
+      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/semitruck_ujoint_big.step",
+      "name": "ujoint_big",
+      "matrix": [
+        2.3898946e-05,
+        0.001143479086,
+        -0.999999345942,
+        0.0,
+        0.999126744677,
+        -0.04178214331,
+        -2.3898946e-05,
+        0.0,
+        -0.04178214331,
+        -0.999126090619,
+        -0.001143479086,
+        693.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "link": false
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.301878479,
+          -11.030485834,
+          429.230712077
+        ],
+        "x_dir": [
+          0.707123218,
+          0.706506196,
+          -0.028735875
+        ],
+        "y_dir": [
+          -0.70708942,
+          0.706472397,
+          -0.030352999
+        ]
+      },
+      "name": "sk_cf_outer_10x10"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        5.0,
+        5.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        4.25,
+        4.25
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_cf_outer_10x10",
+      "distance": 248.0,
+      "operation": "new",
+      "direction": "positive",
+      "body_name": "cf_tube_10x10"
+    }
+  },
+  {
+    "command": "file.insert_step",
+    "params": {
+      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/semitruck_telescope_housing.step",
+      "name": "telescope_housing",
+      "matrix": [
+        0.707123217805,
+        -0.707089419591,
+        -0.001143479086,
+        0.3133132697,
+        0.706506195533,
+        0.706472397319,
+        0.04178214331,
+        -11.448307266939,
+        -0.028735875051,
+        -0.030352998683,
+        0.999126090619,
+        419.23945117034,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "link": false
+    }
+  },
+  {
+    "command": "file.insert_step",
+    "params": {
+      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/semitruck_telescope_insert.step",
+      "name": "telescope_insert_0",
+      "matrix": [
+        0.999999345942,
+        -0.001143479086,
+        -2.3898946e-05,
+        0.3133132697,
+        2.3898946e-05,
+        0.04178214331,
+        -0.999126744677,
+        -11.448307266939,
+        0.001143479086,
+        0.999126090619,
+        0.04178214331,
+        419.23945117034,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "link": false
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 9.0,
+      "height": 5.0,
+      "base": [
+        3.843296459,
+        -4.174419091,
+        423.943680064
+      ],
+      "axis": [
+        0.70708942,
+        -0.706472397,
+        0.030352999
+      ],
+      "operation": "new",
+      "body_name": "bearing_603zz_0"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.0,
+      "height": 5.4,
+      "base": [
+        3.701878575,
+        -4.033124611,
+        423.937609464
+      ],
+      "axis": [
+        0.70708942,
+        -0.706472397,
+        0.030352999
+      ],
+      "operation": "cut",
+      "targets": [
+        "bearing_603zz_0"
+      ]
+    }
+  },
+  {
+    "command": "file.insert_step",
+    "params": {
+      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/semitruck_telescope_insert.step",
+      "name": "telescope_insert_1",
+      "matrix": [
+        2.3898946e-05,
+        -0.001143479086,
+        0.999999345942,
+        0.3133132697,
+        0.999126744677,
+        0.04178214331,
+        2.3898946e-05,
+        -11.448307266939,
+        -0.04178214331,
+        0.999126090619,
+        0.001143479086,
+        419.23945117034,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "link": false
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 9.0,
+      "height": 5.0,
+      "base": [
+        -6.763382817,
+        -7.707119059,
+        424.079273821
+      ],
+      "axis": [
+        0.707123218,
+        0.706506196,
+        -0.028735875
+      ],
+      "operation": "new",
+      "body_name": "bearing_603zz_1"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.0,
+      "height": 5.4,
+      "base": [
+        -6.904807461,
+        -7.848420298,
+        424.085020996
+      ],
+      "axis": [
+        0.707123218,
+        0.706506196,
+        -0.028735875
+      ],
+      "operation": "cut",
+      "targets": [
+        "bearing_603zz_1"
+      ]
+    }
+  },
+  {
+    "command": "file.insert_step",
+    "params": {
+      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/semitruck_telescope_insert.step",
+      "name": "telescope_insert_2",
+      "matrix": [
+        -0.999999345942,
+        -0.001143479086,
+        2.3898946e-05,
+        0.3133132697,
+        -2.3898946e-05,
+        0.04178214331,
+        0.999126744677,
+        -11.448307266939,
+        -0.001143479086,
+        0.999126090619,
+        -0.04178214331,
+        419.23945117034,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "link": false
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 9.0,
+      "height": 5.0,
+      "base": [
+        -3.22810471,
+        -18.30437401,
+        424.526483183
+      ],
+      "axis": [
+        -0.70708942,
+        0.706472397,
+        -0.030352999
+      ],
+      "operation": "new",
+      "body_name": "bearing_603zz_2"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.0,
+      "height": 5.4,
+      "base": [
+        -3.086686826,
+        -18.44566849,
+        424.532553783
+      ],
+      "axis": [
+        -0.70708942,
+        0.706472397,
+        -0.030352999
+      ],
+      "operation": "cut",
+      "targets": [
+        "bearing_603zz_2"
+      ]
+    }
+  },
+  {
+    "command": "file.insert_step",
+    "params": {
+      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/semitruck_telescope_insert.step",
+      "name": "telescope_insert_3",
+      "matrix": [
+        -2.3898946e-05,
+        -0.001143479086,
+        -0.999999345942,
+        0.3133132697,
+        -0.999126744677,
+        0.04178214331,
+        -2.3898946e-05,
+        -11.448307266939,
+        0.04178214331,
+        0.999126090619,
+        -0.001143479086,
+        419.23945117034,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "link": false
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 9.0,
+      "height": 5.0,
+      "base": [
+        7.378574566,
+        -14.771674041,
+        424.390889426
+      ],
+      "axis": [
+        -0.707123218,
+        -0.706506196,
+        0.028735875
+      ],
+      "operation": "new",
+      "body_name": "bearing_603zz_3"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.0,
+      "height": 5.4,
+      "base": [
+        7.519999209,
+        -14.630372802,
+        424.385142251
+      ],
+      "axis": [
+        -0.707123218,
+        -0.706506196,
+        0.028735875
+      ],
+      "operation": "cut",
+      "targets": [
+        "bearing_603zz_3"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.570549934,
+          -20.847603925,
+          194.476387799
+        ],
+        "x_dir": [
+          0.707123218,
+          0.706506196,
+          -0.028735875
+        ],
+        "y_dir": [
+          -0.70708942,
+          0.706472397,
+          -0.030352999
+        ]
+      },
+      "name": "sk_cf_inner_6x6"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        3.0,
+        3.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 4.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_cf_inner_6x6",
+      "distance": 267.0,
+      "operation": "new",
+      "direction": "positive",
+      "body_name": "cf_tube_6x6"
+    }
+  },
+  {
+    "command": "file.insert_step",
+    "params": {
+      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/semitruck_telescope_stabilizer.step",
+      "name": "telescope_stabilizer",
+      "matrix": [
+        -0.707123217805,
+        -0.707089419591,
+        0.001143479086,
+        0.264554930069,
+        -0.706506195533,
+        0.706472397319,
+        -0.04178214331,
+        -9.666702375285,
+        0.028735875051,
+        -0.030352998683,
+        -0.999126090619,
+        461.842529648605,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "link": false
+    }
+  },
+  {
+    "command": "file.insert_step",
+    "params": {
+      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/semitruck_ujoint_center.step",
+      "name": "ujoint_bot_center",
+      "matrix": [
+        0.999999345942,
+        2.3898946e-05,
+        -0.001143479086,
+        0.588845599,
+        2.3898946e-05,
+        0.999126744677,
+        0.04178214331,
+        -21.516118218,
+        0.001143479086,
+        -0.04178214331,
+        0.999126090619,
+        178.490370349,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "link": false
+    }
+  },
+  {
+    "command": "file.insert_step",
+    "params": {
+      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/semitruck_ujoint_arm.step",
+      "name": "ujoint_bot_arm",
+      "matrix": [
+        2.3898946e-05,
+        -0.001143479086,
+        0.999999345942,
+        0.588845599,
+        0.999126744677,
+        0.04178214331,
+        2.3898946e-05,
+        -21.516118218,
+        -0.04178214331,
+        0.999126090619,
+        0.001143479086,
+        178.490370349,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "link": false
+    }
+  },
+  {
+    "command": "file.insert_step",
+    "params": {
       "path": "/Users/mfattoru/Documents/repos/m45/External Cad Parts/din rail.step",
       "name": "din_rail_seg_a",
       "matrix": [
@@ -7354,162 +9149,6 @@
   {
     "command": "file.insert_step",
     "params": {
-      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/din_mount_ws7040.step",
-      "name": "din_mount_ws7040",
-      "matrix": [
-        -0.5,
-        0.0,
-        -0.866025403784,
-        -196.837200625362,
-        -0.866025403784,
-        -0.0,
-        0.5,
-        67.455989232415,
-        0.0,
-        1.0,
-        0.0,
-        520.0,
-        0.0,
-        0.0,
-        0.0,
-        1.0
-      ],
-      "link": false
-    }
-  },
-  {
-    "command": "file.insert_step",
-    "params": {
-      "path": "/Users/mfattoru/Documents/repos/m45/External Cad Parts/din_clip_heat_insert.step",
-      "name": "din_clip_10",
-      "matrix": [
-        -0.5,
-        -0.0,
-        0.866025403784,
-        -194.232200625362,
-        -0.866025403784,
-        0.0,
-        -0.5,
-        71.967981586132,
-        0.0,
-        -1.0,
-        -0.0,
-        510.0,
-        0.0,
-        0.0,
-        0.0,
-        1.0
-      ],
-      "link": false
-    }
-  },
-  {
-    "command": "file.insert_step",
-    "params": {
-      "path": "/Users/mfattoru/Documents/repos/m45/External Cad Parts/din_clip_heat_insert.step",
-      "name": "din_clip_11",
-      "matrix": [
-        -0.5,
-        -0.0,
-        0.866025403784,
-        -194.232200625362,
-        -0.866025403784,
-        0.0,
-        -0.5,
-        71.967981586132,
-        0.0,
-        -1.0,
-        -0.0,
-        552.0,
-        0.0,
-        0.0,
-        0.0,
-        1.0
-      ],
-      "link": false
-    }
-  },
-  {
-    "command": "file.insert_step",
-    "params": {
-      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/din_mount_cpap_driver.step",
-      "name": "din_mount_cpap_driver",
-      "matrix": [
-        -0.5,
-        0.0,
-        -0.866025403784,
-        -209.337200625362,
-        -0.866025403784,
-        -0.0,
-        0.5,
-        45.805354137804,
-        0.0,
-        1.0,
-        0.0,
-        444.0,
-        0.0,
-        0.0,
-        0.0,
-        1.0
-      ],
-      "link": false
-    }
-  },
-  {
-    "command": "file.insert_step",
-    "params": {
-      "path": "/Users/mfattoru/Documents/repos/m45/External Cad Parts/din_clip_heat_insert.step",
-      "name": "din_clip_12",
-      "matrix": [
-        -0.5,
-        -0.0,
-        0.866025403784,
-        -194.232200625362,
-        -0.866025403784,
-        0.0,
-        -0.5,
-        71.967981586132,
-        0.0,
-        -1.0,
-        -0.0,
-        434.0,
-        0.0,
-        0.0,
-        0.0,
-        1.0
-      ],
-      "link": false
-    }
-  },
-  {
-    "command": "file.insert_step",
-    "params": {
-      "path": "/Users/mfattoru/Documents/repos/m45/External Cad Parts/din_clip_heat_insert.step",
-      "name": "din_clip_13",
-      "matrix": [
-        -0.5,
-        -0.0,
-        0.866025403784,
-        -194.232200625362,
-        -0.866025403784,
-        0.0,
-        -0.5,
-        71.967981586132,
-        0.0,
-        -1.0,
-        -0.0,
-        454.0,
-        0.0,
-        0.0,
-        0.0,
-        1.0
-      ],
-      "link": false
-    }
-  },
-  {
-    "command": "file.insert_step",
-    "params": {
       "path": "/Users/mfattoru/Documents/repos/m45/External Cad Parts/lrs 200 24.step",
       "name": "lrs_200_24",
       "matrix": [
@@ -7665,21 +9304,203 @@
   {
     "command": "file.insert_step",
     "params": {
-      "path": "/Users/mfattoru/Documents/repos/m45/External Cad Parts/CPAP driver enclosure.step",
-      "name": "cpap_driver",
+      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/cpap_backpack_bottom.step",
+      "name": "cpap_backpack_bottom",
+      "matrix": [
+        0.5,
+        0.866025403784,
+        0.0,
+        117.860870627642,
+        -0.866025403784,
+        0.5,
+        0.0,
+        68.047005383792,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "link": false
+    }
+  },
+  {
+    "command": "file.insert_step",
+    "params": {
+      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/cpap_backpack_cover_bottom.step",
+      "name": "cpap_backpack_cover_bottom",
       "matrix": [
         -0.5,
         -0.0,
         0.866025403784,
-        -225.401971865563,
+        261.621087655858,
+        0.866025403784,
+        -0.0,
+        0.5,
+        151.047005383792,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "link": false
+    }
+  },
+  {
+    "command": "file.insert_step",
+    "params": {
+      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/cpap_backpack_mid.step",
+      "name": "cpap_backpack_mid",
+      "matrix": [
+        -0.5,
+        -0.0,
+        0.866025403784,
+        161.162140816864,
+        0.866025403784,
+        -0.0,
+        0.5,
+        93.047005383792,
+        0.0,
+        1.0,
+        0.0,
+        200.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "link": false
+    }
+  },
+  {
+    "command": "file.insert_step",
+    "params": {
+      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/cpap_backpack_cover_mid.step",
+      "name": "cpap_backpack_cover_mid",
+      "matrix": [
+        -0.5,
+        -0.0,
+        0.866025403784,
+        261.621087655858,
+        0.866025403784,
+        -0.0,
+        0.5,
+        151.047005383792,
+        0.0,
+        1.0,
+        0.0,
+        200.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "link": false
+    }
+  },
+  {
+    "command": "file.insert_step",
+    "params": {
+      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/cpap_backpack_top.step",
+      "name": "cpap_backpack_top",
+      "matrix": [
+        -0.5,
+        0.866025403784,
+        0.0,
+        117.860870627642,
+        0.866025403784,
+        0.5,
+        0.0,
+        68.047005383792,
+        0.0,
+        0.0,
+        -1.0,
+        600.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "link": false
+    }
+  },
+  {
+    "command": "file.insert_step",
+    "params": {
+      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/cpap_backpack_cover_top.step",
+      "name": "cpap_backpack_cover_top",
+      "matrix": [
+        -0.5,
+        -0.0,
+        0.866025403784,
+        261.621087655858,
+        0.866025403784,
+        -0.0,
+        0.5,
+        151.047005383792,
+        0.0,
+        1.0,
+        0.0,
+        400.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "link": false
+    }
+  },
+  {
+    "command": "file.insert_step",
+    "params": {
+      "path": "/Users/mfattoru/Documents/repos/m45/External Cad Parts/CPAP driver enclosure.step",
+      "name": "cpap_driver",
+      "matrix": [
+        -0.5,
+        0.0,
         -0.866025403784,
+        210.289089883556,
+        0.866025403784,
         0.0,
         -0.5,
-        55.080354137804,
+        59.056633579433,
         0.0,
         -1.0,
         -0.0,
-        444.0,
+        95.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "link": false
+    }
+  },
+  {
+    "command": "file.insert_step",
+    "params": {
+      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/ws7040_acoustic_mount.step",
+      "name": "ws7040_acoustic_mount",
+      "matrix": [
+        -0.5,
+        -0.0,
+        0.866025403784,
+        150.55829323957,
+        0.866025403784,
+        -0.0,
+        0.5,
+        123.413408143381,
+        0.0,
+        1.0,
+        0.0,
+        175.0,
         0.0,
         0.0,
         0.0,
@@ -7694,24 +9515,1873 @@
       "path": "/Users/mfattoru/Documents/repos/m45/External Cad Parts/10WS7040.step",
       "name": "ws7040",
       "matrix": [
-        0.0,
-        -0.866025403784,
+        -0.0,
+        0.866025403784,
         -0.5,
-        -213.724695999158,
+        179.137131564457,
         -0.0,
         0.5,
-        -0.866025403784,
-        77.205989232415,
+        0.866025403784,
+        139.913408143381,
         1.0,
         0.0,
         -0.0,
-        520.0,
+        175.0,
         0.0,
         0.0,
         0.0,
         1.0
       ],
       "link": false
+    }
+  },
+  {
+    "command": "file.insert_step",
+    "params": {
+      "path": "/Users/mfattoru/Documents/repos/m45/External Cad Parts/Muffler/cpap-intake-tube-90-degree.step",
+      "name": "cpap_intake_tube_90",
+      "matrix": [
+        -0.5,
+        0.0,
+        -0.866025403784,
+        200.354753957175,
+        0.866025403784,
+        0.0,
+        -0.5,
+        152.163408143381,
+        0.0,
+        -1.0,
+        -0.0,
+        175.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "link": false
+    }
+  },
+  {
+    "command": "file.insert_step",
+    "params": {
+      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/muffler_cradle.step",
+      "name": "muffler_cradle_0",
+      "matrix": [
+        -0.5,
+        -0.0,
+        0.866025403784,
+        193.35829323957,
+        0.866025403784,
+        -0.0,
+        0.5,
+        49.281633579433,
+        0.0,
+        1.0,
+        0.0,
+        345.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "link": false
+    }
+  },
+  {
+    "command": "file.insert_step",
+    "params": {
+      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/muffler_cradle.step",
+      "name": "muffler_cradle_1",
+      "matrix": [
+        -0.5,
+        -0.0,
+        0.866025403784,
+        193.35829323957,
+        0.866025403784,
+        -0.0,
+        0.5,
+        49.281633579433,
+        0.0,
+        1.0,
+        0.0,
+        475.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "link": false
+    }
+  },
+  {
+    "command": "file.insert_step",
+    "params": {
+      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/muffler_cradle.step",
+      "name": "muffler_cradle_2",
+      "matrix": [
+        -0.5,
+        -0.0,
+        0.866025403784,
+        139.35829323957,
+        0.866025403784,
+        -0.0,
+        0.5,
+        142.812377188152,
+        0.0,
+        1.0,
+        0.0,
+        425.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "link": false
+    }
+  },
+  {
+    "command": "file.insert_step",
+    "params": {
+      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/muffler_cradle.step",
+      "name": "muffler_cradle_3",
+      "matrix": [
+        -0.5,
+        -0.0,
+        0.866025403784,
+        139.35829323957,
+        0.866025403784,
+        -0.0,
+        0.5,
+        142.812377188152,
+        0.0,
+        1.0,
+        0.0,
+        510.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "link": false
+    }
+  },
+  {
+    "command": "file.insert_step",
+    "params": {
+      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/cpap_muffler_intake.step",
+      "name": "cpap_muffler_intake",
+      "matrix": [
+        -0.5,
+        -0.866025403784,
+        0.0,
+        240.989690447714,
+        0.866025403784,
+        -0.5,
+        0.0,
+        76.781633579433,
+        0.0,
+        0.0,
+        1.0,
+        410.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "link": false
+    }
+  },
+  {
+    "command": "file.insert_step",
+    "params": {
+      "path": "/Users/mfattoru/Documents/repos/m45/cad/out/step/cpap_muffler_exhaust.step",
+      "name": "cpap_muffler_exhaust",
+      "matrix": [
+        -0.5,
+        -0.866025403784,
+        0.0,
+        186.989690447714,
+        0.866025403784,
+        -0.5,
+        0.0,
+        170.312377188152,
+        0.0,
+        0.0,
+        1.0,
+        467.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "link": false
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          240.9897,
+          76.7816,
+          268.0
+        ],
+        "x_dir": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "y_dir": [
+          -1.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "name": "sk_cpap_hose_intake_to_blower_0"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 22.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          241.7114,
+          77.5757,
+          258.106
+        ],
+        "x_dir": [
+          0.018267528539333326,
+          -0.9897020578100365,
+          -0.1419723007056082
+        ],
+        "y_dir": [
+          -0.9918234471160257,
+          0.0,
+          -0.1276175918550586
+        ]
+      },
+      "name": "sk_cpap_hose_intake_to_blower_1"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 22.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          243.6059,
+          79.8422,
+          246.808
+        ],
+        "x_dir": [
+          0.03669476200878704,
+          -0.9713108884209177,
+          -0.2349652154598335
+        ],
+        "y_dir": [
+          -0.9812393395686603,
+          0.00951114533723454,
+          -0.19255881334603556
+        ]
+      },
+      "name": "sk_cpap_hose_intake_to_blower_2"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 22.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          246.2676,
+          83.408,
+          234.682
+        ],
+        "x_dir": [
+          0.05367615936805998,
+          -0.9501111974998486,
+          -0.3072581688106898
+        ],
+        "y_dir": [
+          -0.9744764447450938,
+          0.017328870860817306,
+          -0.22381994743912217
+        ]
+      },
+      "name": "sk_cpap_hose_intake_to_blower_3"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 22.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          249.2908,
+          88.0997,
+          222.304
+        ],
+        "x_dir": [
+          0.07001781053429157,
+          -0.925159505510993,
+          -0.37306486777856607
+        ],
+        "y_dir": [
+          -0.972117576052873,
+          0.020620259721906134,
+          -0.23358558007310284
+        ]
+      },
+      "name": "sk_cpap_hose_intake_to_blower_4"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 22.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          252.2697,
+          93.7442,
+          210.25
+        ],
+        "x_dir": [
+          0.08654326338508082,
+          -0.8929084583064785,
+          -0.44184244776549964
+        ],
+        "y_dir": [
+          -0.9739999820279757,
+          0.01737102166834555,
+          -0.22588112496554688
+        ]
+      },
+      "name": "sk_cpap_hose_intake_to_blower_5"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 22.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          254.7985,
+          100.168,
+          199.096
+        ],
+        "x_dir": [
+          0.10318539695561221,
+          -0.8463030687516033,
+          -0.5226125617287931
+        ],
+        "y_dir": [
+          -0.9798540488583779,
+          0.0038374193022773927,
+          -0.19967803371663623
+        ]
+      },
+      "name": "sk_cpap_hose_intake_to_blower_6"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 22.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          256.4717,
+          107.1981,
+          189.418
+        ],
+        "x_dir": [
+          0.11664727832279533,
+          -0.7708327893207029,
+          -0.626266894676662
+        ],
+        "y_dir": [
+          -0.9884153539531291,
+          -0.02845020998656541,
+          -0.1490827743954039
+        ]
+      },
+      "name": "sk_cpap_hose_intake_to_blower_7"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 22.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          256.8834,
+          114.6609,
+          181.792
+        ],
+        "x_dir": [
+          0.11191681072692888,
+          -0.6364424719503431,
+          -0.7631615866737853
+        ],
+        "y_dir": [
+          -0.993081351532315,
+          -0.09911032258364891,
+          -0.06298073670667684
+        ]
+      },
+      "name": "sk_cpap_hose_intake_to_blower_8"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 22.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          255.6279,
+          122.3834,
+          176.794
+        ],
+        "x_dir": [
+          0.04099457959688844,
+          -0.398741013044959,
+          -0.9161468490146949
+        ],
+        "y_dir": [
+          -0.9668543797681425,
+          -0.24710332888141393,
+          0.06428493741837525
+        ]
+      },
+      "name": "sk_cpap_hose_intake_to_blower_9"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 22.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          252.2996,
+          130.1923,
+          175.0
+        ],
+        "x_dir": [
+          -0.15248308740775074,
+          -0.08803615156127768,
+          -0.984377236669398
+        ],
+        "y_dir": [
+          -0.8524956938639205,
+          -0.4921886183328021,
+          0.17607230312323402
+        ]
+      },
+      "name": "sk_cpap_hose_intake_to_blower_10"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 22.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.loft",
+    "params": {
+      "sections": [
+        {
+          "sketch": "sk_cpap_hose_intake_to_blower_0"
+        },
+        {
+          "sketch": "sk_cpap_hose_intake_to_blower_1"
+        },
+        {
+          "sketch": "sk_cpap_hose_intake_to_blower_2"
+        },
+        {
+          "sketch": "sk_cpap_hose_intake_to_blower_3"
+        },
+        {
+          "sketch": "sk_cpap_hose_intake_to_blower_4"
+        },
+        {
+          "sketch": "sk_cpap_hose_intake_to_blower_5"
+        },
+        {
+          "sketch": "sk_cpap_hose_intake_to_blower_6"
+        },
+        {
+          "sketch": "sk_cpap_hose_intake_to_blower_7"
+        },
+        {
+          "sketch": "sk_cpap_hose_intake_to_blower_8"
+        },
+        {
+          "sketch": "sk_cpap_hose_intake_to_blower_9"
+        },
+        {
+          "sketch": "sk_cpap_hose_intake_to_blower_10"
+        }
+      ],
+      "operation": "new",
+      "body_name": "cpap_hose_intake_to_blower"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          167.9371,
+          159.3124,
+          209.8
+        ],
+        "x_dir": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "y_dir": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "name": "sk_cpap_hose_blower_to_exhaust_0"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 22.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          168.7558,
+          159.785,
+          220.4336
+        ],
+        "x_dir": [
+          -0.012148288311923923,
+          0.9964992404222266,
+          -0.08271446626205009
+        ],
+        "y_dir": [
+          -0.9893859851320315,
+          0.0,
+          0.14531129489588865
+        ]
+      },
+      "name": "sk_cpap_hose_blower_to_exhaust_1"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 22.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          170.9141,
+          161.0311,
+          231.0813
+        ],
+        "x_dir": [
+          -0.025856936194957457,
+          0.9901951357260494,
+          -0.1372771358787776
+        ],
+        "y_dir": [
+          -0.9700507855788879,
+          0.008324408078348179,
+          0.2427595057416448
+        ]
+      },
+      "name": "sk_cpap_hose_blower_to_exhaust_2"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 22.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          173.9655,
+          162.7928,
+          241.7383
+        ],
+        "x_dir": [
+          -0.035371913812156514,
+          0.9852217045069815,
+          -0.16759182760989047
+        ],
+        "y_dir": [
+          -0.9547386428735651,
+          0.016244254314087464,
+          0.29700210101230307
+        ]
+      },
+      "name": "sk_cpap_hose_blower_to_exhaust_3"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 22.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          177.4634,
+          164.8124,
+          252.4
+        ],
+        "x_dir": [
+          -0.0386185456477491,
+          0.983401478262561,
+          -0.17728547736084396
+        ],
+        "y_dir": [
+          -0.949142079204211,
+          0.019379338178219633,
+          0.3142511014072686
+        ]
+      },
+      "name": "sk_cpap_hose_blower_to_exhaust_4"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 22.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          180.9613,
+          166.8319,
+          263.0617
+        ],
+        "x_dir": [
+          -0.03555435666591175,
+          0.9852247906755756,
+          -0.16753506964316925
+        ],
+        "y_dir": [
+          -0.9547318661304152,
+          0.016055985430091645,
+          0.29703412114941263
+        ]
+      },
+      "name": "sk_cpap_hose_blower_to_exhaust_5"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 22.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          184.0127,
+          168.5936,
+          273.7188
+        ],
+        "x_dir": [
+          -0.027817603640597443,
+          0.9902099387700153,
+          -0.13678617652664007
+        ],
+        "y_dir": [
+          -0.9699965405501724,
+          0.006322953935220554,
+          0.2430364819820902
+        ]
+      },
+      "name": "sk_cpap_hose_blower_to_exhaust_6"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 22.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          186.171,
+          169.8397,
+          284.3664
+        ],
+        "x_dir": [
+          -0.01972448466441528,
+          0.9964700214378747,
+          -0.08159927132226605
+        ],
+        "y_dir": [
+          -0.98926394515787,
+          -0.007631024680611217,
+          0.14594044769360873
+        ]
+      },
+      "name": "sk_cpap_hose_blower_to_exhaust_7"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 22.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          186.9897,
+          170.3124,
+          295.0
+        ],
+        "x_dir": [
+          -0.019790481584842826,
+          0.99980414924056,
+          0.0
+        ],
+        "y_dir": [
+          -0.99980414924056,
+          -0.019790481584842826,
+          0.0
+        ]
+      },
+      "name": "sk_cpap_hose_blower_to_exhaust_8"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 22.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.loft",
+    "params": {
+      "sections": [
+        {
+          "sketch": "sk_cpap_hose_blower_to_exhaust_0"
+        },
+        {
+          "sketch": "sk_cpap_hose_blower_to_exhaust_1"
+        },
+        {
+          "sketch": "sk_cpap_hose_blower_to_exhaust_2"
+        },
+        {
+          "sketch": "sk_cpap_hose_blower_to_exhaust_3"
+        },
+        {
+          "sketch": "sk_cpap_hose_blower_to_exhaust_4"
+        },
+        {
+          "sketch": "sk_cpap_hose_blower_to_exhaust_5"
+        },
+        {
+          "sketch": "sk_cpap_hose_blower_to_exhaust_6"
+        },
+        {
+          "sketch": "sk_cpap_hose_blower_to_exhaust_7"
+        },
+        {
+          "sketch": "sk_cpap_hose_blower_to_exhaust_8"
+        }
+      ],
+      "operation": "new",
+      "body_name": "cpap_hose_blower_to_exhaust"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          186.9897,
+          170.3124,
+          584.0
+        ],
+        "x_dir": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "y_dir": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "name": "sk_cpap_hose_exhaust_to_effector_0"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 22.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          186.814,
+          169.9636,
+          609.928
+        ],
+        "x_dir": [
+          -0.0004634536196999556,
+          0.9995910408905108,
+          0.02859258963730962
+        ],
+        "y_dir": [
+          -0.9998686621165682,
+          0.0,
+          -0.016206742955447728
+        ]
+      },
+      "name": "sk_cpap_hose_exhaust_to_effector_1"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 22.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          186.0228,
+          168.7599,
+          635.304
+        ],
+        "x_dir": [
+          -0.002431213585764672,
+          0.997654743581224,
+          0.06840396048755176
+        ],
+        "y_dir": [
+          -0.9987825384311433,
+          0.0009477080098384885,
+          -0.04932081482062091
+        ]
+      },
+      "name": "sk_cpap_hose_exhaust_to_effector_2"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 22.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          184.2199,
+          166.4649,
+          659.516
+        ],
+        "x_dir": [
+          -0.008094565943732394,
+          0.9923947925840747,
+          0.12282936804442941
+        ],
+        "y_dir": [
+          -0.9946649957422306,
+          0.004641902686687039,
+          -0.10305337929711914
+        ]
+      },
+      "name": "sk_cpap_hose_exhaust_to_effector_3"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 22.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          181.0093,
+          162.8424,
+          681.952
+        ],
+        "x_dir": [
+          -0.02198157568035095,
+          0.9802956165458407,
+          0.1963092318553027
+        ],
+        "y_dir": [
+          -0.9829382119308695,
+          0.014675875220075957,
+          -0.1833496392488135
+        ]
+      },
+      "name": "sk_cpap_hose_exhaust_to_effector_4"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 22.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          175.9948,
+          157.6562,
+          702.0
+        ],
+        "x_dir": [
+          -0.052923576902952775,
+          0.9548251874282061,
+          0.2924174352881312
+        ],
+        "y_dir": [
+          -0.9540941754081385,
+          0.03809654311865081,
+          -0.29707399390500827
+        ]
+      },
+      "name": "sk_cpap_hose_exhaust_to_effector_5"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 22.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          168.7804,
+          150.67,
+          719.048
+        ],
+        "x_dir": [
+          -0.11498174625407472,
+          0.9061299664257032,
+          0.4070720844932965
+        ],
+        "y_dir": [
+          -0.8911086849311165,
+          0.08700406965714202,
+          -0.4453713096994815
+        ]
+      },
+      "name": "sk_cpap_hose_exhaust_to_effector_6"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 22.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          158.9698,
+          141.6475,
+          732.484
+        ],
+        "x_dir": [
+          -0.21909355937228048,
+          0.827349143060294,
+          0.5171957151011426
+        ],
+        "y_dir": [
+          -0.7748165990609029,
+          0.17463490045979282,
+          -0.6075869397552043
+        ]
+      },
+      "name": "sk_cpap_hose_exhaust_to_effector_7"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 22.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          146.1669,
+          130.3525,
+          741.696
+        ],
+        "x_dir": [
+          -0.35149509397771855,
+          0.7291514242454981,
+          0.5871877037458775
+        ],
+        "y_dir": [
+          -0.6093920007107653,
+          0.2979407425554888,
+          -0.7347603033610449
+        ]
+      },
+      "name": "sk_cpap_hose_exhaust_to_effector_8"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 22.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          129.9757,
+          116.5487,
+          746.072
+        ],
+        "x_dir": [
+          -0.47618604412770027,
+          0.6370438065613409,
+          0.6061534788317631
+        ],
+        "y_dir": [
+          -0.436179903104075,
+          0.427427409853922,
+          -0.7918667194886316
+        ]
+      },
+      "name": "sk_cpap_hose_exhaust_to_effector_9"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 22.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          110.0,
+          100.0,
+          745.0
+        ],
+        "x_dir": [
+          -0.5714304197728699,
+          0.5664611635840947,
+          0.5937920726223576
+        ],
+        "y_dir": [
+          -0.29340864776196146,
+          0.5347128824479618,
+          -0.7924604083250403
+        ]
+      },
+      "name": "sk_cpap_hose_exhaust_to_effector_10"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 22.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          90.042,
+          83.405,
+          726.3609
+        ],
+        "x_dir": [
+          -0.8551667753234088,
+          0.44445777039080236,
+          0.26673409366295714
+        ],
+        "y_dir": [
+          0.2573965095724954,
+          0.8107651042133368,
+          -0.5257442178948175
+        ]
+      },
+      "name": "sk_cpap_hose_exhaust_to_effector_11"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 22.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          73.856,
+          69.44,
+          682.3406
+        ],
+        "x_dir": [
+          -0.89744662043934,
+          0.41846723057226454,
+          0.13955192724998944
+        ],
+        "y_dir": [
+          0.3641193541647705,
+          0.8813204832955528,
+          -0.30114996537659416
+        ]
+      },
+      "name": "sk_cpap_hose_exhaust_to_effector_12"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 22.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          60.974,
+          57.835,
+          618.7843
+        ],
+        "x_dir": [
+          -0.9077491848962745,
+          0.41096367586614124,
+          0.08426312621033223
+        ],
+        "y_dir": [
+          0.3894740258509913,
+          0.9002128852091941,
+          -0.19474789983658347
+        ]
+      },
+      "name": "sk_cpap_hose_exhaust_to_effector_13"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 22.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          50.928,
+          48.32,
+          541.5374
+        ],
+        "x_dir": [
+          -0.9112909766177942,
+          0.40808359243151865,
+          0.0549230145127978
+        ],
+        "y_dir": [
+          0.39794868368435987,
+          0.9071082584634982,
+          -0.13708191923519558
+        ]
+      },
+      "name": "sk_cpap_hose_exhaust_to_effector_14"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 22.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          43.25,
+          40.625,
+          456.4452
+        ],
+        "x_dir": [
+          -0.9127537306713471,
+          0.4067766930881607,
+          0.03759453558428675
+        ],
+        "y_dir": [
+          0.40139323024438367,
+          0.9101494215078414,
+          -0.10252563212641483
+        ]
+      },
+      "name": "sk_cpap_hose_exhaust_to_effector_15"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 22.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          37.472,
+          34.48,
+          369.353
+        ],
+        "x_dir": [
+          -0.9134113286737758,
+          0.40613427588214057,
+          0.027105250489464553
+        ],
+        "y_dir": [
+          0.40293524666083885,
+          0.911628757494296,
+          -0.0810937451828134
+        ]
+      },
+      "name": "sk_cpap_hose_exhaust_to_effector_16"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 22.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          33.126,
+          29.615,
+          286.1061
+        ],
+        "x_dir": [
+          -0.9136921497739896,
+          0.4058369223991094,
+          0.021518546860892326
+        ],
+        "y_dir": [
+          0.403613025457175,
+          0.9123357822134289,
+          -0.06884726700687907
+        ]
+      },
+      "name": "sk_cpap_hose_exhaust_to_effector_17"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 22.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          29.744,
+          25.76,
+          212.5498
+        ],
+        "x_dir": [
+          -0.9137199318289536,
+          0.40580591166310787,
+          0.020915263272701042
+        ],
+        "y_dir": [
+          0.4037703756836232,
+          0.9125125720522766,
+          -0.06550030203628386
+        ]
+      },
+      "name": "sk_cpap_hose_exhaust_to_effector_18"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 22.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          26.858,
+          22.645,
+          154.5294
+        ],
+        "x_dir": [
+          -0.9132833724828439,
+          0.4062925164463644,
+          0.028980555999564825
+        ],
+        "y_dir": [
+          0.4032249231580178,
+          0.9118689615259572,
+          -0.07684177476986884
+        ]
+      },
+      "name": "sk_cpap_hose_exhaust_to_effector_19"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 22.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          24.0,
+          20.0,
+          117.8904
+        ],
+        "x_dir": [
+          -0.9088778753399805,
+          0.41100961191376567,
+          0.0707962331764803
+        ],
+        "y_dir": [
+          0.39839555770925994,
+          0.9058147020170201,
+          -0.1441551428404304
+        ]
+      },
+      "name": "sk_cpap_hose_exhaust_to_effector_20"
+    }
+  },
+  {
+    "command": "sketch.circle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": 22.0
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.loft",
+    "params": {
+      "sections": [
+        {
+          "sketch": "sk_cpap_hose_exhaust_to_effector_0"
+        },
+        {
+          "sketch": "sk_cpap_hose_exhaust_to_effector_1"
+        },
+        {
+          "sketch": "sk_cpap_hose_exhaust_to_effector_2"
+        },
+        {
+          "sketch": "sk_cpap_hose_exhaust_to_effector_3"
+        },
+        {
+          "sketch": "sk_cpap_hose_exhaust_to_effector_4"
+        },
+        {
+          "sketch": "sk_cpap_hose_exhaust_to_effector_5"
+        },
+        {
+          "sketch": "sk_cpap_hose_exhaust_to_effector_6"
+        },
+        {
+          "sketch": "sk_cpap_hose_exhaust_to_effector_7"
+        },
+        {
+          "sketch": "sk_cpap_hose_exhaust_to_effector_8"
+        },
+        {
+          "sketch": "sk_cpap_hose_exhaust_to_effector_9"
+        },
+        {
+          "sketch": "sk_cpap_hose_exhaust_to_effector_10"
+        },
+        {
+          "sketch": "sk_cpap_hose_exhaust_to_effector_11"
+        },
+        {
+          "sketch": "sk_cpap_hose_exhaust_to_effector_12"
+        },
+        {
+          "sketch": "sk_cpap_hose_exhaust_to_effector_13"
+        },
+        {
+          "sketch": "sk_cpap_hose_exhaust_to_effector_14"
+        },
+        {
+          "sketch": "sk_cpap_hose_exhaust_to_effector_15"
+        },
+        {
+          "sketch": "sk_cpap_hose_exhaust_to_effector_16"
+        },
+        {
+          "sketch": "sk_cpap_hose_exhaust_to_effector_17"
+        },
+        {
+          "sketch": "sk_cpap_hose_exhaust_to_effector_18"
+        },
+        {
+          "sketch": "sk_cpap_hose_exhaust_to_effector_19"
+        },
+        {
+          "sketch": "sk_cpap_hose_exhaust_to_effector_20"
+        }
+      ],
+      "operation": "new",
+      "body_name": "cpap_hose_exhaust_to_effector"
     }
   },
   {
@@ -7800,11 +11470,39 @@
         "din_mount_pmt200",
         "din_mount_octopus",
         "din_mount_rpi4",
-        "din_mount_ws7040",
-        "din_mount_cpap_driver",
+        "cpap_backpack_bottom",
+        "cpap_backpack_mid",
+        "cpap_backpack_top",
+        "cpap_backpack_cover_bottom",
+        "cpap_backpack_cover_mid",
+        "cpap_backpack_cover_top",
+        "ws7040_acoustic_mount",
         "CPAP driver top",
         "CPAP driver bottom",
-        "10WS7040 v7"
+        "10WS7040 v7",
+        "90 degree",
+        "semitruck_noncannonical_bottom",
+        "semitruck_noncannonical_top",
+        "semitruck_noncannonical_insert",
+        "semitruck_noncannonical_insert_cover",
+        "semitruck_telescope_housing",
+        "semitruck_telescope_stabilizer",
+        "semitruck_ujoint_center",
+        "semitruck_ujoint_center (2)",
+        "semitruck_ujoint_arm",
+        "semitruck_ujoint_big",
+        "semitruck_ujoint_motorend",
+        "semitruck_ujoint_3mmend",
+        "muffler_cradle",
+        "muffler_cradle (2)",
+        "muffler_cradle (3)",
+        "muffler_cradle (4)",
+        "main body",
+        "main body (2)",
+        "semitruck_telescope_insert",
+        "semitruck_telescope_insert (2)",
+        "semitruck_telescope_insert (3)",
+        "semitruck_telescope_insert (4)"
       ],
       "color": "#1f2124",
       "pbr": {
@@ -7822,6 +11520,7 @@
         "carriage (2)",
         "carriage (3)",
         "skirt",
+        "semitruck_wormwheel_hgxv1",
         "kinematic_bed_mount",
         "kinematic_bed_mount (2)",
         "kinematic_bed_mount (3)",
@@ -7867,12 +11566,19 @@
         "spring_din_clip_heat_insert v3 (8)",
         "spring_din_clip_heat_insert v3 (9)",
         "spring_din_clip_heat_insert v3 (10)",
-        "spring_din_clip_heat_insert v3 (11)",
-        "spring_din_clip_heat_insert v3 (12)",
-        "spring_din_clip_heat_insert v3 (13)",
-        "spring_din_clip_heat_insert v3 (14)",
+        "in/outlet",
+        "in/outlet (2)",
+        "in/outlet (3)",
+        "in/outlet (2) (2)",
         "lower_plate_insert",
-        "keystone_ethernet"
+        "keystone_ethernet",
+        "semitruck_prime_hub",
+        "semitruck_prime_foot_r",
+        "semitruck_prime_foot_r (2)",
+        "semitruck_prime_foot_r (3)",
+        "semitruck_prime_foot_l",
+        "semitruck_prime_foot_l (2)",
+        "semitruck_prime_foot_l (3)"
       ],
       "color": "#7c3aed",
       "pbr": {
@@ -7957,7 +11663,15 @@
         "rod_t1_0",
         "rod_t1_1",
         "rod_t2_0",
-        "rod_t2_1"
+        "rod_t2_1",
+        "prime_strut_0_l",
+        "prime_strut_0_r",
+        "prime_strut_1_l",
+        "prime_strut_1_r",
+        "prime_strut_2_l",
+        "prime_strut_2_r",
+        "cf_tube_10x10",
+        "cf_tube_6x6"
       ],
       "color": "#1e2024",
       "pbr": {
@@ -7976,7 +11690,8 @@
         "motor_lower_t2",
         "motor_upper_t0",
         "motor_upper_t1",
-        "motor_upper_t2"
+        "motor_upper_t2",
+        "motor_extruder"
       ],
       "color": "#222428",
       "pbr": {
@@ -8012,6 +11727,19 @@
         "bearing_695zz_upper_t0",
         "bearing_695zz_upper_t1",
         "bearing_695zz_upper_t2",
+        "bearing_603zz_0",
+        "bearing_603zz_1",
+        "bearing_603zz_2",
+        "bearing_603zz_3",
+        "wormwheel_f3_8m_0",
+        "wormwheel_f3_8m_1",
+        "worm_f3_8m_0",
+        "worm_f3_8m_1",
+        "idler_mr63_0",
+        "idler_mr63_1",
+        "hgx_hob",
+        "hob_shaft_3mm",
+        "worm_shaft_3mm",
         "barbell",
         "barbell (2)",
         "barbell (3)",
@@ -8087,7 +11815,8 @@
     "command": "appearance.assign",
     "params": {
       "bodies": [
-        "v6_nozzle"
+        "v6_nozzle",
+        "worm_gear"
       ],
       "color": "#c9a24b",
       "pbr": {
@@ -8137,6 +11866,22 @@
       "pbr": {
         "metallic": 0.0,
         "roughness": 0.78,
+        "dielectric_ior": 1.5
+      }
+    }
+  },
+  {
+    "command": "appearance.assign",
+    "params": {
+      "bodies": [
+        "cpap_hose_intake_to_blower",
+        "cpap_hose_blower_to_exhaust",
+        "cpap_hose_exhaust_to_effector"
+      ],
+      "color": "#cfd4d9",
+      "pbr": {
+        "metallic": 0.88,
+        "roughness": 0.26,
         "dielectric_ior": 1.5
       }
     }
@@ -8235,6 +11980,76 @@
   {
     "command": "occurrence.ground",
     "params": {
+      "occurrence": "cpap_intake_tube_90:1",
+      "grounded": true
+    }
+  },
+  {
+    "command": "occurrence.ground",
+    "params": {
+      "occurrence": "ws7040_acoustic_mount:1",
+      "grounded": true
+    }
+  },
+  {
+    "command": "occurrence.ground",
+    "params": {
+      "occurrence": "cpap_muffler_intake:1",
+      "grounded": true
+    }
+  },
+  {
+    "command": "occurrence.ground",
+    "params": {
+      "occurrence": "cpap_muffler_exhaust:1",
+      "grounded": true
+    }
+  },
+  {
+    "command": "occurrence.ground",
+    "params": {
+      "occurrence": "cpap_backpack_bottom:1",
+      "grounded": true
+    }
+  },
+  {
+    "command": "occurrence.ground",
+    "params": {
+      "occurrence": "cpap_backpack_mid:1",
+      "grounded": true
+    }
+  },
+  {
+    "command": "occurrence.ground",
+    "params": {
+      "occurrence": "cpap_backpack_top:1",
+      "grounded": true
+    }
+  },
+  {
+    "command": "occurrence.ground",
+    "params": {
+      "occurrence": "cpap_backpack_cover_bottom:1",
+      "grounded": true
+    }
+  },
+  {
+    "command": "occurrence.ground",
+    "params": {
+      "occurrence": "cpap_backpack_cover_mid:1",
+      "grounded": true
+    }
+  },
+  {
+    "command": "occurrence.ground",
+    "params": {
+      "occurrence": "cpap_backpack_cover_top:1",
+      "grounded": true
+    }
+  },
+  {
+    "command": "occurrence.ground",
+    "params": {
       "occurrence": "bottom_cover_backpack:1",
       "grounded": true
     }
@@ -8243,6 +12058,62 @@
     "command": "occurrence.ground",
     "params": {
       "occurrence": "bottom_cable_duct:1",
+      "grounded": true
+    }
+  },
+  {
+    "command": "occurrence.ground",
+    "params": {
+      "occurrence": "ujoint_motorend:1",
+      "grounded": true
+    }
+  },
+  {
+    "command": "occurrence.ground",
+    "params": {
+      "occurrence": "semitruck_prime_hub:1",
+      "grounded": true
+    }
+  },
+  {
+    "command": "occurrence.ground",
+    "params": {
+      "occurrence": "semitruck_prime_foot_r_0:1",
+      "grounded": true
+    }
+  },
+  {
+    "command": "occurrence.ground",
+    "params": {
+      "occurrence": "semitruck_prime_foot_l_0:1",
+      "grounded": true
+    }
+  },
+  {
+    "command": "occurrence.ground",
+    "params": {
+      "occurrence": "semitruck_prime_foot_r_1:1",
+      "grounded": true
+    }
+  },
+  {
+    "command": "occurrence.ground",
+    "params": {
+      "occurrence": "semitruck_prime_foot_l_1:1",
+      "grounded": true
+    }
+  },
+  {
+    "command": "occurrence.ground",
+    "params": {
+      "occurrence": "semitruck_prime_foot_r_2:1",
+      "grounded": true
+    }
+  },
+  {
+    "command": "occurrence.ground",
+    "params": {
+      "occurrence": "semitruck_prime_foot_l_2:1",
       "grounded": true
     }
   },
@@ -8285,20 +12156,6 @@
     "command": "occurrence.ground",
     "params": {
       "occurrence": "din_mount_rpi4:1",
-      "grounded": true
-    }
-  },
-  {
-    "command": "occurrence.ground",
-    "params": {
-      "occurrence": "din_mount_ws7040:1",
-      "grounded": true
-    }
-  },
-  {
-    "command": "occurrence.ground",
-    "params": {
-      "occurrence": "din_mount_cpap_driver:1",
       "grounded": true
     }
   },
@@ -8375,28 +12232,28 @@
   {
     "command": "occurrence.ground",
     "params": {
-      "occurrence": "din_clip_10:1",
+      "occurrence": "muffler_cradle_0:1",
       "grounded": true
     }
   },
   {
     "command": "occurrence.ground",
     "params": {
-      "occurrence": "din_clip_11:1",
+      "occurrence": "muffler_cradle_1:1",
       "grounded": true
     }
   },
   {
     "command": "occurrence.ground",
     "params": {
-      "occurrence": "din_clip_12:1",
+      "occurrence": "muffler_cradle_2:1",
       "grounded": true
     }
   },
   {
     "command": "occurrence.ground",
     "params": {
-      "occurrence": "din_clip_13:1",
+      "occurrence": "muffler_cradle_3:1",
       "grounded": true
     }
   },
@@ -8589,7 +12446,17 @@
       "bodies": [
         "nozzle_extender",
         "nozzle_extender_sock",
-        "v6_nozzle"
+        "v6_nozzle",
+        "hgx_hob",
+        "hob_shaft_3mm",
+        "wormwheel_f3_8m_0",
+        "wormwheel_f3_8m_1",
+        "idler_mr63_0",
+        "idler_mr63_1",
+        "worm_gear",
+        "worm_shaft_3mm",
+        "worm_f3_8m_0",
+        "worm_f3_8m_1"
       ],
       "component": "Effector"
     }
@@ -8613,7 +12480,13 @@
         "effector_hotend:1",
         "effector_barbell_0:1",
         "effector_barbell_1:1",
-        "effector_barbell_2:1"
+        "effector_barbell_2:1",
+        "effector_noncannonical_bottom:1",
+        "effector_noncannonical_top:1",
+        "effector_noncannonical_insert:1",
+        "effector_noncannonical_insert_cover:1",
+        "effector_wormwheel:1",
+        "effector_ujoint_3mmend:1"
       ]
     }
   },
@@ -9480,6 +13353,181 @@
           8.284609691,
           -33.650635095,
           95.440370349
+        ],
+        "z": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "quiet": true
+    }
+  },
+  {
+    "command": "component.create",
+    "params": {
+      "name": "Extruder_Shaft_Upper",
+      "parent": "root",
+      "activate": false
+    }
+  },
+  {
+    "command": "component.move_bodies",
+    "params": {
+      "bodies": [
+        "cf_tube_10x10",
+        "bearing_603zz_0",
+        "bearing_603zz_1",
+        "bearing_603zz_2",
+        "bearing_603zz_3"
+      ],
+      "component": "Extruder_Shaft_Upper"
+    }
+  },
+  {
+    "command": "joint.rigid_group",
+    "params": {
+      "occurrences": [
+        "Extruder_Shaft_Upper:1",
+        "ujoint_top_center:1",
+        "ujoint_big:1",
+        "telescope_housing:1",
+        "telescope_insert_0:1",
+        "telescope_insert_1:1",
+        "telescope_insert_2:1",
+        "telescope_insert_3:1"
+      ]
+    }
+  },
+  {
+    "command": "joint.create",
+    "params": {
+      "type": "ball",
+      "name": "Extruder_Top_Ball",
+      "flip": true,
+      "a": {
+        "occurrence": "root",
+        "point": [
+          0.0,
+          0.0,
+          693.0
+        ],
+        "z": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "b": {
+        "occurrence": "Extruder_Shaft_Upper",
+        "point": [
+          0.0,
+          0.0,
+          693.0
+        ],
+        "z": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "quiet": true
+    }
+  },
+  {
+    "command": "component.create",
+    "params": {
+      "name": "Extruder_Shaft_Lower",
+      "parent": "root",
+      "activate": false
+    }
+  },
+  {
+    "command": "component.move_bodies",
+    "params": {
+      "bodies": [
+        "cf_tube_6x6"
+      ],
+      "component": "Extruder_Shaft_Lower"
+    }
+  },
+  {
+    "command": "joint.rigid_group",
+    "params": {
+      "occurrences": [
+        "Extruder_Shaft_Lower:1",
+        "telescope_stabilizer:1",
+        "ujoint_bot_arm:1",
+        "ujoint_bot_center:1"
+      ]
+    }
+  },
+  {
+    "command": "joint.create",
+    "params": {
+      "type": "slider",
+      "name": "Extruder_Telescope_Slide",
+      "flip": true,
+      "limits": [
+        [
+          -40.0,
+          230.0
+        ]
+      ],
+      "a": {
+        "occurrence": "Extruder_Shaft_Upper",
+        "point": [
+          0.2944227995,
+          -10.758059109,
+          435.74518517449997
+        ],
+        "z": [
+          -0.0011434790864969116,
+          0.04178214330999559,
+          0.9991260906191979
+        ]
+      },
+      "b": {
+        "occurrence": "Extruder_Shaft_Lower",
+        "point": [
+          0.2944227995,
+          -10.758059109,
+          435.74518517449997
+        ],
+        "z": [
+          -0.0011434790864969116,
+          0.04178214330999559,
+          0.9991260906191979
+        ]
+      },
+      "quiet": true
+    }
+  },
+  {
+    "command": "joint.create",
+    "params": {
+      "type": "ball",
+      "name": "Extruder_Bot_Ball",
+      "flip": true,
+      "a": {
+        "occurrence": "Extruder_Shaft_Lower",
+        "point": [
+          0.588845599,
+          -21.516118218,
+          178.490370349
+        ],
+        "z": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "b": {
+        "occurrence": "Effector",
+        "point": [
+          0.588845599,
+          -21.516118218,
+          178.490370349
         ],
         "z": [
           0.0,

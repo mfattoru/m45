@@ -307,7 +307,7 @@
         }
       ],
       "operation": "new",
-      "body_name": "telescope_stabilizer"
+      "body_name": "semitruck_telescope_stabilizer"
     }
   },
   {
@@ -466,7 +466,7 @@
       "operation": "join",
       "direction": "positive",
       "targets": [
-        "telescope_stabilizer"
+        "semitruck_telescope_stabilizer"
       ]
     }
   },
@@ -1005,7 +1005,7 @@
       ],
       "operation": "join",
       "targets": [
-        "telescope_stabilizer"
+        "semitruck_telescope_stabilizer"
       ]
     }
   },
@@ -1544,7 +1544,7 @@
       ],
       "operation": "join",
       "targets": [
-        "telescope_stabilizer"
+        "semitruck_telescope_stabilizer"
       ]
     }
   },
@@ -2083,7 +2083,7 @@
       ],
       "operation": "join",
       "targets": [
-        "telescope_stabilizer"
+        "semitruck_telescope_stabilizer"
       ]
     }
   },
@@ -2622,7 +2622,7 @@
       ],
       "operation": "join",
       "targets": [
-        "telescope_stabilizer"
+        "semitruck_telescope_stabilizer"
       ]
     }
   },
@@ -2659,7 +2659,7 @@
       "operation": "cut",
       "direction": "positive",
       "targets": [
-        "telescope_stabilizer"
+        "semitruck_telescope_stabilizer"
       ]
     }
   },
@@ -2676,7 +2676,7 @@
       "axis": "Z",
       "operation": "cut",
       "targets": [
-        "telescope_stabilizer"
+        "semitruck_telescope_stabilizer"
       ]
     }
   },
@@ -2693,7 +2693,7 @@
       "axis": "Z",
       "operation": "cut",
       "targets": [
-        "telescope_stabilizer"
+        "semitruck_telescope_stabilizer"
       ]
     }
   },
@@ -2710,7 +2710,7 @@
       "axis": "Z",
       "operation": "cut",
       "targets": [
-        "telescope_stabilizer"
+        "semitruck_telescope_stabilizer"
       ]
     }
   },
@@ -2727,7 +2727,7 @@
       "axis": "Z",
       "operation": "cut",
       "targets": [
-        "telescope_stabilizer"
+        "semitruck_telescope_stabilizer"
       ]
     }
   },
@@ -3040,7 +3040,7 @@
       ],
       "operation": "cut",
       "targets": [
-        "telescope_stabilizer"
+        "semitruck_telescope_stabilizer"
       ]
     }
   },
@@ -3057,7 +3057,7 @@
       "axis": "Z",
       "operation": "cut",
       "targets": [
-        "telescope_stabilizer"
+        "semitruck_telescope_stabilizer"
       ]
     }
   },
@@ -3065,7 +3065,7 @@
     "command": "appearance.assign",
     "params": {
       "bodies": [
-        "telescope_stabilizer"
+        "semitruck_telescope_stabilizer"
       ],
       "color": "#1f2124",
       "pbr": {

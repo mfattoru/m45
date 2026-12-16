@@ -78,7 +78,7 @@
       "distance": 10.0,
       "operation": "new",
       "direction": "positive",
-      "body_name": "telescope_insert"
+      "body_name": "semitruck_telescope_insert"
     }
   },
   {
@@ -94,7 +94,7 @@
       "axis": "Z",
       "operation": "cut",
       "targets": [
-        "telescope_insert"
+        "semitruck_telescope_insert"
       ]
     }
   },
@@ -116,7 +116,7 @@
       ],
       "operation": "join",
       "targets": [
-        "telescope_insert"
+        "semitruck_telescope_insert"
       ]
     }
   },
@@ -137,7 +137,7 @@
       ],
       "operation": "join",
       "targets": [
-        "telescope_insert"
+        "semitruck_telescope_insert"
       ]
     }
   },
@@ -159,7 +159,7 @@
       ],
       "operation": "join",
       "targets": [
-        "telescope_insert"
+        "semitruck_telescope_insert"
       ]
     }
   },
@@ -181,7 +181,7 @@
       ],
       "operation": "join",
       "targets": [
-        "telescope_insert"
+        "semitruck_telescope_insert"
       ]
     }
   },
@@ -202,7 +202,7 @@
       ],
       "operation": "join",
       "targets": [
-        "telescope_insert"
+        "semitruck_telescope_insert"
       ]
     }
   },
@@ -224,7 +224,7 @@
       ],
       "operation": "join",
       "targets": [
-        "telescope_insert"
+        "semitruck_telescope_insert"
       ]
     }
   },
@@ -232,7 +232,7 @@
     "command": "solid.move",
     "params": {
       "bodies": [
-        "telescope_insert"
+        "semitruck_telescope_insert"
       ],
       "matrix": [
         0.707106781187,
@@ -259,7 +259,7 @@
     "command": "appearance.assign",
     "params": {
       "bodies": [
-        "telescope_insert"
+        "semitruck_telescope_insert"
       ],
       "color": "#1f2124",
       "pbr": {

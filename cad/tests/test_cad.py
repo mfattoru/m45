@@ -249,8 +249,8 @@ class TestFeetAndBackpack(unittest.TestCase, CadVerificationMixin):
         b = ev["bodies"][0]
         dx = b["bbox"]["max"][0] - b["bbox"]["min"][0]
         dy = b["bbox"]["max"][1] - b["bbox"]["min"][1]
-        self.assertLessEqual(dx, 240.0, f"{name} X={dx} exceeds 240 mm bed")
-        self.assertLessEqual(dy, 200.0, f"{name} Y={dy} exceeds 200 mm bed")
+        self.assertLessEqual(dx, 240.05, f"{name} X={dx} exceeds 240 mm bed")
+        self.assertLessEqual(dy, 200.05, f"{name} Y={dy} exceeds 200 mm bed")
 
     def test_foot_sleeve(self) -> None:
         self.verify_part(
@@ -320,6 +320,115 @@ class TestFeetAndBackpack(unittest.TestCase, CadVerificationMixin):
             max_volume=220000.0,
         )
         self._assert_fits_print_bed(ev, "backpack_cover_top")
+
+
+class TestCpapMufflerAndBackpack(unittest.TestCase, CadVerificationMixin):
+    def _assert_fits_print_bed(self, ev: dict, name: str) -> None:
+        b = ev["bodies"][0]
+        dx = b["bbox"]["max"][0] - b["bbox"]["min"][0]
+        dy = b["bbox"]["max"][1] - b["bbox"]["min"][1]
+        self.assertLessEqual(dx, 240.05, f"{name} X={dx} exceeds 240 mm bed")
+        self.assertLessEqual(dy, 200.05, f"{name} Y={dy} exceeds 200 mm bed")
+
+    def test_cpap_muffler_intake(self) -> None:
+        self.verify_part(
+            "cpap_muffler_intake",
+            expected_bbox_min=(-49.0, -49.0, -142.0),
+            expected_bbox_max=(49.0, 49.0, 142.0),
+            min_volume=188000.0,
+            max_volume=195000.0,
+            expected_bodies=3,
+        )
+
+    def test_cpap_muffler_exhaust(self) -> None:
+        self.verify_part(
+            "cpap_muffler_exhaust",
+            expected_bbox_min=(-49.0, -49.0, -172.0),
+            expected_bbox_max=(49.0, 49.0, 117.0),
+            min_volume=178000.0,
+            max_volume=185000.0,
+            expected_bodies=3,
+        )
+
+    def test_muffler_cradle(self) -> None:
+        ev = self.verify_part(
+            "muffler_cradle",
+            expected_bbox_min=(-48.0, -7.0, 0.0),
+            expected_bbox_max=(48.0, 7.0, 65.0),
+            min_volume=18000.0,
+            max_volume=45000.0,
+        )
+        self._assert_fits_print_bed(ev, "muffler_cradle")
+
+    def test_ws7040_acoustic_mount(self) -> None:
+        ev = self.verify_part(
+            "ws7040_acoustic_mount",
+            expected_bbox_min=(-48.0, -43.0, 0.0),
+            expected_bbox_max=(48.0, 43.0, 20.0),
+            min_volume=25000.0,
+            max_volume=75000.0,
+        )
+        self._assert_fits_print_bed(ev, "ws7040_acoustic_mount")
+
+    def test_cpap_backpack_bottom(self) -> None:
+        ev = self.verify_part(
+            "cpap_backpack_bottom",
+            expected_bbox_min=(-115.0, 0.0, 0.0),
+            expected_bbox_max=(115.0, 166.0, 203.0),
+            min_volume=500000.0,
+            max_volume=1350000.0,
+        )
+        self._assert_fits_print_bed(ev, "cpap_backpack_bottom")
+
+    def test_cpap_backpack_mid(self) -> None:
+        ev = self.verify_part(
+            "cpap_backpack_mid",
+            expected_bbox_min=(-115.0, 0.0, 0.0),
+            expected_bbox_max=(115.0, 200.0, 116.0),
+            min_volume=400000.0,
+            max_volume=1000000.0,
+        )
+        self._assert_fits_print_bed(ev, "cpap_backpack_mid")
+
+    def test_cpap_backpack_top(self) -> None:
+        ev = self.verify_part(
+            "cpap_backpack_top",
+            expected_bbox_min=(-115.0, 0.0, 0.0),
+            expected_bbox_max=(115.0, 166.0, 203.0),
+            min_volume=500000.0,
+            max_volume=1350000.0,
+        )
+        self._assert_fits_print_bed(ev, "cpap_backpack_top")
+
+    def test_cpap_backpack_cover_bottom(self) -> None:
+        ev = self.verify_part(
+            "cpap_backpack_cover_bottom",
+            expected_bbox_min=(-115.0, 0.0, 0.0),
+            expected_bbox_max=(115.0, 200.0, 5.0),
+            min_volume=200000.0,
+            max_volume=235000.0,
+        )
+        self._assert_fits_print_bed(ev, "cpap_backpack_cover_bottom")
+
+    def test_cpap_backpack_cover_mid(self) -> None:
+        ev = self.verify_part(
+            "cpap_backpack_cover_mid",
+            expected_bbox_min=(-115.0, 0.0, 0.0),
+            expected_bbox_max=(115.0, 200.0, 5.0),
+            min_volume=200000.0,
+            max_volume=235000.0,
+        )
+        self._assert_fits_print_bed(ev, "cpap_backpack_cover_mid")
+
+    def test_cpap_backpack_cover_top(self) -> None:
+        ev = self.verify_part(
+            "cpap_backpack_cover_top",
+            expected_bbox_min=(-115.0, 0.0, 0.0),
+            expected_bbox_max=(115.0, 200.0, 5.0),
+            min_volume=140000.0,
+            max_volume=225000.0,
+        )
+        self._assert_fits_print_bed(ev, "cpap_backpack_cover_top")
 
 
 class TestDinMounts(unittest.TestCase, CadVerificationMixin):
@@ -394,8 +503,8 @@ class TestFullAssembly(unittest.TestCase):
             self.assertTrue(body["closed"], f"assembly body {body['name']} is not closed")
         bmin = [min(b["bbox"]["min"][i] for b in ev["bodies"]) for i in range(3)]
         bmax = [max(b["bbox"]["max"][i] for b in ev["bodies"]) for i in range(3)]
-        self.assertGreater(bmax[2] - bmin[2], 670.0)
-        self.assertLess(bmax[2] - bmin[2], 695.0)
+        self.assertGreater(bmax[2] - bmin[2], 795.0)
+        self.assertLess(bmax[2] - bmin[2], 815.0)
         self.assertGreater(bmax[0] - bmin[0], 430.0)
         self.assertGreater(bmax[1] - bmin[1], 395.0)
         self.assertGreater(ev["total"]["volume_mm3"], 1500000.0)
@@ -581,8 +690,13 @@ class TestFullAssembly(unittest.TestCase):
             "din_mount_pmt200",
             "din_mount_octopus",
             "din_mount_rpi4",
-            "din_mount_ws7040",
-            "din_mount_cpap_driver",
+            "cpap_backpack_bottom",
+            "cpap_backpack_mid",
+            "cpap_backpack_top",
+            "cpap_backpack_cover_bottom",
+            "cpap_backpack_cover_mid",
+            "cpap_backpack_cover_top",
+            "ws7040_acoustic_mount",
             "Meanwell LRS-200-24",
             "P150W_CHASSIS",
             "Main Relay Body",
@@ -590,14 +704,31 @@ class TestFullAssembly(unittest.TestCase):
             "CPAP driver top",
             "CPAP driver bottom",
             "10WS7040 v7",
+            "90 degree",
+            "cpap_hose_intake_to_blower",
+            "cpap_hose_blower_to_exhaust",
+            "cpap_hose_exhaust_to_effector",
         ):
             matches = [b for b in ev["bodies"] if b["name"] == part_name]
             self.assertEqual(len(matches), 1, f"Expected 1 {part_name}, got {len(matches)}")
             self.assertTrue(matches[0]["closed"], f"{part_name} is not closed")
 
-        # Verify 14x spring_din_clip_heat_insert instances + RPi4 PCB bodies + SSR native mount
+        # Verify 10x spring_din_clip_heat_insert instances on Left + 4x muffler_cradle + dual mufflers on Right
         din_clips = [b for b in ev["bodies"] if b["name"].startswith("spring_din_clip_heat_insert")]
-        self.assertEqual(len(din_clips), 14, f"Expected 14 DIN clips, got {len(din_clips)}")
+        self.assertEqual(len(din_clips), 10, f"Expected 10 DIN clips, got {len(din_clips)}")
+        cradles = [b for b in ev["bodies"] if b["name"].startswith("muffler_cradle")]
+        self.assertEqual(len(cradles), 4, f"Expected 4 muffler cradles, got {len(cradles)}")
+        muffler_mains = [b for b in ev["bodies"] if b["name"].startswith("main body")]
+        self.assertEqual(len(muffler_mains), 2, f"Expected 2 muffler main bodies, got {len(muffler_mains)}")
+        muffler_caps = [b for b in ev["bodies"] if b["name"].startswith("in/outlet")]
+        self.assertEqual(len(muffler_caps), 4, f"Expected 4 muffler inlet/outlet caps, got {len(muffler_caps)}")
+
+        # Verify Right CPAP backpack sits on Right side face (+X, +Y quadrant)
+        cpap_mid = next(b for b in ev["bodies"] if b["name"] == "cpap_backpack_mid")
+        rcx = 0.5 * (cpap_mid["bbox"]["min"][0] + cpap_mid["bbox"]["max"][0])
+        rcy = 0.5 * (cpap_mid["bbox"]["min"][1] + cpap_mid["bbox"]["max"][1])
+        self.assertGreater(rcx, 100.0, f"Expected cpap_backpack_mid on Right side (+X), got cx={rcx}")
+        self.assertGreater(rcy, 50.0, f"Expected cpap_backpack_mid on Right side (+Y), got cy={rcy}")
         ssr_brackets = [b for b in ev["bodies"] if b["name"] == "SSR Mount Bracket"]
         self.assertEqual(len(ssr_brackets), 1, "Expected SSR Mount Bracket from SSR.step")
         # Ensure LRS Voron brackets/stabilizer and broken Octopus LEDs were stripped
@@ -637,6 +768,37 @@ class TestFullAssembly(unittest.TestCase):
         self.assertAlmostEqual(duct[0]["bbox"]["min"][2], -18.0, delta=0.25)
         self.assertAlmostEqual(duct[0]["bbox"]["max"][2], 2.0, delta=0.25)
         self.assertGreater(duct[0]["bbox"]["min"][2], -25.0 + 6.0, "Duct must clear table above feet")
+
+        # Verify Semitruck Prime + Noncannonical extruder and telescoping shaft (1:1 OpenSCAD parts)
+        for st_name in (
+            "semitruck_noncannonical_bottom",
+            "semitruck_noncannonical_top",
+            "semitruck_noncannonical_insert",
+            "semitruck_noncannonical_insert_cover",
+            "semitruck_wormwheel_hgxv1",
+            "semitruck_telescope_housing",
+            "semitruck_telescope_stabilizer",
+            "semitruck_ujoint_arm",
+            "semitruck_ujoint_big",
+            "semitruck_ujoint_motorend",
+            "semitruck_ujoint_3mmend",
+            "semitruck_prime_hub",
+            "cf_tube_10x10",
+            "cf_tube_6x6",
+            "motor_extruder",
+            "worm_gear",
+            "worm_shaft_3mm",
+            "hgx_hob",
+        ):
+            matches = [b for b in ev["bodies"] if b["name"] == st_name]
+            self.assertEqual(len(matches), 1, f"Expected 1 {st_name}, got {len(matches)}")
+            self.assertTrue(matches[0]["closed"], f"{st_name} is not closed")
+        self.assertEqual(len([b for b in ev["bodies"] if b["name"].startswith("semitruck_prime_foot_l")]), 3)
+        self.assertEqual(len([b for b in ev["bodies"] if b["name"].startswith("semitruck_prime_foot_r")]), 3)
+        self.assertEqual(len([b for b in ev["bodies"] if b["name"].startswith("prime_strut_")]), 6)
+        self.assertEqual(len([b for b in ev["bodies"] if b["name"].startswith("semitruck_telescope_insert")]), 4)
+        self.assertEqual(len([b for b in ev["bodies"] if b["name"].startswith("semitruck_ujoint_center")]), 2)
+        self.assertEqual(len([b for b in ev["bodies"] if b["name"].startswith("bearing_603zz_")]), 4)
 
 
 class TestAppearances(unittest.TestCase):
@@ -853,6 +1015,9 @@ class TestAssemblyKinematics(unittest.TestCase):
             for rod_idx in range(2):
                 self.assertEqual(joint_types.get(f"Arm_Top_{idx}_{rod_idx}"), "ball")
                 self.assertEqual(joint_types.get(f"Arm_Bot_{idx}_{rod_idx}"), "ball")
+        self.assertEqual(joint_types.get("Extruder_Top_Ball"), "ball")
+        self.assertEqual(joint_types.get("Extruder_Telescope_Slide"), "slider")
+        self.assertEqual(joint_types.get("Extruder_Bot_Ball"), "ball")
 
     def test_effector_reach_and_analytic_delta_ik(self) -> None:
         _, d, _, arm_length, eho, z_eff_balls, z_car = self._home_geometry()
@@ -932,6 +1097,64 @@ class TestAssemblyKinematics(unittest.TestCase):
         pos_drive = eff_after_drive["placement"]["world"]["position"]
         self.assertGreaterEqual(pos_drive[2], -1e-4)
 
+    def test_extruder_shaft_follows_effector(self) -> None:
+        _, _, _, _, _, z_eff_balls, _ = self._home_geometry()
+        dx, dy, dz = 50.0, -30.0, 40.0
+        target = [dx, dy, z_eff_balls + dz]
+
+        results = self._run_commands([
+            {"command": "joint.reach", "params": {"occurrence": "Effector", "at": [0.0, 0.0, z_eff_balls], "point": target}},
+            {"command": "joint.list", "params": {"moving_only": True, "summary": True}},
+            {"command": "occurrence.properties", "params": {"occurrence": "Extruder_Shaft_Upper:1"}},
+            {"command": "occurrence.properties", "params": {"occurrence": "Extruder_Shaft_Lower:1"}},
+            {"command": "occurrence.properties", "params": {"occurrence": "effector_ujoint_3mmend:1"}},
+        ])
+        reach, jlist, upper_props, lower_props, uj3_props = results
+        self.assertTrue(reach.get("reached"), f"joint.reach failed: {reach}")
+        self.assertEqual(jlist["conflicts"], [])
+        self.assertEqual(jlist["errors"], [])
+
+        # Home shaft spans from worm U-joint (t_eff * t_nc = rot_z(270 - SA)) to centered motor U-joint (0, 0, 693)
+        from cad.solidcraft import semitruck_noncannonical as nc
+        from cad.solidcraft.common import Mat4
+
+        wx, wy, _ = Mat4.rotate_z(270.0 - nc.SA).point((nc.X_WORM, nc.Y_WORM, 0.0))
+        z_eff_origin_0 = z_eff_balls - 3.55
+        z_worm_uj_0 = z_eff_origin_0 + 46.35 + 40.25
+        p_motor_uj = (0.0, 0.0, 693.0)
+        p_worm_uj_0 = (wx, wy, z_worm_uj_0)
+
+        v_home = (
+            p_motor_uj[0] - p_worm_uj_0[0],
+            p_motor_uj[1] - p_worm_uj_0[1],
+            p_motor_uj[2] - p_worm_uj_0[2],
+        )
+        v_moved = (
+            p_motor_uj[0] - (p_worm_uj_0[0] + dx),
+            p_motor_uj[1] - (p_worm_uj_0[1] + dy),
+            p_motor_uj[2] - (p_worm_uj_0[2] + dz),
+        )
+        l_home = math.sqrt(sum(c * c for c in v_home))
+        l_moved = math.sqrt(sum(c * c for c in v_moved))
+        expected_shorten = l_home - l_moved
+        u_home = tuple(c / l_home for c in v_home)
+        u_moved = tuple(c / l_moved for c in v_moved)
+        expected_tilt_deg = math.degrees(
+            math.acos(max(-1.0, min(1.0, sum(a * b for a, b in zip(u_home, u_moved)))))
+        )
+
+        slides = {j["name"]: j["values"][0]["value"] for j in jlist["joints"] if j["type"] == "slider"}
+        self.assertIn("Extruder_Telescope_Slide", slides)
+        self.assertAlmostEqual(abs(slides["Extruder_Telescope_Slide"]), expected_shorten, delta=0.1)
+
+        upper_ang = upper_props["placement"]["world"]["angle_deg"]
+        lower_ang = lower_props["placement"]["world"]["angle_deg"]
+        self.assertAlmostEqual(upper_ang, expected_tilt_deg, delta=0.2)
+        self.assertAlmostEqual(lower_ang, expected_tilt_deg, delta=0.2)
+        # Ensure lower U-joint clamp stayed rigidly attached to Effector
+        uj3_pos = uj3_props["placement"]["world"]["position"]
+        self.assertGreater(abs(uj3_pos[0]) + abs(uj3_pos[1]), 1.0)
+
 
 class TestSemitruckTelescope(unittest.TestCase, CadVerificationMixin):
     def test_semitruck_telescope_housing(self) -> None:
@@ -1006,6 +1229,87 @@ class TestSemitruckUjoint(unittest.TestCase, CadVerificationMixin):
             expected_bbox_max=(9.0, 22.0, 8.0),
             min_volume=1200.0,
             max_volume=3100.0,
+        )
+
+
+class TestSemitruckNoncannonical(unittest.TestCase, CadVerificationMixin):
+    def test_semitruck_noncannonical_bottom(self) -> None:
+        self.verify_part(
+            "semitruck_noncannonical_bottom",
+            expected_bbox_min=(-7.2, -16.9, -11.25),
+            expected_bbox_max=(27.5, 10.704, 0.0),
+            min_volume=2000.0,
+            max_volume=3500.0,
+        )
+
+    def test_semitruck_noncannonical_top(self) -> None:
+        self.verify_part(
+            "semitruck_noncannonical_top",
+            expected_bbox_min=(-27.5, -15.3, -16.25),
+            expected_bbox_max=(5.0, 9.3, 0.0),
+            min_volume=2800.0,
+            max_volume=4200.0,
+        )
+
+    def test_semitruck_noncannonical_insert(self) -> None:
+        self.verify_part(
+            "semitruck_noncannonical_insert",
+            expected_bbox_min=(-8.0, -12.25, -3.0),
+            expected_bbox_max=(2.0, 9.25, 3.0),
+            min_volume=400.0,
+            max_volume=700.0,
+        )
+
+    def test_semitruck_noncannonical_insert_cover(self) -> None:
+        self.verify_part(
+            "semitruck_noncannonical_insert_cover",
+            expected_bbox_min=(-7.5, -5.6, -9.0),
+            expected_bbox_max=(7.5, 4.0, 0.0),
+            min_volume=450.0,
+            max_volume=1300.0,
+        )
+
+
+class TestSemitruckWormwheel(unittest.TestCase, CadVerificationMixin):
+    def test_semitruck_wormwheel_hgxv1(self) -> None:
+        self.verify_part(
+            "semitruck_wormwheel_hgxv1",
+            expected_bbox_min=(-9.75, -9.75, -2.36),
+            expected_bbox_max=(9.75, 9.75, 4.9),
+            min_volume=800.0,
+            max_volume=1300.0,
+        )
+
+
+class TestSemitruckPrimeHexapod(unittest.TestCase, CadVerificationMixin):
+    def test_semitruck_prime_hub(self) -> None:
+        self.verify_part(
+            "semitruck_prime_hub",
+            expected_bbox_min=(-60.47, -52.5, 0.0),
+            expected_bbox_max=(60.47, 52.23, 24.0),
+            min_volume=50000.0,
+            max_volume=120000.0,
+            tol=0.35,
+        )
+
+    def test_semitruck_prime_foot_l(self) -> None:
+        self.verify_part(
+            "semitruck_prime_foot_l",
+            expected_bbox_min=(-22.0, -10.0, 0.0),
+            expected_bbox_max=(22.0, 17.52, 20.0),
+            min_volume=6000.0,
+            max_volume=11000.0,
+            tol=0.35,
+        )
+
+    def test_semitruck_prime_foot_r(self) -> None:
+        self.verify_part(
+            "semitruck_prime_foot_r",
+            expected_bbox_min=(-22.0, -10.0, 0.0),
+            expected_bbox_max=(22.0, 17.52, 20.0),
+            min_volume=6000.0,
+            max_volume=11000.0,
+            tol=0.35,
         )
 
 

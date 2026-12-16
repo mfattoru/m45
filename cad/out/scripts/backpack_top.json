@@ -1376,40 +1376,6 @@
   {
     "command": "solid.cylinder",
     "params": {
-      "diameter": 29.0,
-      "height": 10.0,
-      "base": [
-        62.4,
-        87.6,
-        0.0
-      ],
-      "axis": "Z",
-      "operation": "join",
-      "targets": [
-        "backpack_top"
-      ]
-    }
-  },
-  {
-    "command": "solid.cylinder",
-    "params": {
-      "diameter": 23.0,
-      "height": 12.0,
-      "base": [
-        62.4,
-        87.6,
-        -0.5
-      ],
-      "axis": "Z",
-      "operation": "cut",
-      "targets": [
-        "backpack_top"
-      ]
-    }
-  },
-  {
-    "command": "solid.cylinder",
-    "params": {
       "diameter": 22.0,
       "height": 10.0,
       "base": [

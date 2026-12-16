@@ -29,7 +29,7 @@
         11.5
       ],
       "operation": "new",
-      "body_name": "telescope_housing"
+      "body_name": "semitruck_telescope_housing"
     }
   },
   {
@@ -288,7 +288,7 @@
       "operation": "join",
       "direction": "positive",
       "targets": [
-        "telescope_housing"
+        "semitruck_telescope_housing"
       ]
     }
   },
@@ -305,7 +305,7 @@
       ],
       "operation": "join",
       "targets": [
-        "telescope_housing"
+        "semitruck_telescope_housing"
       ]
     }
   },
@@ -322,7 +322,7 @@
       ],
       "operation": "join",
       "targets": [
-        "telescope_housing"
+        "semitruck_telescope_housing"
       ]
     }
   },
@@ -339,7 +339,7 @@
       ],
       "operation": "join",
       "targets": [
-        "telescope_housing"
+        "semitruck_telescope_housing"
       ]
     }
   },
@@ -356,7 +356,7 @@
       ],
       "operation": "join",
       "targets": [
-        "telescope_housing"
+        "semitruck_telescope_housing"
       ]
     }
   },
@@ -669,7 +669,7 @@
       ],
       "operation": "join",
       "targets": [
-        "telescope_housing"
+        "semitruck_telescope_housing"
       ]
     }
   },
@@ -686,7 +686,7 @@
       ],
       "operation": "join",
       "targets": [
-        "telescope_housing"
+        "semitruck_telescope_housing"
       ]
     }
   },
@@ -755,7 +755,7 @@
       "operation": "cut",
       "direction": "symmetric",
       "targets": [
-        "telescope_housing"
+        "semitruck_telescope_housing"
       ]
     }
   },
@@ -824,7 +824,7 @@
       "operation": "cut",
       "direction": "symmetric",
       "targets": [
-        "telescope_housing"
+        "semitruck_telescope_housing"
       ]
     }
   },
@@ -893,7 +893,7 @@
       "operation": "cut",
       "direction": "symmetric",
       "targets": [
-        "telescope_housing"
+        "semitruck_telescope_housing"
       ]
     }
   },
@@ -962,7 +962,7 @@
       "operation": "cut",
       "direction": "symmetric",
       "targets": [
-        "telescope_housing"
+        "semitruck_telescope_housing"
       ]
     }
   },
@@ -983,7 +983,7 @@
       ],
       "operation": "cut",
       "targets": [
-        "telescope_housing"
+        "semitruck_telescope_housing"
       ]
     }
   },
@@ -1004,7 +1004,7 @@
       ],
       "operation": "cut",
       "targets": [
-        "telescope_housing"
+        "semitruck_telescope_housing"
       ]
     }
   },
@@ -1025,7 +1025,7 @@
       ],
       "operation": "cut",
       "targets": [
-        "telescope_housing"
+        "semitruck_telescope_housing"
       ]
     }
   },
@@ -1046,7 +1046,7 @@
       ],
       "operation": "cut",
       "targets": [
-        "telescope_housing"
+        "semitruck_telescope_housing"
       ]
     }
   },
@@ -1063,7 +1063,7 @@
       "axis": "Z",
       "operation": "cut",
       "targets": [
-        "telescope_housing"
+        "semitruck_telescope_housing"
       ]
     }
   },
@@ -1080,7 +1080,7 @@
       "axis": "Z",
       "operation": "cut",
       "targets": [
-        "telescope_housing"
+        "semitruck_telescope_housing"
       ]
     }
   },
@@ -1097,7 +1097,7 @@
       "axis": "Z",
       "operation": "cut",
       "targets": [
-        "telescope_housing"
+        "semitruck_telescope_housing"
       ]
     }
   },
@@ -1114,7 +1114,7 @@
       "axis": "Z",
       "operation": "cut",
       "targets": [
-        "telescope_housing"
+        "semitruck_telescope_housing"
       ]
     }
   },
@@ -1131,7 +1131,7 @@
       "axis": "Z",
       "operation": "cut",
       "targets": [
-        "telescope_housing"
+        "semitruck_telescope_housing"
       ]
     }
   },
@@ -1149,7 +1149,7 @@
       "axis": "Z",
       "operation": "cut",
       "targets": [
-        "telescope_housing"
+        "semitruck_telescope_housing"
       ]
     }
   },
@@ -1167,7 +1167,7 @@
       "axis": "Z",
       "operation": "cut",
       "targets": [
-        "telescope_housing"
+        "semitruck_telescope_housing"
       ]
     }
   },
@@ -1184,7 +1184,7 @@
       "axis": "Z",
       "operation": "cut",
       "targets": [
-        "telescope_housing"
+        "semitruck_telescope_housing"
       ]
     }
   },
@@ -1202,7 +1202,7 @@
       "axis": "Z",
       "operation": "cut",
       "targets": [
-        "telescope_housing"
+        "semitruck_telescope_housing"
       ]
     }
   },
@@ -1220,7 +1220,7 @@
       "axis": "Z",
       "operation": "cut",
       "targets": [
-        "telescope_housing"
+        "semitruck_telescope_housing"
       ]
     }
   },
@@ -1237,7 +1237,7 @@
       "axis": "Z",
       "operation": "cut",
       "targets": [
-        "telescope_housing"
+        "semitruck_telescope_housing"
       ]
     }
   },
@@ -1255,7 +1255,7 @@
       "axis": "Z",
       "operation": "cut",
       "targets": [
-        "telescope_housing"
+        "semitruck_telescope_housing"
       ]
     }
   },
@@ -1273,7 +1273,7 @@
       "axis": "Z",
       "operation": "cut",
       "targets": [
-        "telescope_housing"
+        "semitruck_telescope_housing"
       ]
     }
   },
@@ -1290,7 +1290,7 @@
       "axis": "Z",
       "operation": "cut",
       "targets": [
-        "telescope_housing"
+        "semitruck_telescope_housing"
       ]
     }
   },
@@ -1308,7 +1308,7 @@
       "axis": "Z",
       "operation": "cut",
       "targets": [
-        "telescope_housing"
+        "semitruck_telescope_housing"
       ]
     }
   },
@@ -1326,7 +1326,7 @@
       "axis": "Z",
       "operation": "cut",
       "targets": [
-        "telescope_housing"
+        "semitruck_telescope_housing"
       ]
     }
   },
@@ -1343,7 +1343,7 @@
       ],
       "operation": "cut",
       "targets": [
-        "telescope_housing"
+        "semitruck_telescope_housing"
       ]
     }
   },
@@ -1410,7 +1410,7 @@
       ],
       "operation": "cut",
       "targets": [
-        "telescope_housing"
+        "semitruck_telescope_housing"
       ]
     }
   },
@@ -1418,7 +1418,7 @@
     "command": "appearance.assign",
     "params": {
       "bodies": [
-        "telescope_housing"
+        "semitruck_telescope_housing"
       ],
       "color": "#1f2124",
       "pbr": {

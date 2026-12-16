@@ -1,0 +1,1044 @@
+[
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_cpap_backpack_cover_top"
+    }
+  },
+  {
+    "command": "sketch.rectangle.two_point",
+    "params": {
+      "p0": [
+        -115.0,
+        0.0
+      ],
+      "p1": [
+        115.0,
+        200.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -56.0,
+          103.5055535
+        ],
+        [
+          -62.5,
+          99.7527767
+        ],
+        [
+          -62.5,
+          92.2472233
+        ],
+        [
+          -56.0,
+          88.4944465
+        ],
+        [
+          -49.5,
+          92.2472233
+        ],
+        [
+          -49.5,
+          99.7527767
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -80.0,
+          117.5055535
+        ],
+        [
+          -86.5,
+          113.7527767
+        ],
+        [
+          -86.5,
+          106.2472233
+        ],
+        [
+          -80.0,
+          102.4944465
+        ],
+        [
+          -73.5,
+          106.2472233
+        ],
+        [
+          -73.5,
+          113.7527767
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -64.0,
+          117.5055535
+        ],
+        [
+          -70.5,
+          113.7527767
+        ],
+        [
+          -70.5,
+          106.2472233
+        ],
+        [
+          -64.0,
+          102.4944465
+        ],
+        [
+          -57.5,
+          106.2472233
+        ],
+        [
+          -57.5,
+          113.7527767
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -48.0,
+          117.5055535
+        ],
+        [
+          -54.5,
+          113.7527767
+        ],
+        [
+          -54.5,
+          106.2472233
+        ],
+        [
+          -48.0,
+          102.4944465
+        ],
+        [
+          -41.5,
+          106.2472233
+        ],
+        [
+          -41.5,
+          113.7527767
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -32.0,
+          117.5055535
+        ],
+        [
+          -38.5,
+          113.7527767
+        ],
+        [
+          -38.5,
+          106.2472233
+        ],
+        [
+          -32.0,
+          102.4944465
+        ],
+        [
+          -25.5,
+          106.2472233
+        ],
+        [
+          -25.5,
+          113.7527767
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -88.0,
+          131.5055535
+        ],
+        [
+          -94.5,
+          127.7527767
+        ],
+        [
+          -94.5,
+          120.2472233
+        ],
+        [
+          -88.0,
+          116.4944465
+        ],
+        [
+          -81.5,
+          120.2472233
+        ],
+        [
+          -81.5,
+          127.7527767
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -72.0,
+          131.5055535
+        ],
+        [
+          -78.5,
+          127.7527767
+        ],
+        [
+          -78.5,
+          120.2472233
+        ],
+        [
+          -72.0,
+          116.4944465
+        ],
+        [
+          -65.5,
+          120.2472233
+        ],
+        [
+          -65.5,
+          127.7527767
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -56.0,
+          131.5055535
+        ],
+        [
+          -62.5,
+          127.7527767
+        ],
+        [
+          -62.5,
+          120.2472233
+        ],
+        [
+          -56.0,
+          116.4944465
+        ],
+        [
+          -49.5,
+          120.2472233
+        ],
+        [
+          -49.5,
+          127.7527767
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -40.0,
+          131.5055535
+        ],
+        [
+          -46.5,
+          127.7527767
+        ],
+        [
+          -46.5,
+          120.2472233
+        ],
+        [
+          -40.0,
+          116.4944465
+        ],
+        [
+          -33.5,
+          120.2472233
+        ],
+        [
+          -33.5,
+          127.7527767
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -24.0,
+          131.5055535
+        ],
+        [
+          -30.5,
+          127.7527767
+        ],
+        [
+          -30.5,
+          120.2472233
+        ],
+        [
+          -24.0,
+          116.4944465
+        ],
+        [
+          -17.5,
+          120.2472233
+        ],
+        [
+          -17.5,
+          127.7527767
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -80.0,
+          145.5055535
+        ],
+        [
+          -86.5,
+          141.7527767
+        ],
+        [
+          -86.5,
+          134.2472233
+        ],
+        [
+          -80.0,
+          130.4944465
+        ],
+        [
+          -73.5,
+          134.2472233
+        ],
+        [
+          -73.5,
+          141.7527767
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -64.0,
+          145.5055535
+        ],
+        [
+          -70.5,
+          141.7527767
+        ],
+        [
+          -70.5,
+          134.2472233
+        ],
+        [
+          -64.0,
+          130.4944465
+        ],
+        [
+          -57.5,
+          134.2472233
+        ],
+        [
+          -57.5,
+          141.7527767
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -48.0,
+          145.5055535
+        ],
+        [
+          -54.5,
+          141.7527767
+        ],
+        [
+          -54.5,
+          134.2472233
+        ],
+        [
+          -48.0,
+          130.4944465
+        ],
+        [
+          -41.5,
+          134.2472233
+        ],
+        [
+          -41.5,
+          141.7527767
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -32.0,
+          145.5055535
+        ],
+        [
+          -38.5,
+          141.7527767
+        ],
+        [
+          -38.5,
+          134.2472233
+        ],
+        [
+          -32.0,
+          130.4944465
+        ],
+        [
+          -25.5,
+          134.2472233
+        ],
+        [
+          -25.5,
+          141.7527767
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -72.0,
+          159.5055535
+        ],
+        [
+          -78.5,
+          155.7527767
+        ],
+        [
+          -78.5,
+          148.2472233
+        ],
+        [
+          -72.0,
+          144.4944465
+        ],
+        [
+          -65.5,
+          148.2472233
+        ],
+        [
+          -65.5,
+          155.7527767
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -56.0,
+          159.5055535
+        ],
+        [
+          -62.5,
+          155.7527767
+        ],
+        [
+          -62.5,
+          148.2472233
+        ],
+        [
+          -56.0,
+          144.4944465
+        ],
+        [
+          -49.5,
+          148.2472233
+        ],
+        [
+          -49.5,
+          155.7527767
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -40.0,
+          159.5055535
+        ],
+        [
+          -46.5,
+          155.7527767
+        ],
+        [
+          -46.5,
+          148.2472233
+        ],
+        [
+          -40.0,
+          144.4944465
+        ],
+        [
+          -33.5,
+          148.2472233
+        ],
+        [
+          -33.5,
+          155.7527767
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -24.0,
+          159.5055535
+        ],
+        [
+          -30.5,
+          155.7527767
+        ],
+        [
+          -30.5,
+          148.2472233
+        ],
+        [
+          -24.0,
+          144.4944465
+        ],
+        [
+          -17.5,
+          148.2472233
+        ],
+        [
+          -17.5,
+          155.7527767
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -64.0,
+          173.5055535
+        ],
+        [
+          -70.5,
+          169.7527767
+        ],
+        [
+          -70.5,
+          162.2472233
+        ],
+        [
+          -64.0,
+          158.4944465
+        ],
+        [
+          -57.5,
+          162.2472233
+        ],
+        [
+          -57.5,
+          169.7527767
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -48.0,
+          173.5055535
+        ],
+        [
+          -54.5,
+          169.7527767
+        ],
+        [
+          -54.5,
+          162.2472233
+        ],
+        [
+          -48.0,
+          158.4944465
+        ],
+        [
+          -41.5,
+          162.2472233
+        ],
+        [
+          -41.5,
+          169.7527767
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_cpap_backpack_cover_top",
+      "distance": 5.0,
+      "operation": "new",
+      "direction": "positive",
+      "body_name": "cpap_backpack_cover_top"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.4,
+      "height": 6.0,
+      "base": [
+        -103.5,
+        8.5,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "cpap_backpack_cover_top"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 3.4,
+      "top_diameter": 6.4,
+      "height": 1.6,
+      "base": [
+        -103.5,
+        8.5,
+        3.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "cpap_backpack_cover_top"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.4,
+      "height": 6.0,
+      "base": [
+        103.5,
+        8.5,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "cpap_backpack_cover_top"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 3.4,
+      "top_diameter": 6.4,
+      "height": 1.6,
+      "base": [
+        103.5,
+        8.5,
+        3.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "cpap_backpack_cover_top"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.4,
+      "height": 6.0,
+      "base": [
+        -103.5,
+        100.0,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "cpap_backpack_cover_top"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 3.4,
+      "top_diameter": 6.4,
+      "height": 1.6,
+      "base": [
+        -103.5,
+        100.0,
+        3.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "cpap_backpack_cover_top"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.4,
+      "height": 6.0,
+      "base": [
+        103.5,
+        100.0,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "cpap_backpack_cover_top"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 3.4,
+      "top_diameter": 6.4,
+      "height": 1.6,
+      "base": [
+        103.5,
+        100.0,
+        3.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "cpap_backpack_cover_top"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.4,
+      "height": 6.0,
+      "base": [
+        -103.5,
+        191.5,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "cpap_backpack_cover_top"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 3.4,
+      "top_diameter": 6.4,
+      "height": 1.6,
+      "base": [
+        -103.5,
+        191.5,
+        3.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "cpap_backpack_cover_top"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.4,
+      "height": 6.0,
+      "base": [
+        103.5,
+        191.5,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "cpap_backpack_cover_top"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 3.4,
+      "top_diameter": 6.4,
+      "height": 1.6,
+      "base": [
+        103.5,
+        191.5,
+        3.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "cpap_backpack_cover_top"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -115.0,
+          100.0,
+          5.0
+        ],
+        "x_dir": [
+          0.707106781,
+          0.0,
+          -0.707106781
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_2"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        1.4142135623730951,
+        101.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_2",
+      "distance": 2.8284271247461903,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "cpap_backpack_cover_top"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          115.0,
+          100.0,
+          5.0
+        ],
+        "x_dir": [
+          0.707106781,
+          0.0,
+          -0.707106781
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_3"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        1.4142135623730951,
+        101.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_3",
+      "distance": 2.8284271247461903,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "cpap_backpack_cover_top"
+      ]
+    }
+  },
+  {
+    "command": "appearance.assign",
+    "params": {
+      "bodies": [
+        "cpap_backpack_cover_top"
+      ],
+      "color": "#1f2124",
+      "pbr": {
+        "metallic": 0.0,
+        "roughness": 0.55,
+        "dielectric_ior": 1.5
+      }
+    }
+  }
+]

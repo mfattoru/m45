@@ -80,9 +80,25 @@ and 290 mm center-to-center diagonal arms.
 - 16mm M2.5 button head screws (carriage belt coupling) (21)
 - 16mm M2.5 button head screws (hotend fan and frame) (4)
 
-### Extruder
+### Extruder (Semitruck Prime + Noncannonical HGX v1)
 
-- Semitruck OG or Prime, or your choice of bowden extruder (1)
+- Leadshine 42CM06 2.5A NEMA17 stepper motor (`42 × 42 × 48 mm`, 24 mm 5 mm D-shaft) (1)
+- HGX v1 extruder parts set (hob + 3×15.8 mm shaft + needle bearing; separate hob from spur gear) (1)
+- 0.5 module 2-start brass worm gear, `7 mm` OD × `12 mm` length (1)
+- `3 mm` steel worm shaft, `35 mm` length (1)
+- `6 × 6 mm` OD × `4 mm` round ID square carbon fiber tube, cut to **`267 mm`** (`h_shaft - 33`, for `h_shaft = 300 mm`) (1)
+- `10 × 10 mm` OD × `8.5 × 8.5 mm` square ID carbon fiber tube, cut to **`248 mm`** (`h_shaft - 52`, for `h_shaft = 300 mm`) (1)
+- `F3-8M` (`3 × 8 × 3.5 mm`) thrust bearings (4 — 2× worm, 2× hob/wormwheel)
+- `MR63` (`3 × 6 × 2 mm`) radial bearings (10 — 8× U-joints, 2× idler)
+- `603ZZ` (`3 × 9 × 5 mm`) bearings (4 — telescoping coupler)
+- Extruder & U-joint fasteners:
+  - M2.5 × 6 mm button head screws (4 — 2× NF-Crazy heatsink mount, 2× U-joint pinch clamps) + M2.5 nuts (2)
+  - M2.5 × 25 mm screws (3) + M2.5 nuts (3) (Noncannonical housing)
+  - M3 × 10 mm socket head screws (4 — Leadshine 42CM06 to `semitruck_prime_hub`, 5.5 mm flange / 4.5 mm motor engagement)
+  - M3 × 10 mm button head screws (2) + M3 nuts (2) (idler cover)
+- 6-rod hexapod top motor mount (`semitruck_prime_hub` + `3× semitruck_prime_foot_l` + `3× semitruck_prime_foot_r`):
+  - `6×` carbon fiber tubes, `6 mm` OD × `4 mm` ID, cut to **`153.5 mm`** (`L_rod = 153.43 mm` epoxied/press-fit into `Ø6.15` sockets)
+  - M5 × 10 mm socket head screws (12) + M5 T-nuts (12) (6 feet to top 2040 extrusions)
 
 ### Electronics and wiring
 

@@ -1,0 +1,109 @@
+[
+  {
+    "command": "file.insert_step",
+    "params": {
+      "path": "/Users/mfattoru/Documents/repos/m45/External Cad Parts/Muffler/bodies/cpap-muffler-main-body-200mm.step",
+      "name": "intake_muffler_body",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "link": false
+    }
+  },
+  {
+    "command": "file.insert_step",
+    "params": {
+      "path": "/Users/mfattoru/Documents/repos/m45/External Cad Parts/Muffler/inlets/cpap-muffler-inlet-38mm.step",
+      "name": "intake_muffler_inlet_38",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "link": false
+    }
+  },
+  {
+    "command": "file.insert_step",
+    "params": {
+      "path": "/Users/mfattoru/Documents/repos/m45/External Cad Parts/Muffler/outlets/cpap-muffler-outlet-22mm.step",
+      "name": "intake_muffler_outlet_22",
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -1.0,
+        -0.0,
+        0.0,
+        0.0,
+        0.0,
+        -1.0,
+        -25.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "link": false
+    }
+  },
+  {
+    "command": "appearance.assign",
+    "params": {
+      "bodies": [
+        "main body"
+      ],
+      "color": "#1f2124",
+      "pbr": {
+        "metallic": 0.0,
+        "roughness": 0.55,
+        "dielectric_ior": 1.5
+      }
+    }
+  },
+  {
+    "command": "appearance.assign",
+    "params": {
+      "bodies": [
+        "in/outlet",
+        "in/outlet (2)"
+      ],
+      "color": "#7c3aed",
+      "pbr": {
+        "metallic": 0.0,
+        "roughness": 0.45,
+        "dielectric_ior": 1.5
+      }
+    }
+  }
+]

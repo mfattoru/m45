@@ -1,0 +1,364 @@
+[
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_cpap_backpack_cover_mid"
+    }
+  },
+  {
+    "command": "sketch.rectangle.two_point",
+    "params": {
+      "p0": [
+        -115.0,
+        0.0
+      ],
+      "p1": [
+        115.0,
+        200.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_cpap_backpack_cover_mid",
+      "distance": 5.0,
+      "operation": "new",
+      "direction": "positive",
+      "body_name": "cpap_backpack_cover_mid"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.4,
+      "height": 6.0,
+      "base": [
+        -103.5,
+        8.5,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "cpap_backpack_cover_mid"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 3.4,
+      "top_diameter": 6.4,
+      "height": 1.6,
+      "base": [
+        -103.5,
+        8.5,
+        3.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "cpap_backpack_cover_mid"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.4,
+      "height": 6.0,
+      "base": [
+        103.5,
+        8.5,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "cpap_backpack_cover_mid"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 3.4,
+      "top_diameter": 6.4,
+      "height": 1.6,
+      "base": [
+        103.5,
+        8.5,
+        3.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "cpap_backpack_cover_mid"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.4,
+      "height": 6.0,
+      "base": [
+        -103.5,
+        100.0,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "cpap_backpack_cover_mid"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 3.4,
+      "top_diameter": 6.4,
+      "height": 1.6,
+      "base": [
+        -103.5,
+        100.0,
+        3.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "cpap_backpack_cover_mid"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.4,
+      "height": 6.0,
+      "base": [
+        103.5,
+        100.0,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "cpap_backpack_cover_mid"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 3.4,
+      "top_diameter": 6.4,
+      "height": 1.6,
+      "base": [
+        103.5,
+        100.0,
+        3.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "cpap_backpack_cover_mid"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.4,
+      "height": 6.0,
+      "base": [
+        -103.5,
+        191.5,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "cpap_backpack_cover_mid"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 3.4,
+      "top_diameter": 6.4,
+      "height": 1.6,
+      "base": [
+        -103.5,
+        191.5,
+        3.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "cpap_backpack_cover_mid"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.4,
+      "height": 6.0,
+      "base": [
+        103.5,
+        191.5,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "cpap_backpack_cover_mid"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 3.4,
+      "top_diameter": 6.4,
+      "height": 1.6,
+      "base": [
+        103.5,
+        191.5,
+        3.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "cpap_backpack_cover_mid"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -115.0,
+          100.0,
+          5.0
+        ],
+        "x_dir": [
+          0.707106781,
+          0.0,
+          -0.707106781
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_2"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        1.4142135623730951,
+        101.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_2",
+      "distance": 2.8284271247461903,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "cpap_backpack_cover_mid"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          115.0,
+          100.0,
+          5.0
+        ],
+        "x_dir": [
+          0.707106781,
+          0.0,
+          -0.707106781
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_3"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        1.4142135623730951,
+        101.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_3",
+      "distance": 2.8284271247461903,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "cpap_backpack_cover_mid"
+      ]
+    }
+  },
+  {
+    "command": "appearance.assign",
+    "params": {
+      "bodies": [
+        "cpap_backpack_cover_mid"
+      ],
+      "color": "#1f2124",
+      "pbr": {
+        "metallic": 0.0,
+        "roughness": 0.55,
+        "dielectric_ior": 1.5
+      }
+    }
+  }
+]

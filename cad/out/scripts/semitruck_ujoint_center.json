@@ -29,7 +29,7 @@
         0.0
       ],
       "operation": "new",
-      "body_name": "ujoint_center"
+      "body_name": "semitruck_ujoint_center"
     }
   },
   {
@@ -98,7 +98,7 @@
         ]
       ],
       "distance": 1.2,
-      "body": "ujoint_center"
+      "body": "semitruck_ujoint_center"
     }
   },
   {
@@ -118,7 +118,7 @@
       ],
       "operation": "cut",
       "targets": [
-        "ujoint_center"
+        "semitruck_ujoint_center"
       ]
     }
   },
@@ -140,7 +140,7 @@
       ],
       "operation": "cut",
       "targets": [
-        "ujoint_center"
+        "semitruck_ujoint_center"
       ]
     }
   },
@@ -483,7 +483,7 @@
       ],
       "operation": "cut",
       "targets": [
-        "ujoint_center"
+        "semitruck_ujoint_center"
       ]
     }
   },
@@ -658,7 +658,7 @@
       "operation": "cut",
       "direction": "positive",
       "targets": [
-        "ujoint_center"
+        "semitruck_ujoint_center"
       ]
     }
   },
@@ -679,7 +679,7 @@
       ],
       "operation": "cut",
       "targets": [
-        "ujoint_center"
+        "semitruck_ujoint_center"
       ]
     }
   },
@@ -701,7 +701,7 @@
       ],
       "operation": "cut",
       "targets": [
-        "ujoint_center"
+        "semitruck_ujoint_center"
       ]
     }
   },
@@ -1044,7 +1044,7 @@
       ],
       "operation": "cut",
       "targets": [
-        "ujoint_center"
+        "semitruck_ujoint_center"
       ]
     }
   },
@@ -1219,7 +1219,7 @@
       "operation": "cut",
       "direction": "positive",
       "targets": [
-        "ujoint_center"
+        "semitruck_ujoint_center"
       ]
     }
   },
@@ -1240,7 +1240,7 @@
       ],
       "operation": "cut",
       "targets": [
-        "ujoint_center"
+        "semitruck_ujoint_center"
       ]
     }
   },
@@ -1262,7 +1262,7 @@
       ],
       "operation": "cut",
       "targets": [
-        "ujoint_center"
+        "semitruck_ujoint_center"
       ]
     }
   },
@@ -1605,7 +1605,7 @@
       ],
       "operation": "cut",
       "targets": [
-        "ujoint_center"
+        "semitruck_ujoint_center"
       ]
     }
   },
@@ -1780,7 +1780,7 @@
       "operation": "cut",
       "direction": "positive",
       "targets": [
-        "ujoint_center"
+        "semitruck_ujoint_center"
       ]
     }
   },
@@ -1801,7 +1801,7 @@
       ],
       "operation": "cut",
       "targets": [
-        "ujoint_center"
+        "semitruck_ujoint_center"
       ]
     }
   },
@@ -1823,7 +1823,7 @@
       ],
       "operation": "cut",
       "targets": [
-        "ujoint_center"
+        "semitruck_ujoint_center"
       ]
     }
   },
@@ -2166,7 +2166,7 @@
       ],
       "operation": "cut",
       "targets": [
-        "ujoint_center"
+        "semitruck_ujoint_center"
       ]
     }
   },
@@ -2341,7 +2341,7 @@
       "operation": "cut",
       "direction": "positive",
       "targets": [
-        "ujoint_center"
+        "semitruck_ujoint_center"
       ]
     }
   },
@@ -2349,7 +2349,7 @@
     "command": "appearance.assign",
     "params": {
       "bodies": [
-        "ujoint_center"
+        "semitruck_ujoint_center"
       ],
       "color": "#1f2124",
       "pbr": {
