@@ -1,0 +1,1431 @@
+[
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "tighter",
+      "expression": "0.0",
+      "unit": "mm",
+      "comment": "Bearing peg radial inward tightening"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "tighter2",
+      "expression": "0.0",
+      "unit": "mm",
+      "comment": "Bearing peg pin diameter adjustment"
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 28.0,
+      "width": 28.0,
+      "height": 7.0,
+      "center": [
+        0.0,
+        0.0,
+        11.5
+      ],
+      "operation": "new",
+      "body_name": "telescope_housing"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_columns",
+      "offset": 0.0
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          6.0,
+          6.0
+        ],
+        [
+          14.0,
+          6.0
+        ],
+        [
+          14.0,
+          6.5
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        6.5,
+        6.5
+      ],
+      "start": [
+        14.0,
+        6.5
+      ],
+      "end": [
+        6.5,
+        14.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          6.5,
+          14.0
+        ],
+        [
+          6.0,
+          14.0
+        ],
+        [
+          6.0,
+          6.0
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -6.0,
+          6.0
+        ],
+        [
+          -6.0,
+          14.0
+        ],
+        [
+          -6.5,
+          14.0
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -6.5,
+        6.5
+      ],
+      "start": [
+        -6.5,
+        14.0
+      ],
+      "end": [
+        -14.0,
+        6.5
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -14.0,
+          6.5
+        ],
+        [
+          -14.0,
+          6.0
+        ],
+        [
+          -6.0,
+          6.0
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -6.0,
+          -6.0
+        ],
+        [
+          -14.0,
+          -6.0
+        ],
+        [
+          -14.0,
+          -6.5
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -6.5,
+        -6.5
+      ],
+      "start": [
+        -14.0,
+        -6.5
+      ],
+      "end": [
+        -6.5,
+        -14.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -6.5,
+          -14.0
+        ],
+        [
+          -6.0,
+          -14.0
+        ],
+        [
+          -6.0,
+          -6.0
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          6.0,
+          -6.0
+        ],
+        [
+          6.0,
+          -14.0
+        ],
+        [
+          6.5,
+          -14.0
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        6.5,
+        -6.5
+      ],
+      "start": [
+        6.5,
+        -14.0
+      ],
+      "end": [
+        14.0,
+        -6.5
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          14.0,
+          -6.5
+        ],
+        [
+          14.0,
+          -6.0
+        ],
+        [
+          6.0,
+          -6.0
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_columns",
+      "distance": 10.0,
+      "operation": "join",
+      "direction": "positive",
+      "targets": [
+        "telescope_housing"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 2.0,
+      "width": 12.1,
+      "height": 4.0,
+      "center": [
+        13.0,
+        0.0,
+        2.0
+      ],
+      "operation": "join",
+      "targets": [
+        "telescope_housing"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 2.0,
+      "width": 12.1,
+      "height": 4.0,
+      "center": [
+        -13.0,
+        0.0,
+        2.0
+      ],
+      "operation": "join",
+      "targets": [
+        "telescope_housing"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 12.1,
+      "width": 2.0,
+      "height": 4.0,
+      "center": [
+        0.0,
+        13.0,
+        2.0
+      ],
+      "operation": "join",
+      "targets": [
+        "telescope_housing"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 12.1,
+      "width": 2.0,
+      "height": 4.0,
+      "center": [
+        0.0,
+        -13.0,
+        2.0
+      ],
+      "operation": "join",
+      "targets": [
+        "telescope_housing"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_top_taper_bot",
+      "offset": 15.0
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          13.0,
+          -2.0417392568986017
+        ],
+        [
+          13.0,
+          2.0417392568986017
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        14.0,
+        14.0
+      ],
+      "start": [
+        2.0417392568986017,
+        13.0
+      ],
+      "end": [
+        13.0,
+        2.0417392568986017
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          2.0417392568986017,
+          13.0
+        ],
+        [
+          -2.0417392568986017,
+          13.0
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -14.0,
+        14.0
+      ],
+      "start": [
+        -13.0,
+        2.0417392568986017
+      ],
+      "end": [
+        -2.0417392568986017,
+        13.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -13.0,
+          2.0417392568986017
+        ],
+        [
+          -13.0,
+          -2.0417392568986017
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -14.0,
+        -14.0
+      ],
+      "start": [
+        -2.0417392568986017,
+        -13.0
+      ],
+      "end": [
+        -13.0,
+        -2.0417392568986017
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -2.0417392568986017,
+          -13.0
+        ],
+        [
+          2.0417392568986017,
+          -13.0
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        14.0,
+        -14.0
+      ],
+      "start": [
+        13.0,
+        -2.0417392568986017
+      ],
+      "end": [
+        2.0417392568986017,
+        -13.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_top_taper_top",
+      "offset": 27.0
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          9.75,
+          -1.5313044426739513
+        ],
+        [
+          9.75,
+          1.5313044426739513
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        10.5,
+        10.5
+      ],
+      "start": [
+        1.5313044426739513,
+        9.75
+      ],
+      "end": [
+        9.75,
+        1.5313044426739513
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          1.5313044426739513,
+          9.75
+        ],
+        [
+          -1.5313044426739513,
+          9.75
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -10.5,
+        10.5
+      ],
+      "start": [
+        -9.75,
+        1.5313044426739513
+      ],
+      "end": [
+        -1.5313044426739513,
+        9.75
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -9.75,
+          1.5313044426739513
+        ],
+        [
+          -9.75,
+          -1.5313044426739513
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -10.5,
+        -10.5
+      ],
+      "start": [
+        -1.5313044426739513,
+        -9.75
+      ],
+      "end": [
+        -9.75,
+        -1.5313044426739513
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -1.5313044426739513,
+          -9.75
+        ],
+        [
+          1.5313044426739513,
+          -9.75
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        10.5,
+        -10.5
+      ],
+      "start": [
+        9.75,
+        -1.5313044426739513
+      ],
+      "end": [
+        1.5313044426739513,
+        -9.75
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.loft",
+    "params": {
+      "sections": [
+        {
+          "sketch": "sk_top_taper_bot"
+        },
+        {
+          "sketch": "sk_top_taper_top"
+        }
+      ],
+      "operation": "join",
+      "targets": [
+        "telescope_housing"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 14.0,
+      "width": 14.0,
+      "height": 12.5,
+      "center": [
+        0.0,
+        0.0,
+        20.75
+      ],
+      "operation": "join",
+      "targets": [
+        "telescope_housing"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          12.0,
+          9.8
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.258819045,
+          0.965925826
+        ]
+      },
+      "name": "sk_4"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -6.0,
+          0.0
+        ],
+        [
+          -6.0,
+          -10.0
+        ],
+        [
+          6.0,
+          -10.0
+        ],
+        [
+          6.0,
+          0.0
+        ],
+        [
+          0.0,
+          3.6
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_4",
+      "distance": 24.0,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "telescope_housing"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -12.0,
+          0.0,
+          9.8
+        ],
+        "x_dir": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "y_dir": [
+          -0.258819045,
+          0.0,
+          0.965925826
+        ]
+      },
+      "name": "sk_5"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -6.0,
+          0.0
+        ],
+        [
+          -6.0,
+          -10.0
+        ],
+        [
+          6.0,
+          -10.0
+        ],
+        [
+          6.0,
+          0.0
+        ],
+        [
+          0.0,
+          3.6
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_5",
+      "distance": 24.0,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "telescope_housing"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -0.0,
+          -12.0,
+          9.8
+        ],
+        "x_dir": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          -0.0,
+          -0.258819045,
+          0.965925826
+        ]
+      },
+      "name": "sk_6"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -6.0,
+          0.0
+        ],
+        [
+          -6.0,
+          -10.0
+        ],
+        [
+          6.0,
+          -10.0
+        ],
+        [
+          6.0,
+          0.0
+        ],
+        [
+          0.0,
+          3.6
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_6",
+      "distance": 24.0,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "telescope_housing"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          12.0,
+          -0.0,
+          9.8
+        ],
+        "x_dir": [
+          -0.0,
+          -1.0,
+          0.0
+        ],
+        "y_dir": [
+          0.258819045,
+          -0.0,
+          0.965925826
+        ]
+      },
+      "name": "sk_7"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -6.0,
+          0.0
+        ],
+        [
+          -6.0,
+          -10.0
+        ],
+        [
+          6.0,
+          -10.0
+        ],
+        [
+          6.0,
+          0.0
+        ],
+        [
+          0.0,
+          3.6
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_7",
+      "distance": 24.0,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "telescope_housing"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "radius": 5.0,
+      "height": 40.0,
+      "base": [
+        -3.142135624,
+        25.142135624,
+        16.0
+      ],
+      "axis": [
+        0.707106781,
+        -0.707106781,
+        0.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "telescope_housing"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "radius": 5.0,
+      "height": 40.0,
+      "base": [
+        -25.142135624,
+        -3.142135624,
+        16.0
+      ],
+      "axis": [
+        0.707106781,
+        0.707106781,
+        0.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "telescope_housing"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "radius": 5.0,
+      "height": 40.0,
+      "base": [
+        3.142135624,
+        -25.142135624,
+        16.0
+      ],
+      "axis": [
+        -0.707106781,
+        0.707106781,
+        0.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "telescope_housing"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "radius": 5.0,
+      "height": 40.0,
+      "base": [
+        25.142135624,
+        3.142135624,
+        16.0
+      ],
+      "axis": [
+        -0.707106781,
+        -0.707106781,
+        0.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "telescope_housing"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "radius": 8.0,
+      "height": 40.0,
+      "base": [
+        15.0,
+        15.0,
+        1.0
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "telescope_housing"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "radius": 8.0,
+      "height": 40.0,
+      "base": [
+        -15.0,
+        15.0,
+        1.0
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "telescope_housing"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "radius": 8.0,
+      "height": 40.0,
+      "base": [
+        -15.0,
+        -15.0,
+        1.0
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "telescope_housing"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "radius": 8.0,
+      "height": 40.0,
+      "base": [
+        15.0,
+        -15.0,
+        1.0
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "telescope_housing"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 2.5,
+      "height": 3.0,
+      "base": [
+        9.899494937,
+        9.899494937,
+        -1.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "telescope_housing"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 5.4,
+      "top_diameter": 4.8,
+      "height": 6.0,
+      "base": [
+        9.899494937,
+        9.899494937,
+        1.0
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "telescope_housing"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 4.8,
+      "top_diameter": 0.1,
+      "height": 15.0,
+      "base": [
+        9.899494937,
+        9.899494937,
+        7.0
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "telescope_housing"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 2.5,
+      "height": 3.0,
+      "base": [
+        -9.899494937,
+        9.899494937,
+        -1.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "telescope_housing"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 5.4,
+      "top_diameter": 4.8,
+      "height": 6.0,
+      "base": [
+        -9.899494937,
+        9.899494937,
+        1.0
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "telescope_housing"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 4.8,
+      "top_diameter": 0.1,
+      "height": 15.0,
+      "base": [
+        -9.899494937,
+        9.899494937,
+        7.0
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "telescope_housing"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 2.5,
+      "height": 3.0,
+      "base": [
+        -9.899494937,
+        -9.899494937,
+        -1.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "telescope_housing"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 5.4,
+      "top_diameter": 4.8,
+      "height": 6.0,
+      "base": [
+        -9.899494937,
+        -9.899494937,
+        1.0
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "telescope_housing"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 4.8,
+      "top_diameter": 0.1,
+      "height": 15.0,
+      "base": [
+        -9.899494937,
+        -9.899494937,
+        7.0
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "telescope_housing"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 2.5,
+      "height": 3.0,
+      "base": [
+        9.899494937,
+        -9.899494937,
+        -1.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "telescope_housing"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 5.4,
+      "top_diameter": 4.8,
+      "height": 6.0,
+      "base": [
+        9.899494937,
+        -9.899494937,
+        1.0
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "telescope_housing"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 4.8,
+      "top_diameter": 0.1,
+      "height": 15.0,
+      "base": [
+        9.899494937,
+        -9.899494937,
+        7.0
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "telescope_housing"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 10.0,
+      "width": 10.0,
+      "height": 20.0,
+      "center": [
+        0.0,
+        0.0,
+        19.5
+      ],
+      "operation": "cut",
+      "targets": [
+        "telescope_housing"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_flare_bot",
+      "offset": 26.0
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        5.0,
+        5.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_flare_top",
+      "offset": 28.0
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        6.0,
+        6.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.loft",
+    "params": {
+      "sections": [
+        {
+          "sketch": "sk_flare_bot"
+        },
+        {
+          "sketch": "sk_flare_top"
+        }
+      ],
+      "operation": "cut",
+      "targets": [
+        "telescope_housing"
+      ]
+    }
+  },
+  {
+    "command": "appearance.assign",
+    "params": {
+      "bodies": [
+        "telescope_housing"
+      ],
+      "color": "#1f2124",
+      "pbr": {
+        "metallic": 0.0,
+        "roughness": 0.55,
+        "dielectric_ior": 1.5
+      }
+    }
+  }
+]

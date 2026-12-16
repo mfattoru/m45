@@ -54,6 +54,11 @@ PART_SPECS: dict[str, tuple[str, str, dict]] = {
     "semitruck_telescope_housing": ("cad.solidcraft.semitruck_telescope", "build_housing", {}),
     "semitruck_telescope_insert": ("cad.solidcraft.semitruck_telescope", "build_insert", {}),
     "semitruck_telescope_stabilizer": ("cad.solidcraft.semitruck_telescope", "build_stabilizer", {}),
+    "semitruck_ujoint_center": ("cad.solidcraft.semitruck_ujoint", "build_center", {}),
+    "semitruck_ujoint_arm": ("cad.solidcraft.semitruck_ujoint", "build_arm", {"sw": 6.0}),
+    "semitruck_ujoint_big": ("cad.solidcraft.semitruck_ujoint", "build_arm", {"sw": 10.0}),
+    "semitruck_ujoint_motorend": ("cad.solidcraft.semitruck_ujoint", "build_end", {"d_cut": True, "shaft_depth": 100.0, "shaft_diameter": 5.05}),
+    "semitruck_ujoint_3mmend": ("cad.solidcraft.semitruck_ujoint", "build_end", {"d_cut": False, "shaft_depth": 8.0, "shaft_diameter": 3.0}),
     "m45_assembly": ("cad.solidcraft.assembly", "build", {}),
 }
 

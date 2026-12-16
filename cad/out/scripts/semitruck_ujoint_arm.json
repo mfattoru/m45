@@ -1,0 +1,2255 @@
+[
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "s",
+      "expression": "12.0",
+      "unit": "mm",
+      "comment": "U-joint center block size"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "sw",
+      "expression": "6.0",
+      "unit": "mm",
+      "comment": "Square carbon tube outer width"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -8.85,
+          0.0,
+          0.0
+        ],
+        "x_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_yoke_0"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -3.0,
+          7.63631
+        ],
+        [
+          -3.36519,
+          7.55622
+        ],
+        [
+          -3.69463,
+          7.3238
+        ],
+        [
+          -3.95608,
+          6.9618
+        ],
+        [
+          -4.12394,
+          6.50565
+        ],
+        [
+          -4.18178,
+          6.0
+        ],
+        [
+          -4.18178,
+          -6.0
+        ],
+        [
+          -4.12394,
+          -6.50565
+        ],
+        [
+          -3.95608,
+          -6.9618
+        ],
+        [
+          -3.69463,
+          -7.3238
+        ],
+        [
+          -3.36519,
+          -7.55622
+        ],
+        [
+          -3.0,
+          -7.63631
+        ],
+        [
+          3.0,
+          -7.63631
+        ],
+        [
+          3.36519,
+          -7.55622
+        ],
+        [
+          3.69463,
+          -7.3238
+        ],
+        [
+          3.95608,
+          -6.9618
+        ],
+        [
+          4.12394,
+          -6.50565
+        ],
+        [
+          4.18178,
+          -6.0
+        ],
+        [
+          4.18178,
+          6.0
+        ],
+        [
+          4.12394,
+          6.50565
+        ],
+        [
+          3.95608,
+          6.9618
+        ],
+        [
+          3.69463,
+          7.3238
+        ],
+        [
+          3.36519,
+          7.55622
+        ],
+        [
+          3.0,
+          7.63631
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -7.2,
+          0.0,
+          0.0
+        ],
+        "x_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_yoke_1"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -3.0,
+          11.4
+        ],
+        [
+          -4.20517,
+          11.13571
+        ],
+        [
+          -5.29236,
+          10.36869
+        ],
+        [
+          -6.15517,
+          9.17404
+        ],
+        [
+          -6.70912,
+          7.66869
+        ],
+        [
+          -6.9,
+          6.0
+        ],
+        [
+          -6.9,
+          -6.0
+        ],
+        [
+          -6.70912,
+          -7.66869
+        ],
+        [
+          -6.15517,
+          -9.17404
+        ],
+        [
+          -5.29236,
+          -10.36869
+        ],
+        [
+          -4.20517,
+          -11.13571
+        ],
+        [
+          -3.0,
+          -11.4
+        ],
+        [
+          3.0,
+          -11.4
+        ],
+        [
+          4.20517,
+          -11.13571
+        ],
+        [
+          5.29236,
+          -10.36869
+        ],
+        [
+          6.15517,
+          -9.17404
+        ],
+        [
+          6.70912,
+          -7.66869
+        ],
+        [
+          6.9,
+          -6.0
+        ],
+        [
+          6.9,
+          6.0
+        ],
+        [
+          6.70912,
+          7.66869
+        ],
+        [
+          6.15517,
+          9.17404
+        ],
+        [
+          5.29236,
+          10.36869
+        ],
+        [
+          4.20517,
+          11.13571
+        ],
+        [
+          3.0,
+          11.4
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -4.5,
+          0.0,
+          0.0
+        ],
+        "x_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_yoke_2"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -3.0,
+          13.79423
+        ],
+        [
+          -4.73951,
+          13.41275
+        ],
+        [
+          -6.30874,
+          12.30566
+        ],
+        [
+          -7.55409,
+          10.58133
+        ],
+        [
+          -8.35365,
+          8.40855
+        ],
+        [
+          -8.62917,
+          6.0
+        ],
+        [
+          -8.62917,
+          -6.0
+        ],
+        [
+          -8.35365,
+          -8.40855
+        ],
+        [
+          -7.55409,
+          -10.58133
+        ],
+        [
+          -6.30874,
+          -12.30566
+        ],
+        [
+          -4.73951,
+          -13.41275
+        ],
+        [
+          -3.0,
+          -13.79423
+        ],
+        [
+          3.0,
+          -13.79423
+        ],
+        [
+          4.73951,
+          -13.41275
+        ],
+        [
+          6.30874,
+          -12.30566
+        ],
+        [
+          7.55409,
+          -10.58133
+        ],
+        [
+          8.35365,
+          -8.40855
+        ],
+        [
+          8.62917,
+          -6.0
+        ],
+        [
+          8.62917,
+          6.0
+        ],
+        [
+          8.35365,
+          8.40855
+        ],
+        [
+          7.55409,
+          10.58133
+        ],
+        [
+          6.30874,
+          12.30566
+        ],
+        [
+          4.73951,
+          13.41275
+        ],
+        [
+          3.0,
+          13.79423
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "x_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_yoke_3"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -3.0,
+          15.0
+        ],
+        [
+          -5.00861,
+          14.55951
+        ],
+        [
+          -6.8206,
+          13.28115
+        ],
+        [
+          -8.25861,
+          11.29007
+        ],
+        [
+          -9.18187,
+          8.78115
+        ],
+        [
+          -9.5,
+          6.0
+        ],
+        [
+          -9.5,
+          -6.0
+        ],
+        [
+          -9.18187,
+          -8.78115
+        ],
+        [
+          -8.25861,
+          -11.29007
+        ],
+        [
+          -6.8206,
+          -13.28115
+        ],
+        [
+          -5.00861,
+          -14.55951
+        ],
+        [
+          -3.0,
+          -15.0
+        ],
+        [
+          3.0,
+          -15.0
+        ],
+        [
+          5.00861,
+          -14.55951
+        ],
+        [
+          6.8206,
+          -13.28115
+        ],
+        [
+          8.25861,
+          -11.29007
+        ],
+        [
+          9.18187,
+          -8.78115
+        ],
+        [
+          9.5,
+          -6.0
+        ],
+        [
+          9.5,
+          6.0
+        ],
+        [
+          9.18187,
+          8.78115
+        ],
+        [
+          8.25861,
+          11.29007
+        ],
+        [
+          6.8206,
+          13.28115
+        ],
+        [
+          5.00861,
+          14.55951
+        ],
+        [
+          3.0,
+          15.0
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          4.5,
+          0.0,
+          0.0
+        ],
+        "x_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_yoke_4"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -3.0,
+          13.79423
+        ],
+        [
+          -4.73951,
+          13.41275
+        ],
+        [
+          -6.30874,
+          12.30566
+        ],
+        [
+          -7.55409,
+          10.58133
+        ],
+        [
+          -8.35365,
+          8.40855
+        ],
+        [
+          -8.62917,
+          6.0
+        ],
+        [
+          -8.62917,
+          -6.0
+        ],
+        [
+          -8.35365,
+          -8.40855
+        ],
+        [
+          -7.55409,
+          -10.58133
+        ],
+        [
+          -6.30874,
+          -12.30566
+        ],
+        [
+          -4.73951,
+          -13.41275
+        ],
+        [
+          -3.0,
+          -13.79423
+        ],
+        [
+          3.0,
+          -13.79423
+        ],
+        [
+          4.73951,
+          -13.41275
+        ],
+        [
+          6.30874,
+          -12.30566
+        ],
+        [
+          7.55409,
+          -10.58133
+        ],
+        [
+          8.35365,
+          -8.40855
+        ],
+        [
+          8.62917,
+          -6.0
+        ],
+        [
+          8.62917,
+          6.0
+        ],
+        [
+          8.35365,
+          8.40855
+        ],
+        [
+          7.55409,
+          10.58133
+        ],
+        [
+          6.30874,
+          12.30566
+        ],
+        [
+          4.73951,
+          13.41275
+        ],
+        [
+          3.0,
+          13.79423
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          7.2,
+          0.0,
+          0.0
+        ],
+        "x_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_yoke_5"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -3.0,
+          11.4
+        ],
+        [
+          -4.20517,
+          11.13571
+        ],
+        [
+          -5.29236,
+          10.36869
+        ],
+        [
+          -6.15517,
+          9.17404
+        ],
+        [
+          -6.70912,
+          7.66869
+        ],
+        [
+          -6.9,
+          6.0
+        ],
+        [
+          -6.9,
+          -6.0
+        ],
+        [
+          -6.70912,
+          -7.66869
+        ],
+        [
+          -6.15517,
+          -9.17404
+        ],
+        [
+          -5.29236,
+          -10.36869
+        ],
+        [
+          -4.20517,
+          -11.13571
+        ],
+        [
+          -3.0,
+          -11.4
+        ],
+        [
+          3.0,
+          -11.4
+        ],
+        [
+          4.20517,
+          -11.13571
+        ],
+        [
+          5.29236,
+          -10.36869
+        ],
+        [
+          6.15517,
+          -9.17404
+        ],
+        [
+          6.70912,
+          -7.66869
+        ],
+        [
+          6.9,
+          -6.0
+        ],
+        [
+          6.9,
+          6.0
+        ],
+        [
+          6.70912,
+          7.66869
+        ],
+        [
+          6.15517,
+          9.17404
+        ],
+        [
+          5.29236,
+          10.36869
+        ],
+        [
+          4.20517,
+          11.13571
+        ],
+        [
+          3.0,
+          11.4
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          8.85,
+          0.0,
+          0.0
+        ],
+        "x_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_yoke_6"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -3.0,
+          7.63631
+        ],
+        [
+          -3.36519,
+          7.55622
+        ],
+        [
+          -3.69463,
+          7.3238
+        ],
+        [
+          -3.95608,
+          6.9618
+        ],
+        [
+          -4.12394,
+          6.50565
+        ],
+        [
+          -4.18178,
+          6.0
+        ],
+        [
+          -4.18178,
+          -6.0
+        ],
+        [
+          -4.12394,
+          -6.50565
+        ],
+        [
+          -3.95608,
+          -6.9618
+        ],
+        [
+          -3.69463,
+          -7.3238
+        ],
+        [
+          -3.36519,
+          -7.55622
+        ],
+        [
+          -3.0,
+          -7.63631
+        ],
+        [
+          3.0,
+          -7.63631
+        ],
+        [
+          3.36519,
+          -7.55622
+        ],
+        [
+          3.69463,
+          -7.3238
+        ],
+        [
+          3.95608,
+          -6.9618
+        ],
+        [
+          4.12394,
+          -6.50565
+        ],
+        [
+          4.18178,
+          -6.0
+        ],
+        [
+          4.18178,
+          6.0
+        ],
+        [
+          4.12394,
+          6.50565
+        ],
+        [
+          3.95608,
+          6.9618
+        ],
+        [
+          3.69463,
+          7.3238
+        ],
+        [
+          3.36519,
+          7.55622
+        ],
+        [
+          3.0,
+          7.63631
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.loft",
+    "params": {
+      "sections": [
+        {
+          "sketch": "sk_yoke_0"
+        },
+        {
+          "sketch": "sk_yoke_1"
+        },
+        {
+          "sketch": "sk_yoke_2"
+        },
+        {
+          "sketch": "sk_yoke_3"
+        },
+        {
+          "sketch": "sk_yoke_4"
+        },
+        {
+          "sketch": "sk_yoke_5"
+        },
+        {
+          "sketch": "sk_yoke_6"
+        }
+      ],
+      "operation": "new",
+      "body_name": "ujoint_arm"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -24.0,
+          0.0,
+          0.0
+        ],
+        "x_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_8"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          2.59808,
+          1.5
+        ],
+        [
+          2.12132,
+          2.12132
+        ],
+        [
+          1.5,
+          2.59808
+        ],
+        [
+          0.77646,
+          2.89778
+        ],
+        [
+          0.0,
+          3.0
+        ],
+        [
+          -0.77646,
+          2.89778
+        ],
+        [
+          -1.5,
+          2.59808
+        ],
+        [
+          -2.12132,
+          2.12132
+        ],
+        [
+          -2.59808,
+          1.5
+        ],
+        [
+          -14.59808,
+          -19.28461
+        ],
+        [
+          -14.89778,
+          -20.00815
+        ],
+        [
+          -15.0,
+          -20.78461
+        ],
+        [
+          -14.89778,
+          -21.56107
+        ],
+        [
+          -14.59808,
+          -22.28461
+        ],
+        [
+          -14.12132,
+          -22.90593
+        ],
+        [
+          -13.5,
+          -23.38269
+        ],
+        [
+          -12.77646,
+          -23.68239
+        ],
+        [
+          -12.0,
+          -23.78461
+        ],
+        [
+          12.0,
+          -23.78461
+        ],
+        [
+          12.77646,
+          -23.68239
+        ],
+        [
+          13.5,
+          -23.38269
+        ],
+        [
+          14.12132,
+          -22.90593
+        ],
+        [
+          14.59808,
+          -22.28461
+        ],
+        [
+          14.89778,
+          -21.56107
+        ],
+        [
+          15.0,
+          -20.78461
+        ],
+        [
+          14.89778,
+          -20.00815
+        ],
+        [
+          14.59808,
+          -19.28461
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_8",
+      "distance": 48.0,
+      "operation": "intersect",
+      "direction": "positive",
+      "targets": [
+        "ujoint_arm"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_tail"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          6.5,
+          -1.205771365940052
+        ],
+        [
+          6.5,
+          1.205771365940052
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        11.0,
+        9.0
+      ],
+      "start": [
+        2.055728090000841,
+        8.0
+      ],
+      "end": [
+        6.5,
+        1.205771365940052
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          2.055728090000841,
+          8.0
+        ],
+        [
+          -2.055728090000841,
+          8.0
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -11.0,
+        9.0
+      ],
+      "start": [
+        -6.5,
+        1.205771365940052
+      ],
+      "end": [
+        -2.055728090000841,
+        8.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -6.5,
+          1.205771365940052
+        ],
+        [
+          -6.5,
+          -1.205771365940052
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -11.0,
+        -9.0
+      ],
+      "start": [
+        -2.055728090000841,
+        -8.0
+      ],
+      "end": [
+        -6.5,
+        -1.205771365940052
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -2.055728090000841,
+          -8.0
+        ],
+        [
+          2.055728090000841,
+          -8.0
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        11.0,
+        -9.0
+      ],
+      "start": [
+        6.5,
+        -1.205771365940052
+      ],
+      "end": [
+        2.055728090000841,
+        -8.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_tail",
+      "distance": 27.0,
+      "operation": "join",
+      "direction": "positive",
+      "targets": [
+        "ujoint_arm"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 60.0,
+      "width": 60.0,
+      "height": 40.0,
+      "center": [
+        0.0,
+        0.0,
+        -28.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "ujoint_arm"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 60.0,
+      "width": 60.0,
+      "height": 40.0,
+      "center": [
+        0.0,
+        0.0,
+        28.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "ujoint_arm"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -7.0,
+          0.0,
+          0.0
+        ],
+        "x_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_10"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.0,
+          -6.0
+        ],
+        [
+          -20.784609690826528,
+          6.0000000000000036
+        ],
+        [
+          20.784609690826528,
+          6.0000000000000036
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_10",
+      "distance": 14.0,
+      "operation": "new",
+      "direction": "positive",
+      "body_name": "__cav_tool"
+    }
+  },
+  {
+    "command": "solid.sphere",
+    "params": {
+      "radius": 7.0,
+      "center": [
+        0.0,
+        -6.0,
+        0.0
+      ],
+      "operation": "join",
+      "targets": [
+        "__cav_tool"
+      ]
+    }
+  },
+  {
+    "command": "solid.sphere",
+    "params": {
+      "radius": 7.0,
+      "center": [
+        0.0,
+        6.0000000000000036,
+        20.784609690826528
+      ],
+      "operation": "join",
+      "targets": [
+        "__cav_tool"
+      ]
+    }
+  },
+  {
+    "command": "solid.sphere",
+    "params": {
+      "radius": 7.0,
+      "center": [
+        0.0,
+        6.0000000000000036,
+        -20.784609690826528
+      ],
+      "operation": "join",
+      "targets": [
+        "__cav_tool"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "radius": 7.0,
+      "height": 24.000000000000004,
+      "base": [
+        0.0,
+        -6.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.5000000000000001,
+        0.8660254037844386
+      ],
+      "operation": "join",
+      "targets": [
+        "__cav_tool"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "radius": 7.0,
+      "height": 41.569219381653056,
+      "base": [
+        0.0,
+        6.0000000000000036,
+        20.784609690826528
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "operation": "join",
+      "targets": [
+        "__cav_tool"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "radius": 7.0,
+      "height": 24.000000000000004,
+      "base": [
+        0.0,
+        6.0000000000000036,
+        -20.784609690826528
+      ],
+      "axis": [
+        0.0,
+        -0.5000000000000001,
+        0.8660254037844386
+      ],
+      "operation": "join",
+      "targets": [
+        "__cav_tool"
+      ]
+    }
+  },
+  {
+    "command": "solid.combine",
+    "params": {
+      "target": "ujoint_arm",
+      "tools": [
+        "__cav_tool"
+      ],
+      "operation": "cut",
+      "keep_tools": false
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          -16.0,
+          0.0
+        ],
+        "x_dir": [
+          0.707106781,
+          0.0,
+          0.707106781
+        ],
+        "y_dir": [
+          -0.707106781,
+          0.0,
+          0.707106781
+        ]
+      },
+      "name": "sk_11"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        3.0,
+        3.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_11",
+      "distance": 20.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "ujoint_arm"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          -26.4,
+          0.0
+        ],
+        "x_dir": [
+          0.707106781,
+          0.0,
+          0.707106781
+        ],
+        "y_dir": [
+          -0.707106781,
+          0.0,
+          0.707106781
+        ]
+      },
+      "name": "sk_sock_flare0"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        3.0,
+        3.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          -27.4,
+          0.0
+        ],
+        "x_dir": [
+          0.707106781,
+          0.0,
+          0.707106781
+        ],
+        "y_dir": [
+          -0.707106781,
+          0.0,
+          0.707106781
+        ]
+      },
+      "name": "sk_sock_flare1"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        4.0,
+        4.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.loft",
+    "params": {
+      "sections": [
+        {
+          "sketch": "sk_sock_flare0"
+        },
+        {
+          "sketch": "sk_sock_flare1"
+        }
+      ],
+      "operation": "cut",
+      "targets": [
+        "ujoint_arm"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          -28.0,
+          -5.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          -0.819152044,
+          0.573576436
+        ]
+      },
+      "name": "sk_14"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        30.0,
+        30.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_14",
+      "distance": 40.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "ujoint_arm"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -5.0,
+          -28.0,
+          -0.0
+        ],
+        "x_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "y_dir": [
+          0.573576436,
+          -0.819152044,
+          0.0
+        ]
+      },
+      "name": "sk_15"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        30.0,
+        30.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_15",
+      "distance": 40.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "ujoint_arm"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -0.0,
+          -28.0,
+          5.0
+        ],
+        "x_dir": [
+          -1.0,
+          0.0,
+          -0.0
+        ],
+        "y_dir": [
+          0.0,
+          -0.819152044,
+          -0.573576436
+        ]
+      },
+      "name": "sk_16"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        30.0,
+        30.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_16",
+      "distance": 40.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "ujoint_arm"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          5.0,
+          -28.0,
+          0.0
+        ],
+        "x_dir": [
+          -0.0,
+          0.0,
+          1.0
+        ],
+        "y_dir": [
+          -0.573576436,
+          -0.819152044,
+          -0.0
+        ]
+      },
+      "name": "sk_17"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        30.0,
+        30.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_17",
+      "distance": 40.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "ujoint_arm"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_peg_0"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          4.0,
+          0.0
+        ],
+        [
+          4.0,
+          1.0
+        ],
+        [
+          4.5,
+          1.5
+        ],
+        [
+          6.3,
+          1.5
+        ],
+        [
+          6.3,
+          2.0
+        ],
+        [
+          7.0,
+          2.5
+        ],
+        [
+          7.0,
+          2.98
+        ],
+        [
+          9.0,
+          2.98
+        ],
+        [
+          9.0,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.revolve",
+    "params": {
+      "sketch": "sk_peg_0",
+      "axis": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dir": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "angle": 360.0,
+      "operation": "new",
+      "body_name": "__peg_0"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_19"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.0,
+          -3.5
+        ],
+        [
+          6.3,
+          -1.5
+        ],
+        [
+          4.0,
+          -0.5
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_19",
+      "distance": 20.0,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "__peg_0"
+      ]
+    }
+  },
+  {
+    "command": "solid.combine",
+    "params": {
+      "target": "ujoint_arm",
+      "tools": [
+        "__peg_0"
+      ],
+      "operation": "join",
+      "keep_tools": false
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "x_dir": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_peg_1"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          4.0,
+          0.0
+        ],
+        [
+          4.0,
+          1.0
+        ],
+        [
+          4.5,
+          1.5
+        ],
+        [
+          6.3,
+          1.5
+        ],
+        [
+          6.3,
+          2.0
+        ],
+        [
+          7.0,
+          2.5
+        ],
+        [
+          7.0,
+          2.98
+        ],
+        [
+          9.0,
+          2.98
+        ],
+        [
+          9.0,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.revolve",
+    "params": {
+      "sketch": "sk_peg_1",
+      "axis": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dir": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "angle": 360.0,
+      "operation": "new",
+      "body_name": "__peg_1"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "x_dir": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_21"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.0,
+          -3.5
+        ],
+        [
+          6.3,
+          -1.5
+        ],
+        [
+          4.0,
+          -0.5
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_21",
+      "distance": 20.0,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "__peg_1"
+      ]
+    }
+  },
+  {
+    "command": "solid.combine",
+    "params": {
+      "target": "ujoint_arm",
+      "tools": [
+        "__peg_1"
+      ],
+      "operation": "join",
+      "keep_tools": false
+    }
+  },
+  {
+    "command": "solid.move",
+    "params": {
+      "bodies": [
+        "ujoint_arm"
+      ],
+      "matrix": [
+        -1.0,
+        -0.0,
+        0.0,
+        0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "copy": false
+    }
+  },
+  {
+    "command": "appearance.assign",
+    "params": {
+      "bodies": [
+        "ujoint_arm"
+      ],
+      "color": "#1f2124",
+      "pbr": {
+        "metallic": 0.0,
+        "roughness": 0.55,
+        "dielectric_ior": 1.5
+      }
+    }
+  }
+]

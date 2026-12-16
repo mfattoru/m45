@@ -946,8 +946,8 @@ class TestSemitruckTelescope(unittest.TestCase, CadVerificationMixin):
     def test_semitruck_telescope_insert(self) -> None:
         self.verify_part(
             "semitruck_telescope_insert",
-            expected_bbox_min=(-6.364, 0.0, -10.607),
-            expected_bbox_max=(6.364, 10.0, -5.374),
+            expected_bbox_min=(-6.364, 0.0, -11.314),
+            expected_bbox_max=(6.364, 10.0, -4.419),
             min_volume=300.0,
             max_volume=480.0,
         )
@@ -959,6 +959,53 @@ class TestSemitruckTelescope(unittest.TestCase, CadVerificationMixin):
             expected_bbox_max=(4.28, 4.28, 9.0),
             min_volume=170.0,
             max_volume=330.0,
+        )
+
+
+class TestSemitruckUjoint(unittest.TestCase, CadVerificationMixin):
+    def test_semitruck_ujoint_center(self) -> None:
+        self.verify_part(
+            "semitruck_ujoint_center",
+            expected_bbox_min=(-6.0, -6.0, -6.0),
+            expected_bbox_max=(6.0, 6.0, 6.0),
+            min_volume=850.0,
+            max_volume=1350.0,
+        )
+
+    def test_semitruck_ujoint_arm(self) -> None:
+        self.verify_part(
+            "semitruck_ujoint_arm",
+            expected_bbox_min=(-9.0, -3.0, -8.0),
+            expected_bbox_max=(9.0, 27.0, 8.0),
+            min_volume=1500.0,
+            max_volume=3300.0,
+        )
+
+    def test_semitruck_ujoint_big(self) -> None:
+        self.verify_part(
+            "semitruck_ujoint_big",
+            expected_bbox_min=(-9.0, -3.0, -8.0),
+            expected_bbox_max=(9.0, 27.0, 8.0),
+            min_volume=1300.0,
+            max_volume=3200.0,
+        )
+
+    def test_semitruck_ujoint_motorend(self) -> None:
+        self.verify_part(
+            "semitruck_ujoint_motorend",
+            expected_bbox_min=(-9.0, -3.0, -8.0),
+            expected_bbox_max=(9.0, 22.0, 8.0),
+            min_volume=1100.0,
+            max_volume=2900.0,
+        )
+
+    def test_semitruck_ujoint_3mmend(self) -> None:
+        self.verify_part(
+            "semitruck_ujoint_3mmend",
+            expected_bbox_min=(-9.0, -3.0, -8.0),
+            expected_bbox_max=(9.0, 22.0, 8.0),
+            min_volume=1200.0,
+            max_volume=3100.0,
         )
 
 

@@ -1,0 +1,2362 @@
+[
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "s",
+      "expression": "12.0",
+      "unit": "mm",
+      "comment": "Center block cube size"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "bt",
+      "expression": "2.0",
+      "unit": "mm",
+      "comment": "Bearing pocket depth offset"
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 12.0,
+      "width": 12.0,
+      "height": 12.0,
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "operation": "new",
+      "body_name": "ujoint_center"
+    }
+  },
+  {
+    "command": "solid.chamfer",
+    "params": {
+      "edges": [
+        [
+          6.0,
+          6.0,
+          0.0
+        ],
+        [
+          -6.0,
+          6.0,
+          0.0
+        ],
+        [
+          -6.0,
+          -6.0,
+          0.0
+        ],
+        [
+          6.0,
+          -6.0,
+          0.0
+        ],
+        [
+          6.0,
+          0.0,
+          6.0
+        ],
+        [
+          -6.0,
+          0.0,
+          6.0
+        ],
+        [
+          -6.0,
+          0.0,
+          -6.0
+        ],
+        [
+          6.0,
+          0.0,
+          -6.0
+        ],
+        [
+          0.0,
+          6.0,
+          6.0
+        ],
+        [
+          0.0,
+          -6.0,
+          6.0
+        ],
+        [
+          0.0,
+          -6.0,
+          -6.0
+        ],
+        [
+          0.0,
+          6.0,
+          -6.0
+        ]
+      ],
+      "distance": 1.2,
+      "body": "ujoint_center"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 6.1,
+      "height": 10.0,
+      "base": [
+        4.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "ujoint_center"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 3.5,
+      "top_diameter": 5.0,
+      "height": 1.0,
+      "base": [
+        3.4,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "ujoint_center"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          3.4,
+          0.0,
+          0.0
+        ],
+        "x_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_pegslot0_0"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -12.0001,
+          -1.5
+        ],
+        [
+          9.999999999998899e-05,
+          -1.5
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        9.999999999998899e-05,
+        -9.999999999998899e-05
+      ],
+      "start": [
+        9.999999999998899e-05,
+        -1.5
+      ],
+      "end": [
+        1.5,
+        -9.999999999998899e-05
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          1.5,
+          -9.999999999998899e-05
+        ],
+        [
+          1.5,
+          9.999999999998899e-05
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        9.999999999998899e-05,
+        9.999999999998899e-05
+      ],
+      "start": [
+        1.5,
+        9.999999999998899e-05
+      ],
+      "end": [
+        9.999999999998899e-05,
+        1.5
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          9.999999999998899e-05,
+          1.5
+        ],
+        [
+          -12.0001,
+          1.5
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -12.0001,
+        9.999999999998899e-05
+      ],
+      "start": [
+        -12.0001,
+        1.5
+      ],
+      "end": [
+        -13.5,
+        9.999999999998899e-05
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -13.5,
+          9.999999999998899e-05
+        ],
+        [
+          -13.5,
+          -9.999999999998899e-05
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -12.0001,
+        -9.999999999998899e-05
+      ],
+      "start": [
+        -13.5,
+        -9.999999999998899e-05
+      ],
+      "end": [
+        -12.0001,
+        -1.5
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          4.4,
+          0.0,
+          0.0
+        ],
+        "x_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_pegslot1_0"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -12.0001,
+          -1.875
+        ],
+        [
+          9.999999999998899e-05,
+          -1.875
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        9.999999999998899e-05,
+        -9.999999999998899e-05
+      ],
+      "start": [
+        9.999999999998899e-05,
+        -1.875
+      ],
+      "end": [
+        1.875,
+        -9.999999999998899e-05
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          1.875,
+          -9.999999999998899e-05
+        ],
+        [
+          1.875,
+          9.999999999998899e-05
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        9.999999999998899e-05,
+        9.999999999998899e-05
+      ],
+      "start": [
+        1.875,
+        9.999999999998899e-05
+      ],
+      "end": [
+        9.999999999998899e-05,
+        1.875
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          9.999999999998899e-05,
+          1.875
+        ],
+        [
+          -12.0001,
+          1.875
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -12.0001,
+        9.999999999998899e-05
+      ],
+      "start": [
+        -12.0001,
+        1.875
+      ],
+      "end": [
+        -13.875,
+        9.999999999998899e-05
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -13.875,
+          9.999999999998899e-05
+        ],
+        [
+          -13.875,
+          -9.999999999998899e-05
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -12.0001,
+        -9.999999999998899e-05
+      ],
+      "start": [
+        -13.875,
+        -9.999999999998899e-05
+      ],
+      "end": [
+        -12.0001,
+        -1.875
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.loft",
+    "params": {
+      "sections": [
+        {
+          "sketch": "sk_pegslot0_0"
+        },
+        {
+          "sketch": "sk_pegslot1_0"
+        }
+      ],
+      "operation": "cut",
+      "targets": [
+        "ujoint_center"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          4.2,
+          0.0,
+          0.0
+        ],
+        "x_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_3"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -12.010000000000002,
+          -3.05
+        ],
+        [
+          -1.9399999999999995,
+          -3.05
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -1.9399999999999995,
+        -0.009999999999999787
+      ],
+      "start": [
+        -1.9399999999999995,
+        -3.05
+      ],
+      "end": [
+        1.1000000000000005,
+        -0.009999999999999787
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          1.1000000000000005,
+          -0.009999999999999787
+        ],
+        [
+          1.1000000000000005,
+          0.009999999999999787
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -1.9399999999999995,
+        0.009999999999999787
+      ],
+      "start": [
+        1.1000000000000005,
+        0.009999999999999787
+      ],
+      "end": [
+        -1.9399999999999995,
+        3.05
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -1.9399999999999995,
+          3.05
+        ],
+        [
+          -12.010000000000002,
+          3.05
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -12.010000000000002,
+        0.009999999999999787
+      ],
+      "start": [
+        -12.010000000000002,
+        3.05
+      ],
+      "end": [
+        -15.05,
+        0.009999999999999787
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -15.05,
+          0.009999999999999787
+        ],
+        [
+          -15.05,
+          -0.009999999999999787
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -12.010000000000002,
+        -0.009999999999999787
+      ],
+      "start": [
+        -15.05,
+        -0.009999999999999787
+      ],
+      "end": [
+        -12.010000000000002,
+        -3.05
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_3",
+      "distance": 10.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "ujoint_center"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 6.1,
+      "height": 10.0,
+      "base": [
+        0.0,
+        4.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "ujoint_center"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 3.5,
+      "top_diameter": 5.0,
+      "height": 1.0,
+      "base": [
+        0.0,
+        3.4,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "ujoint_center"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          3.4,
+          0.0
+        ],
+        "x_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "y_dir": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "name": "sk_pegslot0_1"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -12.0001,
+          -1.5
+        ],
+        [
+          9.999999999998899e-05,
+          -1.5
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        9.999999999998899e-05,
+        -9.999999999998899e-05
+      ],
+      "start": [
+        9.999999999998899e-05,
+        -1.5
+      ],
+      "end": [
+        1.5,
+        -9.999999999998899e-05
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          1.5,
+          -9.999999999998899e-05
+        ],
+        [
+          1.5,
+          9.999999999998899e-05
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        9.999999999998899e-05,
+        9.999999999998899e-05
+      ],
+      "start": [
+        1.5,
+        9.999999999998899e-05
+      ],
+      "end": [
+        9.999999999998899e-05,
+        1.5
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          9.999999999998899e-05,
+          1.5
+        ],
+        [
+          -12.0001,
+          1.5
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -12.0001,
+        9.999999999998899e-05
+      ],
+      "start": [
+        -12.0001,
+        1.5
+      ],
+      "end": [
+        -13.5,
+        9.999999999998899e-05
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -13.5,
+          9.999999999998899e-05
+        ],
+        [
+          -13.5,
+          -9.999999999998899e-05
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -12.0001,
+        -9.999999999998899e-05
+      ],
+      "start": [
+        -13.5,
+        -9.999999999998899e-05
+      ],
+      "end": [
+        -12.0001,
+        -1.5
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          4.4,
+          0.0
+        ],
+        "x_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "y_dir": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "name": "sk_pegslot1_1"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -12.0001,
+          -1.875
+        ],
+        [
+          9.999999999998899e-05,
+          -1.875
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        9.999999999998899e-05,
+        -9.999999999998899e-05
+      ],
+      "start": [
+        9.999999999998899e-05,
+        -1.875
+      ],
+      "end": [
+        1.875,
+        -9.999999999998899e-05
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          1.875,
+          -9.999999999998899e-05
+        ],
+        [
+          1.875,
+          9.999999999998899e-05
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        9.999999999998899e-05,
+        9.999999999998899e-05
+      ],
+      "start": [
+        1.875,
+        9.999999999998899e-05
+      ],
+      "end": [
+        9.999999999998899e-05,
+        1.875
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          9.999999999998899e-05,
+          1.875
+        ],
+        [
+          -12.0001,
+          1.875
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -12.0001,
+        9.999999999998899e-05
+      ],
+      "start": [
+        -12.0001,
+        1.875
+      ],
+      "end": [
+        -13.875,
+        9.999999999998899e-05
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -13.875,
+          9.999999999998899e-05
+        ],
+        [
+          -13.875,
+          -9.999999999998899e-05
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -12.0001,
+        -9.999999999998899e-05
+      ],
+      "start": [
+        -13.875,
+        -9.999999999998899e-05
+      ],
+      "end": [
+        -12.0001,
+        -1.875
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.loft",
+    "params": {
+      "sections": [
+        {
+          "sketch": "sk_pegslot0_1"
+        },
+        {
+          "sketch": "sk_pegslot1_1"
+        }
+      ],
+      "operation": "cut",
+      "targets": [
+        "ujoint_center"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          4.2,
+          0.0
+        ],
+        "x_dir": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "y_dir": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "name": "sk_6"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -12.010000000000002,
+          -3.05
+        ],
+        [
+          -1.9399999999999995,
+          -3.05
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -1.9399999999999995,
+        -0.009999999999999787
+      ],
+      "start": [
+        -1.9399999999999995,
+        -3.05
+      ],
+      "end": [
+        1.1000000000000005,
+        -0.009999999999999787
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          1.1000000000000005,
+          -0.009999999999999787
+        ],
+        [
+          1.1000000000000005,
+          0.009999999999999787
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -1.9399999999999995,
+        0.009999999999999787
+      ],
+      "start": [
+        1.1000000000000005,
+        0.009999999999999787
+      ],
+      "end": [
+        -1.9399999999999995,
+        3.05
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -1.9399999999999995,
+          3.05
+        ],
+        [
+          -12.010000000000002,
+          3.05
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -12.010000000000002,
+        0.009999999999999787
+      ],
+      "start": [
+        -12.010000000000002,
+        3.05
+      ],
+      "end": [
+        -15.05,
+        0.009999999999999787
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -15.05,
+          0.009999999999999787
+        ],
+        [
+          -15.05,
+          -0.009999999999999787
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -12.010000000000002,
+        -0.009999999999999787
+      ],
+      "start": [
+        -15.05,
+        -0.009999999999999787
+      ],
+      "end": [
+        -12.010000000000002,
+        -3.05
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_6",
+      "distance": 10.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "ujoint_center"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 6.1,
+      "height": 10.0,
+      "base": [
+        -4.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "ujoint_center"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 3.5,
+      "top_diameter": 5.0,
+      "height": 1.0,
+      "base": [
+        -3.4,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "ujoint_center"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -3.4,
+          0.0,
+          0.0
+        ],
+        "x_dir": [
+          -0.0,
+          0.0,
+          -1.0
+        ],
+        "y_dir": [
+          -0.0,
+          -1.0,
+          0.0
+        ]
+      },
+      "name": "sk_pegslot0_2"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -12.0001,
+          -1.5
+        ],
+        [
+          9.999999999998899e-05,
+          -1.5
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        9.999999999998899e-05,
+        -9.999999999998899e-05
+      ],
+      "start": [
+        9.999999999998899e-05,
+        -1.5
+      ],
+      "end": [
+        1.5,
+        -9.999999999998899e-05
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          1.5,
+          -9.999999999998899e-05
+        ],
+        [
+          1.5,
+          9.999999999998899e-05
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        9.999999999998899e-05,
+        9.999999999998899e-05
+      ],
+      "start": [
+        1.5,
+        9.999999999998899e-05
+      ],
+      "end": [
+        9.999999999998899e-05,
+        1.5
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          9.999999999998899e-05,
+          1.5
+        ],
+        [
+          -12.0001,
+          1.5
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -12.0001,
+        9.999999999998899e-05
+      ],
+      "start": [
+        -12.0001,
+        1.5
+      ],
+      "end": [
+        -13.5,
+        9.999999999998899e-05
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -13.5,
+          9.999999999998899e-05
+        ],
+        [
+          -13.5,
+          -9.999999999998899e-05
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -12.0001,
+        -9.999999999998899e-05
+      ],
+      "start": [
+        -13.5,
+        -9.999999999998899e-05
+      ],
+      "end": [
+        -12.0001,
+        -1.5
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -4.4,
+          0.0,
+          0.0
+        ],
+        "x_dir": [
+          -0.0,
+          0.0,
+          -1.0
+        ],
+        "y_dir": [
+          -0.0,
+          -1.0,
+          0.0
+        ]
+      },
+      "name": "sk_pegslot1_2"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -12.0001,
+          -1.875
+        ],
+        [
+          9.999999999998899e-05,
+          -1.875
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        9.999999999998899e-05,
+        -9.999999999998899e-05
+      ],
+      "start": [
+        9.999999999998899e-05,
+        -1.875
+      ],
+      "end": [
+        1.875,
+        -9.999999999998899e-05
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          1.875,
+          -9.999999999998899e-05
+        ],
+        [
+          1.875,
+          9.999999999998899e-05
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        9.999999999998899e-05,
+        9.999999999998899e-05
+      ],
+      "start": [
+        1.875,
+        9.999999999998899e-05
+      ],
+      "end": [
+        9.999999999998899e-05,
+        1.875
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          9.999999999998899e-05,
+          1.875
+        ],
+        [
+          -12.0001,
+          1.875
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -12.0001,
+        9.999999999998899e-05
+      ],
+      "start": [
+        -12.0001,
+        1.875
+      ],
+      "end": [
+        -13.875,
+        9.999999999998899e-05
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -13.875,
+          9.999999999998899e-05
+        ],
+        [
+          -13.875,
+          -9.999999999998899e-05
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -12.0001,
+        -9.999999999998899e-05
+      ],
+      "start": [
+        -13.875,
+        -9.999999999998899e-05
+      ],
+      "end": [
+        -12.0001,
+        -1.875
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.loft",
+    "params": {
+      "sections": [
+        {
+          "sketch": "sk_pegslot0_2"
+        },
+        {
+          "sketch": "sk_pegslot1_2"
+        }
+      ],
+      "operation": "cut",
+      "targets": [
+        "ujoint_center"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -4.2,
+          0.0,
+          0.0
+        ],
+        "x_dir": [
+          -0.0,
+          0.0,
+          -1.0
+        ],
+        "y_dir": [
+          -0.0,
+          -1.0,
+          0.0
+        ]
+      },
+      "name": "sk_9"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -12.010000000000002,
+          -3.05
+        ],
+        [
+          -1.9399999999999995,
+          -3.05
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -1.9399999999999995,
+        -0.009999999999999787
+      ],
+      "start": [
+        -1.9399999999999995,
+        -3.05
+      ],
+      "end": [
+        1.1000000000000005,
+        -0.009999999999999787
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          1.1000000000000005,
+          -0.009999999999999787
+        ],
+        [
+          1.1000000000000005,
+          0.009999999999999787
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -1.9399999999999995,
+        0.009999999999999787
+      ],
+      "start": [
+        1.1000000000000005,
+        0.009999999999999787
+      ],
+      "end": [
+        -1.9399999999999995,
+        3.05
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -1.9399999999999995,
+          3.05
+        ],
+        [
+          -12.010000000000002,
+          3.05
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -12.010000000000002,
+        0.009999999999999787
+      ],
+      "start": [
+        -12.010000000000002,
+        3.05
+      ],
+      "end": [
+        -15.05,
+        0.009999999999999787
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -15.05,
+          0.009999999999999787
+        ],
+        [
+          -15.05,
+          -0.009999999999999787
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -12.010000000000002,
+        -0.009999999999999787
+      ],
+      "start": [
+        -15.05,
+        -0.009999999999999787
+      ],
+      "end": [
+        -12.010000000000002,
+        -3.05
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_9",
+      "distance": 10.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "ujoint_center"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 6.1,
+      "height": 10.0,
+      "base": [
+        -0.0,
+        -4.0,
+        0.0
+      ],
+      "axis": [
+        -0.0,
+        -1.0,
+        0.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "ujoint_center"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 3.5,
+      "top_diameter": 5.0,
+      "height": 1.0,
+      "base": [
+        -0.0,
+        -3.4,
+        0.0
+      ],
+      "axis": [
+        -0.0,
+        -1.0,
+        0.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "ujoint_center"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -0.0,
+          -3.4,
+          0.0
+        ],
+        "x_dir": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "y_dir": [
+          1.0,
+          -0.0,
+          0.0
+        ]
+      },
+      "name": "sk_pegslot0_3"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -12.0001,
+          -1.5
+        ],
+        [
+          9.999999999998899e-05,
+          -1.5
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        9.999999999998899e-05,
+        -9.999999999998899e-05
+      ],
+      "start": [
+        9.999999999998899e-05,
+        -1.5
+      ],
+      "end": [
+        1.5,
+        -9.999999999998899e-05
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          1.5,
+          -9.999999999998899e-05
+        ],
+        [
+          1.5,
+          9.999999999998899e-05
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        9.999999999998899e-05,
+        9.999999999998899e-05
+      ],
+      "start": [
+        1.5,
+        9.999999999998899e-05
+      ],
+      "end": [
+        9.999999999998899e-05,
+        1.5
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          9.999999999998899e-05,
+          1.5
+        ],
+        [
+          -12.0001,
+          1.5
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -12.0001,
+        9.999999999998899e-05
+      ],
+      "start": [
+        -12.0001,
+        1.5
+      ],
+      "end": [
+        -13.5,
+        9.999999999998899e-05
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -13.5,
+          9.999999999998899e-05
+        ],
+        [
+          -13.5,
+          -9.999999999998899e-05
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -12.0001,
+        -9.999999999998899e-05
+      ],
+      "start": [
+        -13.5,
+        -9.999999999998899e-05
+      ],
+      "end": [
+        -12.0001,
+        -1.5
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -0.0,
+          -4.4,
+          0.0
+        ],
+        "x_dir": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "y_dir": [
+          1.0,
+          -0.0,
+          0.0
+        ]
+      },
+      "name": "sk_pegslot1_3"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -12.0001,
+          -1.875
+        ],
+        [
+          9.999999999998899e-05,
+          -1.875
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        9.999999999998899e-05,
+        -9.999999999998899e-05
+      ],
+      "start": [
+        9.999999999998899e-05,
+        -1.875
+      ],
+      "end": [
+        1.875,
+        -9.999999999998899e-05
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          1.875,
+          -9.999999999998899e-05
+        ],
+        [
+          1.875,
+          9.999999999998899e-05
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        9.999999999998899e-05,
+        9.999999999998899e-05
+      ],
+      "start": [
+        1.875,
+        9.999999999998899e-05
+      ],
+      "end": [
+        9.999999999998899e-05,
+        1.875
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          9.999999999998899e-05,
+          1.875
+        ],
+        [
+          -12.0001,
+          1.875
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -12.0001,
+        9.999999999998899e-05
+      ],
+      "start": [
+        -12.0001,
+        1.875
+      ],
+      "end": [
+        -13.875,
+        9.999999999998899e-05
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -13.875,
+          9.999999999998899e-05
+        ],
+        [
+          -13.875,
+          -9.999999999998899e-05
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -12.0001,
+        -9.999999999998899e-05
+      ],
+      "start": [
+        -13.875,
+        -9.999999999998899e-05
+      ],
+      "end": [
+        -12.0001,
+        -1.875
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.loft",
+    "params": {
+      "sections": [
+        {
+          "sketch": "sk_pegslot0_3"
+        },
+        {
+          "sketch": "sk_pegslot1_3"
+        }
+      ],
+      "operation": "cut",
+      "targets": [
+        "ujoint_center"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -0.0,
+          -4.2,
+          0.0
+        ],
+        "x_dir": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "y_dir": [
+          1.0,
+          -0.0,
+          0.0
+        ]
+      },
+      "name": "sk_12"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -12.010000000000002,
+          -3.05
+        ],
+        [
+          -1.9399999999999995,
+          -3.05
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -1.9399999999999995,
+        -0.009999999999999787
+      ],
+      "start": [
+        -1.9399999999999995,
+        -3.05
+      ],
+      "end": [
+        1.1000000000000005,
+        -0.009999999999999787
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          1.1000000000000005,
+          -0.009999999999999787
+        ],
+        [
+          1.1000000000000005,
+          0.009999999999999787
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -1.9399999999999995,
+        0.009999999999999787
+      ],
+      "start": [
+        1.1000000000000005,
+        0.009999999999999787
+      ],
+      "end": [
+        -1.9399999999999995,
+        3.05
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -1.9399999999999995,
+          3.05
+        ],
+        [
+          -12.010000000000002,
+          3.05
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -12.010000000000002,
+        0.009999999999999787
+      ],
+      "start": [
+        -12.010000000000002,
+        3.05
+      ],
+      "end": [
+        -15.05,
+        0.009999999999999787
+      ]
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -15.05,
+          0.009999999999999787
+        ],
+        [
+          -15.05,
+          -0.009999999999999787
+        ]
+      ],
+      "closed": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.arc.center_point",
+    "params": {
+      "center": [
+        -12.010000000000002,
+        -0.009999999999999787
+      ],
+      "start": [
+        -15.05,
+        -0.009999999999999787
+      ],
+      "end": [
+        -12.010000000000002,
+        -3.05
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_12",
+      "distance": 10.0,
+      "operation": "cut",
+      "direction": "positive",
+      "targets": [
+        "ujoint_center"
+      ]
+    }
+  },
+  {
+    "command": "appearance.assign",
+    "params": {
+      "bodies": [
+        "ujoint_center"
+      ],
+      "color": "#1f2124",
+      "pbr": {
+        "metallic": 0.0,
+        "roughness": 0.55,
+        "dielectric_ior": 1.5
+      }
+    }
+  }
+]
