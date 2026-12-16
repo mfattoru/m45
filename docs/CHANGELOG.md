@@ -8,7 +8,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+#### Added
+- 3-piece interlocking bottom enclosure cover & under-beam wire duct ([`cad/solidcraft/bottom_cover.py`](../cad/solidcraft/bottom_cover.py)): `bottom_cover_sector` (`2×`), `bottom_cover_backpack` (`1×`, with chamfered `36×24 mm` wire exit slot + `2×` M3 insert bosses), and `bottom_cable_duct` (`1×`, routing under the Left `2040` beam into `backpack_bottom`'s `36×16 mm` bottom service slot with `7 mm` table clearance above feet).
+- Printable DIN-rail adapter mounts ([`cad/solidcraft/din_mounts.py`](../cad/solidcraft/din_mounts.py)) bolted to `14×` [`External Cad Parts/din_clip_heat_insert.step`](../External%20Cad%20Parts/din_clip_heat_insert.step) clips (`51.0 mm` M3 pitch, `z_s = 16.1 mm` datum): `din_mount_lrs200`, `din_mount_pmt200`, `din_mount_octopus`, `din_mount_rpi4`, `din_mount_ws7040`, and `din_mount_cpap_driver`.
+- Extracted `External Cad Parts/PMT-xxV200W2Bx_assy_asm.stp` from archive.
+
+#### Changed
+- Replaced all dummy backpack electronics boxes in [`cad/solidcraft/assembly.py`](../cad/solidcraft/assembly.py) with real CAD STEP files (`lrs 200 24.step`, `PMT-xxV200W2Bx_assy_asm.stp`, `SSR.step` with native metal DIN mount, `Octopus_Pro - beta.stp`, `Raspberry Pi 4 Model B.STEP`, `10WS7040.step`, and `CPAP driver enclosure.step`).
+- Replaced `lrs 200 24.step`'s Voron `LRS PSU Bracket` + `PSU_Stabilizer` with low-profile `din_mount_lrs200` + `2× din_clip_heat_insert`, keeping `14.9 mm` cover clearance and avoiding backplate interference.
+- Updated [`cad/solidcraft/backpack.py`](../cad/solidcraft/backpack.py) layout coordinates (`SSR` above AC inlet, `PMT-200`, `CPAP driver`, `WS7040`) and aligned `backpack_top` `Ø23 mm` CPAP exit collar (`x = 62.4 mm`, `z_s = 35.6 mm`) directly with `10WS7040.step`'s outlet nozzle.
+- Redesigned electronics backpack (`cad/solidcraft/backpack.py`, `assembly.py`) to move dual `580 mm` TS35×7.5 DIN rails (`x = ±65 mm`) inside the shell cavity and integrate monolithic tapered `50 mm` 2040 spacers (`196 mm` vertex-clearing nose, `6× M5` frame mounts, `45°` gussets) directly into `backpack_bottom` and `backpack_top` (`226×116×200 mm` standing print orientation, `SECTION_H = 200 mm`).
+- Added Voron AdamsTech / JR-101-1F combo AC inlet+switch snap-in cutout (right wall) and `2×` Voron snap-in keystone pockets for USB + RJ45 Ethernet (left wall) on `backpack_bottom` (from `External Cad Parts/keystone and ac outlet skirts.step`), shifting PSUs/Octopus/RPi/WS7040 cleanly up the internal DIN rails.
+
 #### Removed
+- Removed separate `backpack_din_bracket` parts and external triple-DIN-rail standoffs.
 - Removed `vertex_accent_inlay` plates and front spine accent pockets from `vertex_lower` / `vertex_upper` and `m45_assembly`.
 
 ### 2026-12-14 — SolidCraft CAD & M45-270/9mm Upgrade (`e2faaa4`, `604fca2`)

@@ -9,7 +9,7 @@ have not been counted.
 
 This version of the BOM reflects the updated 600 mm vertical /
 270 mm horizontal frame with the 270 mm bed (`bed final v1.1.step`)
-and 300 mm center-to-center diagonal arms.
+and 290 mm center-to-center diagonal arms.
 
 
 ### Frame
@@ -28,7 +28,7 @@ and 300 mm center-to-center diagonal arms.
 - Optical endstops (3) ("RAMPS 1.4" module, 33.12x10.13 mm board, 19 mm M3 hole spacing)
 - SeeMeCNC aluminum delta joint barbells (6, sold as a set)
 - Extension springs - 0.8 mm wire diameter, 6 mm OD, 25 mm length (6)
-- 280 mm carbon fiber tubes, 6 mm OD, 4 mm ID (6) (for 300 mm center-to-center arm length with `ballcupend.scad` `ao=10`)
+- 270 mm carbon fiber tubes, 6 mm OD, 4 mm ID (6) (for 290 mm center-to-center arm length with `ballcupend.scad` `ao=10`)
 - Printed delta arm ball-cup rod ends (12)
 
 ### Effector
@@ -39,9 +39,16 @@ and 300 mm center-to-center diagonal arms.
 
 ### Part Cooling
 
-- WS9290 CPAP blower with controller board (1)
+- BTT Universal Turbo Kit (WS7040 24V centrifugal blower + driver PCB) (1) *(note: optional WS9290 upgrade supported externally if desired)*
 - 19mm ID CPAP hose (1)
 - 15mm ID CPAP hose (2, 550 mm each)
+
+### Feet
+
+- Voron rubber amplifier feet, Ø30×20 mm (3, direct-mounted to outer M5 tapped 2040 holes)
+- Printed `foot_sleeve` M5 crush limiters (3)
+- 30mm M5 socket head screws (3, through rubber foot + crush sleeve into 2040 column)
+- M5 washers (3, inside rubber foot bore)
 
 ### Bed
 
@@ -79,4 +86,27 @@ and 300 mm center-to-center diagonal arms.
 
 ### Electronics and wiring
 
-- Not yet documented
+- BTT Octopus Pro mainboard (`160 × 100 mm`, 7+ stepper drivers for 6× AWD + extruder) (1)
+- Raspberry Pi 4 host SBC (1)
+- MeanWell LRS-200-24 24V 200W PSU (1, `215 × 115 × 30 mm`)
+- Delta PMT-36V200W2BR 36V 200W PSU (1, `159 × 97 × 30 mm`)
+- Omron G3NA SSR (1, `58 × 43 × 27 mm`, AC bed control)
+- AdamsTech / JR-101-1F combo fused+switched IEC C14 AC inlet (1, Voron snap-in `47.2 × 26.4 mm` cutout in `backpack_bottom` right wall)
+- Keystone snap-in couplers: 1× USB passthrough + 1× RJ45 Ethernet (2, Voron keystone pockets in `backpack_bottom` left wall)
+- 6015 24V cooling fan (`50 mm` hole pitch, mounts on `backpack_cover_mid` over Octopus Pro) (1)
+- Backpack & internal dual-DIN-rail mounting hardware:
+  - 580 mm × 35 mm × 7.5 mm (TS35×7.5) slotted steel DIN rails (2, `din rail.step` spliced to 580 mm, internal at `x = ±65 mm`, flush inside backpack cavity)
+  - Printed `din_clip_heat_insert` (`spring_din_clip_heat_insert v3`, 14) + `28×` M3×5×4 mm heat-set inserts + `28×` M3×8 countersunk screws
+  - Printed `din_mount_*` adapters (`din_mount_lrs200`, `din_mount_pmt200`, `din_mount_octopus`, `din_mount_rpi4`, `din_mount_ws7040`, `din_mount_cpap_driver`; SSR uses its included metal DIN mount)
+  - M3/M4 heat-set inserts for PCB/blower standoffs (`4×` M3 for Octopus, `4×` M2.5 for RPi 4, `3×` M4 for WS7040)
+  - M5×10 / M5×12 socket head screws + M5 T-nuts (12, mounts integrated 50 mm spacers on `backpack_bottom` and `backpack_top` to Left horizontal 2040 beams)
+  - M5×7×5 mm heat-set inserts + M5×10 screws (4, anchors ends of both internal DIN rails into integrated spacers)
+  - M5×8 countersunk screws + M5 DIN-rail slide/T-nuts (8, flush rear tie-points on `backpack_bottom`, `backpack_mid`, `backpack_top`)
+  - M3×5×4 mm heat-set inserts (12, corner cover bosses in shells)
+  - M3×8 countersunk screws (12, outer covers to shells)
+  - M4×6 / M3×6 / M2.5×6 screws (mounting electronics onto DIN-rail clips; *keep LRS-200-24 / PMT screw depth ≤ 3 mm into PSU chassis!*)
+- Bottom cover & under-beam wire duct hardware:
+  - M5×10 socket head screws + M5 T-nuts (6, mounts 3× bottom cover sectors to bottom 2040 beams)
+  - M5×12 socket head screws + M5 T-nuts (2, clamps `bottom_cable_duct` + `bottom_cover_backpack` to Left 2040 beam)
+  - M3×5×4 mm heat-set inserts (2, top bosses of `bottom_cover_backpack`)
+  - M3×8 socket head screws (2, front mounting ears of `bottom_cable_duct`)

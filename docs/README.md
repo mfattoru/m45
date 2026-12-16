@@ -18,11 +18,12 @@ M45 is an All-Wheel-Drive (AWD) linear-rail delta 3D printer featuring twin NEMA
 | **Linear Motion** | 3× 500 mm MGN12C rails (25 mm pitch M3 mounting) |
 | **Drivetrain (AWD)** | 6× 42-34 0.8 A NEMA17 steppers (24 mm shaft), 3× 1200 mm × 9 mm GT2 belts |
 | **Pulleys & Idlers** | 6× 16T GT2 pulleys (9 mm), 3× 20T GT2 toothed idlers (9 mm), 6× 695ZZ (5×13×4) double-shear bearings |
-| **Diagonal Arms** | 300 mm center-to-center: 6× 280 mm Ø6×4 mm carbon fiber tubes + 12× printed `rod_end` (`ao = 10 mm`) + 6× SeeMeCNC barbells + 6× extension springs |
+| **Diagonal Arms** | 290 mm center-to-center: 6× 270 mm Ø6×4 mm carbon fiber tubes + 12× printed `rod_end` (`ao = 10 mm`) + 6× SeeMeCNC barbells + 6× extension springs |
 | **Effector & Hotend** | 3 mm CNC aluminum top `plate` & `lower_plate` (`eho = 24 mm`), `lower_plate_insert`, cooling `skirt`, Mellow NF-Crazy-Volcano (`VolcoMosq`) hotend + 9 mm Volcano extender, Delta 5V 2510 fan |
-| **Part Cooling** | WS9290 CPAP blower, 1× 19 mm ID CPAP hose, 2× 550 mm × 15 mm ID CPAP hoses |
+| **Part Cooling** | BTT Universal Turbo Kit (WS7040 24V blower + driver PCB), 1× 19 mm ID CPAP hose, 2× 550 mm × 15 mm ID CPAP hoses |
 | **Bed & Mounting** | 270 mm × 8 mm bed (`bed final v1.1.step`) on 3× Maxwell `kinematic_bed_mount` (6× Ø3×20 mm steel dowel pins, 3× M3 DIN 1587 acorn nuts, 3× Ø8×3 mm magnets) |
 | **Deck Covers & Purge** | 2× `bed_corner_cover` + 1× `bed_corner_cover_left` (37.6×8.4 mm nozzle brush tray + Ø6×3 mm magnetic plinth) + removable magnetic `purge_bucket` |
+| **Feet & Electronics** | 3× Voron Ø30×20 mm rubber amp feet (`foot_sleeve` M5 crush limiters); Left-side 50 mm integrated-spacer dual-internal-DIN-rail Flat-Twin backpack (`2× 580 mm TS35×7.5` slotted `din rail.step` rails inside cavity at `x = ±65 mm`, `backpack_bottom/mid/top` + hex covers) housing LRS-200-24, PMT-36V200W2BR, Omron SSR, AdamsTech / JR-101-1F AC inlet, 2× Voron keystones (USB + Ethernet), BTT Octopus Pro, Raspberry Pi 4, and WS7040 CPAP |
 
 ---
 
@@ -55,7 +56,7 @@ m45/
 
 ## CAD Parts Catalog
 
-All 19 build targets defined in [`cad/build.py`](../cad/build.py):
+All 29 build targets defined in [`cad/build.py`](../cad/build.py):
 
 | Part Target | SolidCraft Module | Legacy `.scad` Origin | Qty | Key Parameters |
 |---|---|---|---|---|
@@ -76,7 +77,17 @@ All 19 build targets defined in [`cad/build.py`](../cad/build.py):
 | `bed_corner_cover` | `cad.solidcraft.bed_corner_cover` | *Custom* | 2 | `sl=270`, `thickness=3.0`, `r_inner=128.0`, `screw_d=5.3`, `lip_height=22.5`, `bed_gap=3.0` (`r_lip_in=138.0`), `lip_top_w=3.0`, `r_slope_out=162.0`, `styled=True` |
 | `bed_corner_cover_left` | `cad.solidcraft.bed_corner_cover` | *Custom* | 1 | Same as `bed_corner_cover` (`with_purge_station=True`) + `37.6×8.4` mm brush tray, `Ø6×3` magnetic plinth & purge bay |
 | `purge_bucket` | `cad.solidcraft.purge_bucket` | *Custom* | 1 | 5-sided removable drop-in bucket (`2 mm` walls, `4 mm` floor, `18 mm` tall) with 2× `Ø6×3` mm magnets |
-| `m45_assembly` | `cad.solidcraft.assembly` | `m45.scad` | 1 | `h=600`, `d=355.09`, `bd=270`, `sl=270`, `arm_length=300`, `eho=24`, `belt_width=9` |
+| `foot_sleeve` | `cad.solidcraft.foot_sleeve` | *Custom* | 3 | `od=10.3`, `id_hole=5.3`, `height=5.0`, `chamfer=0.4` (M5 crush limiter for `Ø30×20` Voron amp feet) |
+| `backpack_bottom` | `cad.solidcraft.backpack` | *Custom* | 1 | `226×116×200 mm` standing-print lower shell with integrated `50 mm` tapered spacer (`196 mm` nose, `6× M5` frame bolts), Voron AdamsTech AC inlet+switch cutout, and `2×` Voron keystone pockets (USB + Ethernet) |
+| `backpack_mid` | `cad.solidcraft.backpack` | *Custom* | 1 | `226×200×66 mm` flat-back mid shell (`4×` flush M5 DIN mounts, side wire slots) |
+| `backpack_top` | `cad.solidcraft.backpack` | *Custom* | 1 | `226×116×200 mm` standing-print upper shell with integrated `50 mm` tapered spacer (`6× M5` frame bolts), top `Ø23` CPAP port, side wire slots |
+| `backpack_cover_bottom` | `cad.solidcraft.backpack` | *Custom* | 1 | `226×200×4 mm` hex-vented rear cover (`backpack_bottom`) |
+| `backpack_cover_mid` | `cad.solidcraft.backpack` | *Custom* | 1 | `226×200×4 mm` hex-vented rear cover with `6015` fan mount |
+| `backpack_cover_top` | `cad.solidcraft.backpack` | *Custom* | 1 | `226×200×4 mm` hex-vented rear cover with WS7040 intake grille |
+| `bottom_cover_sector` | `cad.solidcraft.bottom_cover` | *Custom* | 2 | `~250×134×8 mm` 120° solid bottom cover sector with 45° beveled miter seams & `2× M5` beam mounts |
+| `bottom_cover_backpack` | `cad.solidcraft.bottom_cover` | *Custom* | 1 | Backpack-side `120°` bottom cover sector with `36×24 mm` chamfered wire slot, `2× M3` insert bosses, `2× M5` duct bores |
+| `bottom_cable_duct` | `cad.solidcraft.bottom_cover` | *Custom* | 1 | `80×153×20 mm` under-beam cable duct to `backpack_bottom` `36×16 mm` bottom slot (`7 mm` ground clearance) |
+| `m45_assembly` | `cad.solidcraft.assembly` | `m45.scad` | 1 | `h=600`, `d=355.09`, `bd=270`, `sl=270`, `arm_length=290`, `eho=24`, `belt_width=9` |
 
 *(Note: `barbell` is machined aluminum hardware and `plate` / `lower_plate` are 3 mm CNC aluminum plates in the BOM; SolidCraft models are provided for assembly, clearance checks, and prototyping.)*
 

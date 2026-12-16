@@ -1,0 +1,1042 @@
+[
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "width",
+      "expression": "230.0",
+      "unit": "mm",
+      "comment": "Backpack outer width"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "section_h",
+      "expression": "200.0",
+      "unit": "mm",
+      "comment": "Section height"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "shell_depth",
+      "expression": "78.0",
+      "unit": "mm",
+      "comment": "Shell depth from outer backplate to cover seat"
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 230.0,
+      "width": 200.0,
+      "height": 6.0,
+      "corner": [
+        -115.0,
+        0.0,
+        0.0
+      ],
+      "operation": "new",
+      "body_name": "backpack_mid"
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 6.0,
+      "width": 200.0,
+      "height": 72.0,
+      "corner": [
+        -115.0,
+        0.0,
+        6.0
+      ],
+      "operation": "join",
+      "targets": [
+        "backpack_mid"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 6.0,
+      "width": 200.0,
+      "height": 72.0,
+      "corner": [
+        109.0,
+        0.0,
+        6.0
+      ],
+      "operation": "join",
+      "targets": [
+        "backpack_mid"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 5.4,
+      "height": 7.0,
+      "base": [
+        -65.0,
+        30.0,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "backpack_mid"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 10.6,
+      "top_diameter": 5.4,
+      "height": 2.6,
+      "base": [
+        -65.0,
+        30.0,
+        -0.2
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "backpack_mid"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 5.4,
+      "height": 7.0,
+      "base": [
+        -65.0,
+        170.0,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "backpack_mid"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 10.6,
+      "top_diameter": 5.4,
+      "height": 2.6,
+      "base": [
+        -65.0,
+        170.0,
+        -0.2
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "backpack_mid"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 5.4,
+      "height": 7.0,
+      "base": [
+        65.0,
+        30.0,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "backpack_mid"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 10.6,
+      "top_diameter": 5.4,
+      "height": 2.6,
+      "base": [
+        65.0,
+        30.0,
+        -0.2
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "backpack_mid"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 5.4,
+      "height": 7.0,
+      "base": [
+        65.0,
+        170.0,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "backpack_mid"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 10.6,
+      "top_diameter": 5.4,
+      "height": 2.6,
+      "base": [
+        65.0,
+        170.0,
+        -0.2
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "backpack_mid"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 11.0,
+      "width": 11.0,
+      "height": 15.0,
+      "corner": [
+        -109.0,
+        3.0,
+        63.0
+      ],
+      "operation": "join",
+      "targets": [
+        "backpack_mid"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          3.0,
+          0.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_mid_boss_gusset_-103_8"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -109.0,
+          52.0
+        ],
+        [
+          -109.0,
+          63.0
+        ],
+        [
+          -98.0,
+          63.0
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_mid_boss_gusset_-103_8",
+      "distance": 11.0,
+      "operation": "join",
+      "direction": "negative",
+      "targets": [
+        "backpack_mid"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 4.6,
+      "height": 9.0,
+      "base": [
+        -103.5,
+        8.5,
+        69.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "backpack_mid"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 11.0,
+      "width": 11.0,
+      "height": 15.0,
+      "corner": [
+        98.0,
+        3.0,
+        63.0
+      ],
+      "operation": "join",
+      "targets": [
+        "backpack_mid"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          3.0,
+          0.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_mid_boss_gusset_103_8"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          109.0,
+          52.0
+        ],
+        [
+          109.0,
+          63.0
+        ],
+        [
+          98.0,
+          63.0
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_mid_boss_gusset_103_8",
+      "distance": 11.0,
+      "operation": "join",
+      "direction": "negative",
+      "targets": [
+        "backpack_mid"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 4.6,
+      "height": 9.0,
+      "base": [
+        103.5,
+        8.5,
+        69.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "backpack_mid"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 11.0,
+      "width": 11.0,
+      "height": 15.0,
+      "corner": [
+        -109.0,
+        94.5,
+        63.0
+      ],
+      "operation": "join",
+      "targets": [
+        "backpack_mid"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          94.5,
+          0.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_mid_boss_gusset_-103_100"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -109.0,
+          52.0
+        ],
+        [
+          -109.0,
+          63.0
+        ],
+        [
+          -98.0,
+          63.0
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_mid_boss_gusset_-103_100",
+      "distance": 11.0,
+      "operation": "join",
+      "direction": "negative",
+      "targets": [
+        "backpack_mid"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 4.6,
+      "height": 9.0,
+      "base": [
+        -103.5,
+        100.0,
+        69.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "backpack_mid"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 11.0,
+      "width": 11.0,
+      "height": 15.0,
+      "corner": [
+        98.0,
+        94.5,
+        63.0
+      ],
+      "operation": "join",
+      "targets": [
+        "backpack_mid"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          94.5,
+          0.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_mid_boss_gusset_103_100"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          109.0,
+          52.0
+        ],
+        [
+          109.0,
+          63.0
+        ],
+        [
+          98.0,
+          63.0
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_mid_boss_gusset_103_100",
+      "distance": 11.0,
+      "operation": "join",
+      "direction": "negative",
+      "targets": [
+        "backpack_mid"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 4.6,
+      "height": 9.0,
+      "base": [
+        103.5,
+        100.0,
+        69.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "backpack_mid"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 11.0,
+      "width": 11.0,
+      "height": 15.0,
+      "corner": [
+        -109.0,
+        186.0,
+        63.0
+      ],
+      "operation": "join",
+      "targets": [
+        "backpack_mid"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          186.0,
+          0.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_mid_boss_gusset_-103_191"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -109.0,
+          52.0
+        ],
+        [
+          -109.0,
+          63.0
+        ],
+        [
+          -98.0,
+          63.0
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_mid_boss_gusset_-103_191",
+      "distance": 11.0,
+      "operation": "join",
+      "direction": "negative",
+      "targets": [
+        "backpack_mid"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 4.6,
+      "height": 9.0,
+      "base": [
+        -103.5,
+        191.5,
+        69.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "backpack_mid"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 11.0,
+      "width": 11.0,
+      "height": 15.0,
+      "corner": [
+        98.0,
+        186.0,
+        63.0
+      ],
+      "operation": "join",
+      "targets": [
+        "backpack_mid"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          186.0,
+          0.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_mid_boss_gusset_103_191"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          109.0,
+          52.0
+        ],
+        [
+          109.0,
+          63.0
+        ],
+        [
+          98.0,
+          63.0
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_mid_boss_gusset_103_191",
+      "distance": 11.0,
+      "operation": "join",
+      "direction": "negative",
+      "targets": [
+        "backpack_mid"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 4.6,
+      "height": 9.0,
+      "base": [
+        103.5,
+        191.5,
+        69.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "backpack_mid"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 2.8,
+      "width": 4.0,
+      "height": 24.4,
+      "corner": [
+        -113.4,
+        -0.5,
+        25.8
+      ],
+      "operation": "cut",
+      "targets": [
+        "backpack_mid"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 2.8,
+      "width": 4.0,
+      "height": 24.4,
+      "corner": [
+        110.6,
+        -0.5,
+        25.8
+      ],
+      "operation": "cut",
+      "targets": [
+        "backpack_mid"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 24.4,
+      "width": 4.0,
+      "height": 2.8,
+      "corner": [
+        -42.2,
+        -0.5,
+        1.6
+      ],
+      "operation": "cut",
+      "targets": [
+        "backpack_mid"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 24.4,
+      "width": 4.0,
+      "height": 2.8,
+      "corner": [
+        17.8,
+        -0.5,
+        1.6
+      ],
+      "operation": "cut",
+      "targets": [
+        "backpack_mid"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 2.8,
+      "width": 4.0,
+      "height": 24.4,
+      "corner": [
+        -113.4,
+        196.5,
+        25.8
+      ],
+      "operation": "cut",
+      "targets": [
+        "backpack_mid"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 2.8,
+      "width": 4.0,
+      "height": 24.4,
+      "corner": [
+        110.6,
+        196.5,
+        25.8
+      ],
+      "operation": "cut",
+      "targets": [
+        "backpack_mid"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 24.4,
+      "width": 4.0,
+      "height": 2.8,
+      "corner": [
+        -42.2,
+        196.5,
+        1.6
+      ],
+      "operation": "cut",
+      "targets": [
+        "backpack_mid"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 24.4,
+      "width": 4.0,
+      "height": 2.8,
+      "corner": [
+        17.8,
+        196.5,
+        1.6
+      ],
+      "operation": "cut",
+      "targets": [
+        "backpack_mid"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          -115.0,
+          100.0,
+          78.0
+        ],
+        "x_dir": [
+          0.707106781,
+          0.0,
+          -0.707106781
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_7"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        2.121320343559643,
+        101.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_7",
+      "distance": 4.242640687119286,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "backpack_mid"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          115.0,
+          100.0,
+          78.0
+        ],
+        "x_dir": [
+          0.707106781,
+          0.0,
+          -0.707106781
+        ],
+        "y_dir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "name": "sk_8"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        2.121320343559643,
+        101.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_8",
+      "distance": 4.242640687119286,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "backpack_mid"
+      ]
+    }
+  },
+  {
+    "command": "appearance.assign",
+    "params": {
+      "bodies": [
+        "backpack_mid"
+      ],
+      "color": "#1f2124",
+      "pbr": {
+        "metallic": 0.0,
+        "roughness": 0.55,
+        "dielectric_ior": 1.5
+      }
+    }
+  }
+]

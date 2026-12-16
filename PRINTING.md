@@ -10,6 +10,18 @@
 - Carriage from `carriage.scad` (3)
 - Carriage belt cover from `belt_cover.scad` (3)
 - Ball cup end from out-of-tree `ballcupend.scad` (12)
+- `foot_sleeve` M5 crush limiter from `cad/solidcraft/foot_sleeve.py` (3)
+- Modular Left-side Flat-Twin backpack from `cad/solidcraft/backpack.py`:
+  - `backpack_bottom` (1, `226 × 116 × 200 mm`, prints standing on bottom end cap; integrated 50 mm spacer, AdamsTech AC inlet + 2× keystone pockets)
+  - `backpack_mid` (1, `226 × 200 × 66 mm`, prints flat on backplate)
+  - `backpack_top` (1, `226 × 116 × 200 mm`, prints standing on top end cap; integrated 50 mm spacer + top `Ø23` CPAP port)
+  - `backpack_cover_bottom` (1, `226 × 200 × 4 mm`)
+  - `backpack_cover_mid` (1, `226 × 200 × 4 mm`, with `6015` fan mount)
+  - `backpack_cover_top` (1, `226 × 200 × 4 mm`, with WS7040 intake grille)
+- 3-piece interlocking bottom cover & under-beam cable duct from `cad/solidcraft/bottom_cover.py`:
+  - `bottom_cover_sector` (2, `~250 × 134 × 8 mm`, prints flat on bottom face with ribs facing up, zero supports)
+  - `bottom_cover_backpack` (1, `~250 × 134 × 9 mm`, prints flat on bottom face with wire slot & M3 insert bosses facing up, zero supports)
+  - `bottom_cable_duct` (1, `80 × 153 × 20 mm`, prints flat on bottom floor with U-channel walls facing up)
 
 Effector parts pending release are missing from the above list.
 Likewise are a number of cosmetic and quality-of-life parts for

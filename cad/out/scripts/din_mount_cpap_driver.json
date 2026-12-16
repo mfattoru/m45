@@ -1,0 +1,375 @@
+[
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 66.0,
+      "width": 60.0,
+      "height": 4.0,
+      "corner": [
+        -33.0,
+        -30.0,
+        0.0
+      ],
+      "operation": "new",
+      "body_name": "din_mount_cpap_driver"
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 3.0,
+      "width": 11.0,
+      "height": 3.0,
+      "corner": [
+        22.3,
+        -30.0,
+        4.0
+      ],
+      "operation": "join",
+      "targets": [
+        "din_mount_cpap_driver"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 3.0,
+      "width": 11.0,
+      "height": 3.0,
+      "corner": [
+        22.3,
+        19.0,
+        4.0
+      ],
+      "operation": "join",
+      "targets": [
+        "din_mount_cpap_driver"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 47.3,
+      "width": 3.0,
+      "height": 3.0,
+      "corner": [
+        -22.0,
+        -30.0,
+        4.0
+      ],
+      "operation": "join",
+      "targets": [
+        "din_mount_cpap_driver"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 47.3,
+      "width": 3.0,
+      "height": 3.0,
+      "corner": [
+        -22.0,
+        27.0,
+        4.0
+      ],
+      "operation": "join",
+      "targets": [
+        "din_mount_cpap_driver"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.4,
+      "height": 5.0,
+      "base": [
+        -25.21,
+        -10.0,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_cpap_driver"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 3.4,
+      "top_diameter": 6.4,
+      "height": 1.6,
+      "base": [
+        -25.21,
+        -10.0,
+        2.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_cpap_driver"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.4,
+      "height": 5.0,
+      "base": [
+        25.79,
+        -10.0,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_cpap_driver"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 3.4,
+      "top_diameter": 6.4,
+      "height": 1.6,
+      "base": [
+        25.79,
+        -10.0,
+        2.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_cpap_driver"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.4,
+      "height": 5.0,
+      "base": [
+        -25.21,
+        10.0,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_cpap_driver"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 3.4,
+      "top_diameter": 6.4,
+      "height": 1.6,
+      "base": [
+        -25.21,
+        10.0,
+        2.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_cpap_driver"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.4,
+      "height": 5.0,
+      "base": [
+        25.79,
+        10.0,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_cpap_driver"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 3.4,
+      "top_diameter": 6.4,
+      "height": 1.6,
+      "base": [
+        25.79,
+        10.0,
+        2.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_cpap_driver"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 2.6,
+      "height": 5.0,
+      "base": [
+        -18.15,
+        -23.15,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_cpap_driver"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 5.0,
+      "height": 2.5,
+      "base": [
+        -18.15,
+        -23.15,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_cpap_driver"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 2.6,
+      "height": 5.0,
+      "base": [
+        18.15,
+        -23.15,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_cpap_driver"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 5.0,
+      "height": 2.5,
+      "base": [
+        18.15,
+        -23.15,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_cpap_driver"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 2.6,
+      "height": 5.0,
+      "base": [
+        -18.15,
+        23.15,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_cpap_driver"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 5.0,
+      "height": 2.5,
+      "base": [
+        -18.15,
+        23.15,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_cpap_driver"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 2.6,
+      "height": 5.0,
+      "base": [
+        18.15,
+        23.15,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_cpap_driver"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 5.0,
+      "height": 2.5,
+      "base": [
+        18.15,
+        23.15,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_cpap_driver"
+      ]
+    }
+  },
+  {
+    "command": "appearance.assign",
+    "params": {
+      "bodies": [
+        "din_mount_cpap_driver"
+      ],
+      "color": "#1f2124",
+      "pbr": {
+        "metallic": 0.0,
+        "roughness": 0.55,
+        "dielectric_ior": 1.5
+      }
+    }
+  }
+]

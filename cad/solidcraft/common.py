@@ -152,7 +152,7 @@ class Mat4:
         )
 
     def flat16(self) -> list[float]:
-        return [round(v, 9) for row in self.m for v in row]
+        return [round(v, 12) for row in self.m for v in row]
 
     def sketch_plane(self) -> tuple[dict[str, Any], bool]:
         """Return (plane_dict, flipped_normal) for sketch.create.

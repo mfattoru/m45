@@ -1,0 +1,324 @@
+[
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 81.0,
+      "width": 166.0,
+      "height": 5.0,
+      "corner": [
+        -48.0,
+        -83.0,
+        0.0
+      ],
+      "operation": "new",
+      "body_name": "din_mount_lrs200"
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 53.0,
+      "width": 72.0,
+      "height": 6.0,
+      "corner": [
+        -34.0,
+        -36.0,
+        -0.5
+      ],
+      "operation": "cut",
+      "targets": [
+        "din_mount_lrs200"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.4,
+      "height": 6.0,
+      "base": [
+        -40.21,
+        -50.0,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_lrs200"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 3.4,
+      "top_diameter": 6.4,
+      "height": 1.6,
+      "base": [
+        -40.21,
+        -50.0,
+        3.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_lrs200"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.4,
+      "height": 6.0,
+      "base": [
+        10.79,
+        -50.0,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_lrs200"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 3.4,
+      "top_diameter": 6.4,
+      "height": 1.6,
+      "base": [
+        10.79,
+        -50.0,
+        3.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_lrs200"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.4,
+      "height": 6.0,
+      "base": [
+        -40.21,
+        50.0,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_lrs200"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 3.4,
+      "top_diameter": 6.4,
+      "height": 1.6,
+      "base": [
+        -40.21,
+        50.0,
+        3.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_lrs200"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.4,
+      "height": 6.0,
+      "base": [
+        10.79,
+        50.0,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_lrs200"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 3.4,
+      "top_diameter": 6.4,
+      "height": 1.6,
+      "base": [
+        10.79,
+        50.0,
+        3.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_lrs200"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 4.4,
+      "height": 6.0,
+      "base": [
+        -25.0,
+        -75.0,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_lrs200"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 8.2,
+      "height": 3.0,
+      "base": [
+        -25.0,
+        -75.0,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_lrs200"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 4.4,
+      "height": 6.0,
+      "base": [
+        25.0,
+        -75.0,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_lrs200"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 8.2,
+      "height": 3.0,
+      "base": [
+        25.0,
+        -75.0,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_lrs200"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 4.4,
+      "height": 6.0,
+      "base": [
+        -25.0,
+        75.0,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_lrs200"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 8.2,
+      "height": 3.0,
+      "base": [
+        -25.0,
+        75.0,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_lrs200"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 4.4,
+      "height": 6.0,
+      "base": [
+        25.0,
+        75.0,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_lrs200"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 8.2,
+      "height": 3.0,
+      "base": [
+        25.0,
+        75.0,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_lrs200"
+      ]
+    }
+  },
+  {
+    "command": "appearance.assign",
+    "params": {
+      "bodies": [
+        "din_mount_lrs200"
+      ],
+      "color": "#1f2124",
+      "pbr": {
+        "metallic": 0.0,
+        "roughness": 0.55,
+        "dielectric_ior": 1.5
+      }
+    }
+  }
+]

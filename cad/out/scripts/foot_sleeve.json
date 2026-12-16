@@ -1,0 +1,131 @@
+[
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "od",
+      "expression": "10.3",
+      "unit": "mm",
+      "comment": "Outer diameter fitting vertex_lower hd2=10.6 mm bore"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "id_hole",
+      "expression": "5.3",
+      "unit": "mm",
+      "comment": "M5 screw clearance bore"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "height",
+      "expression": "5.0",
+      "unit": "mm",
+      "comment": "Sleeve height matching 5 mm vertex lip"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "chamfer",
+      "expression": "0.4",
+      "unit": "mm",
+      "comment": "45-degree entry bevel"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "name": "sk_foot_sleeve"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          3.05,
+          0.0
+        ],
+        [
+          4.75,
+          0.0
+        ],
+        [
+          5.15,
+          0.4
+        ],
+        [
+          5.15,
+          4.6
+        ],
+        [
+          4.75,
+          5.0
+        ],
+        [
+          3.05,
+          5.0
+        ],
+        [
+          2.65,
+          4.6
+        ],
+        [
+          2.65,
+          0.4
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.revolve",
+    "params": {
+      "sketch": "sk_foot_sleeve",
+      "axis": "Z",
+      "angle": 360.0,
+      "operation": "new",
+      "body_name": "foot_sleeve"
+    }
+  },
+  {
+    "command": "appearance.assign",
+    "params": {
+      "bodies": [
+        "foot_sleeve"
+      ],
+      "color": "#1f2124",
+      "pbr": {
+        "metallic": 0.0,
+        "roughness": 0.55,
+        "dielectric_ior": 1.5
+      }
+    }
+  }
+]

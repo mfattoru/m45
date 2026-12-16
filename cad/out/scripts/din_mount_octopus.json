@@ -1,0 +1,498 @@
+[
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 196.0,
+      "width": 106.0,
+      "height": 4.0,
+      "corner": [
+        -98.0,
+        -53.0,
+        0.0
+      ],
+      "operation": "new",
+      "body_name": "din_mount_octopus"
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 64.0,
+      "width": 78.0,
+      "height": 5.0,
+      "corner": [
+        -32.0,
+        -39.0,
+        -0.5
+      ],
+      "operation": "cut",
+      "targets": [
+        "din_mount_octopus"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 34.0,
+      "width": 34.0,
+      "height": 5.0,
+      "corner": [
+        -82.0,
+        -17.0,
+        -0.5
+      ],
+      "operation": "cut",
+      "targets": [
+        "din_mount_octopus"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 34.0,
+      "width": 34.0,
+      "height": 5.0,
+      "corner": [
+        48.0,
+        -17.0,
+        -0.5
+      ],
+      "operation": "cut",
+      "targets": [
+        "din_mount_octopus"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.4,
+      "height": 5.0,
+      "base": [
+        -90.21000000000001,
+        -30.0,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_octopus"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 3.4,
+      "top_diameter": 6.4,
+      "height": 1.6,
+      "base": [
+        -90.21000000000001,
+        -30.0,
+        2.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_octopus"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.4,
+      "height": 5.0,
+      "base": [
+        -39.21,
+        -30.0,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_octopus"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 3.4,
+      "top_diameter": 6.4,
+      "height": 1.6,
+      "base": [
+        -39.21,
+        -30.0,
+        2.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_octopus"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.4,
+      "height": 5.0,
+      "base": [
+        -90.21000000000001,
+        30.0,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_octopus"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 3.4,
+      "top_diameter": 6.4,
+      "height": 1.6,
+      "base": [
+        -90.21000000000001,
+        30.0,
+        2.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_octopus"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.4,
+      "height": 5.0,
+      "base": [
+        -39.21,
+        30.0,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_octopus"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 3.4,
+      "top_diameter": 6.4,
+      "height": 1.6,
+      "base": [
+        -39.21,
+        30.0,
+        2.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_octopus"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.4,
+      "height": 5.0,
+      "base": [
+        39.79,
+        -30.0,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_octopus"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 3.4,
+      "top_diameter": 6.4,
+      "height": 1.6,
+      "base": [
+        39.79,
+        -30.0,
+        2.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_octopus"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.4,
+      "height": 5.0,
+      "base": [
+        90.78999999999999,
+        -30.0,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_octopus"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 3.4,
+      "top_diameter": 6.4,
+      "height": 1.6,
+      "base": [
+        90.78999999999999,
+        -30.0,
+        2.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_octopus"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.4,
+      "height": 5.0,
+      "base": [
+        39.79,
+        30.0,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_octopus"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 3.4,
+      "top_diameter": 6.4,
+      "height": 1.6,
+      "base": [
+        39.79,
+        30.0,
+        2.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_octopus"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 3.4,
+      "height": 5.0,
+      "base": [
+        90.78999999999999,
+        30.0,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_octopus"
+      ]
+    }
+  },
+  {
+    "command": "solid.cone",
+    "params": {
+      "diameter": 3.4,
+      "top_diameter": 6.4,
+      "height": 1.6,
+      "base": [
+        90.78999999999999,
+        30.0,
+        2.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_octopus"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 8.5,
+      "height": 6.0,
+      "base": [
+        -75.0,
+        -45.0,
+        4.0
+      ],
+      "axis": "Z",
+      "operation": "join",
+      "targets": [
+        "din_mount_octopus"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 4.6,
+      "height": 6.0,
+      "base": [
+        -75.0,
+        -45.0,
+        4.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_octopus"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 8.5,
+      "height": 6.0,
+      "base": [
+        75.0,
+        -45.0,
+        4.0
+      ],
+      "axis": "Z",
+      "operation": "join",
+      "targets": [
+        "din_mount_octopus"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 4.6,
+      "height": 6.0,
+      "base": [
+        75.0,
+        -45.0,
+        4.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_octopus"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 8.5,
+      "height": 6.0,
+      "base": [
+        -75.0,
+        45.0,
+        4.0
+      ],
+      "axis": "Z",
+      "operation": "join",
+      "targets": [
+        "din_mount_octopus"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 4.6,
+      "height": 6.0,
+      "base": [
+        -75.0,
+        45.0,
+        4.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_octopus"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 8.5,
+      "height": 6.0,
+      "base": [
+        75.0,
+        45.0,
+        4.0
+      ],
+      "axis": "Z",
+      "operation": "join",
+      "targets": [
+        "din_mount_octopus"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 4.6,
+      "height": 6.0,
+      "base": [
+        75.0,
+        45.0,
+        4.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "din_mount_octopus"
+      ]
+    }
+  },
+  {
+    "command": "appearance.assign",
+    "params": {
+      "bodies": [
+        "din_mount_octopus"
+      ],
+      "color": "#1f2124",
+      "pbr": {
+        "metallic": 0.0,
+        "roughness": 0.55,
+        "dielectric_ior": 1.5
+      }
+    }
+  }
+]

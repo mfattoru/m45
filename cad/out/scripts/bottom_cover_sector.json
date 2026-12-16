@@ -1,0 +1,452 @@
+[
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "sl",
+      "expression": "270.0",
+      "unit": "mm",
+      "comment": "Horizontal 2040 beam length"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "thickness",
+      "expression": "4.0",
+      "unit": "mm",
+      "comment": "Bottom plate thickness"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_bottom_cover_sector_base",
+      "offset": 0.0
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          0.0,
+          4.618802153517007
+        ],
+        [
+          125.88234059765367,
+          -68.0594010767585
+        ],
+        [
+          100.58072510390556,
+          -111.88308462550214
+        ],
+        [
+          100.58072510390556,
+          -136.09401076758502
+        ],
+        [
+          -100.58072510390556,
+          -136.09401076758502
+        ],
+        [
+          -100.58072510390556,
+          -111.88308462550214
+        ],
+        [
+          -125.88234059765367,
+          -68.0594010767585
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_bottom_cover_sector_base",
+      "distance": 4.0,
+      "operation": "new",
+      "direction": "positive",
+      "body_name": "bottom_cover_sector"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          0.0,
+          2.0
+        ],
+        "x_dir": [
+          0.866025404,
+          -0.5,
+          0.0
+        ],
+        "y_dir": [
+          0.353553391,
+          0.612372436,
+          -0.707106781
+        ]
+      },
+      "name": "sk_2"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        70.0,
+        12.0
+      ],
+      "corner": [
+        170.0,
+        24.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_2",
+      "distance": 30.0,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "bottom_cover_sector"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.1,
+          -0.173205081,
+          2.0
+        ],
+        "x_dir": [
+          0.866025404,
+          0.5,
+          0.0
+        ],
+        "y_dir": [
+          -0.353553391,
+          0.612372436,
+          0.707106781
+        ]
+      },
+      "name": "sk_3"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        -70.0,
+        12.0
+      ],
+      "corner": [
+        30.0,
+        24.0
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_3",
+      "distance": 30.0,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "bottom_cover_sector"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 30.0,
+      "width": 10.0,
+      "height": 6.0,
+      "corner": [
+        -15.0,
+        -2.0,
+        -1.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "bottom_cover_sector"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": {
+        "origin": [
+          0.0,
+          -136.094010768,
+          0.0
+        ],
+        "x_dir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_dir": [
+          0.0,
+          0.707106781,
+          0.707106781
+        ]
+      },
+      "name": "sk_4"
+    }
+  },
+  {
+    "command": "sketch.rectangle.center",
+    "params": {
+      "center": [
+        0.0,
+        0.0
+      ],
+      "corner": [
+        102.58072510390556,
+        0.7071067811865476
+      ]
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_4",
+      "distance": 1.4142135623730951,
+      "operation": "cut",
+      "direction": "symmetric",
+      "targets": [
+        "bottom_cover_sector"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_bottom_cover_sector_rib_-1",
+      "offset": 3.5
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          -4.712812921102035,
+          -14.267949192431123
+        ],
+        [
+          -2.712812921102035,
+          -17.73205080756888
+        ],
+        [
+          -106.63586137523467,
+          -77.73205080756888
+        ],
+        [
+          -108.63586137523467,
+          -74.26794919243112
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_bottom_cover_sector_rib_-1",
+      "distance": 4.5,
+      "operation": "join",
+      "direction": "positive",
+      "targets": [
+        "bottom_cover_sector"
+      ]
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "XY",
+      "name": "sk_bottom_cover_sector_rib_1",
+      "offset": 3.5
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          2.712812921102035,
+          -17.73205080756888
+        ],
+        [
+          4.712812921102035,
+          -14.267949192431123
+        ],
+        [
+          108.63586137523467,
+          -74.26794919243112
+        ],
+        [
+          106.63586137523467,
+          -77.73205080756888
+        ]
+      ],
+      "closed": true,
+      "construction": false,
+      "infer": false
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "sketch": "sk_bottom_cover_sector_rib_1",
+      "distance": 4.5,
+      "operation": "join",
+      "direction": "positive",
+      "targets": [
+        "bottom_cover_sector"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 215.27172275046934,
+      "width": 4.0,
+      "height": 4.5,
+      "corner": [
+        -107.63586137523467,
+        -78.0,
+        3.5
+      ],
+      "operation": "join",
+      "targets": [
+        "bottom_cover_sector"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 5.4,
+      "height": 5.0,
+      "base": [
+        -65.0,
+        -126.09401076758502,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "bottom_cover_sector"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 10.2,
+      "height": 2.5,
+      "base": [
+        -65.0,
+        -126.09401076758502,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "bottom_cover_sector"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 5.4,
+      "height": 5.0,
+      "base": [
+        65.0,
+        -126.09401076758502,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "bottom_cover_sector"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 10.2,
+      "height": 2.5,
+      "base": [
+        65.0,
+        -126.09401076758502,
+        -0.5
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "bottom_cover_sector"
+      ]
+    }
+  },
+  {
+    "command": "appearance.assign",
+    "params": {
+      "bodies": [
+        "bottom_cover_sector"
+      ],
+      "color": "#1f2124",
+      "pbr": {
+        "metallic": 0.0,
+        "roughness": 0.55,
+        "dielectric_ior": 1.5
+      }
+    }
+  }
+]

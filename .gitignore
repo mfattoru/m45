@@ -1,2 +1,13 @@
 .~*.sc.lock
 *.sc.lock
+*.sc.bak
+__pycache__/
+*.py[cod]
+External Cad Parts/Ebox.step
+*.sc.bak
+__pycache__/
+*.py[cod]
+External Cad Parts/Ebox.step
+.DS_Store
+*.pyc
+cad/out/step/m45_assembly.step

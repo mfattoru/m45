@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import json
+import math
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -11,7 +14,7 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from cad.build import OUT_DIR, build_part  # noqa: E402
-from cad.solidcraft.common import eval_solidcraft  # noqa: E402
+from cad.solidcraft.common import SOLIDCRAFT_CLI, eval_solidcraft  # noqa: E402
 
 
 class CadVerificationMixin:
@@ -241,6 +244,140 @@ class TestEffectorSkirt(unittest.TestCase, CadVerificationMixin):
         )
 
 
+class TestFeetAndBackpack(unittest.TestCase, CadVerificationMixin):
+    def _assert_fits_print_bed(self, ev: dict, name: str) -> None:
+        b = ev["bodies"][0]
+        dx = b["bbox"]["max"][0] - b["bbox"]["min"][0]
+        dy = b["bbox"]["max"][1] - b["bbox"]["min"][1]
+        self.assertLessEqual(dx, 240.0, f"{name} X={dx} exceeds 240 mm bed")
+        self.assertLessEqual(dy, 200.0, f"{name} Y={dy} exceeds 200 mm bed")
+
+    def test_foot_sleeve(self) -> None:
+        self.verify_part(
+            "foot_sleeve",
+            expected_bbox_min=(-5.15, -5.15, 0.0),
+            expected_bbox_max=(5.15, 5.15, 5.0),
+            min_volume=230.0,
+            max_volume=330.0,
+        )
+
+    def test_backpack_bottom(self) -> None:
+        ev = self.verify_part(
+            "backpack_bottom",
+            expected_bbox_min=(-115.0, 0.0, 0.0),
+            expected_bbox_max=(115.0, 128.0, 203.0),
+            min_volume=420000.0,
+            max_volume=1100000.0,
+        )
+        self._assert_fits_print_bed(ev, "backpack_bottom")
+
+    def test_backpack_mid(self) -> None:
+        ev = self.verify_part(
+            "backpack_mid",
+            expected_bbox_min=(-115.0, 0.0, 0.0),
+            expected_bbox_max=(115.0, 200.0, 78.0),
+            min_volume=320000.0,
+            max_volume=800000.0,
+        )
+        self._assert_fits_print_bed(ev, "backpack_mid")
+
+    def test_backpack_top(self) -> None:
+        ev = self.verify_part(
+            "backpack_top",
+            expected_bbox_min=(-115.0, 0.0, 0.0),
+            expected_bbox_max=(115.0, 128.0, 203.0),
+            min_volume=420000.0,
+            max_volume=1100000.0,
+        )
+        self._assert_fits_print_bed(ev, "backpack_top")
+
+    def test_backpack_cover_bottom(self) -> None:
+        ev = self.verify_part(
+            "backpack_cover_bottom",
+            expected_bbox_min=(-115.0, 0.0, 0.0),
+            expected_bbox_max=(115.0, 200.0, 5.0),
+            min_volume=60000.0,
+            max_volume=220000.0,
+        )
+        self._assert_fits_print_bed(ev, "backpack_cover_bottom")
+
+    def test_backpack_cover_mid(self) -> None:
+        ev = self.verify_part(
+            "backpack_cover_mid",
+            expected_bbox_min=(-115.0, 0.0, 0.0),
+            expected_bbox_max=(115.0, 200.0, 5.0),
+            min_volume=60000.0,
+            max_volume=220000.0,
+        )
+        self._assert_fits_print_bed(ev, "backpack_cover_mid")
+
+    def test_backpack_cover_top(self) -> None:
+        ev = self.verify_part(
+            "backpack_cover_top",
+            expected_bbox_min=(-115.0, 0.0, 0.0),
+            expected_bbox_max=(115.0, 200.0, 5.0),
+            min_volume=60000.0,
+            max_volume=220000.0,
+        )
+        self._assert_fits_print_bed(ev, "backpack_cover_top")
+
+
+class TestDinMounts(unittest.TestCase, CadVerificationMixin):
+    def test_din_mount_lrs200(self) -> None:
+        self.verify_part(
+            "din_mount_lrs200",
+            expected_bbox_min=(-48.0, -83.0, 0.0),
+            expected_bbox_max=(33.0, 83.0, 5.0),
+            min_volume=25000.0,
+            max_volume=60000.0,
+        )
+
+    def test_din_mount_pmt200(self) -> None:
+        self.verify_part(
+            "din_mount_pmt200",
+            expected_bbox_min=(-42.0, -83.0, 0.0),
+            expected_bbox_max=(42.0, 83.0, 8.0),
+            min_volume=30000.0,
+            max_volume=65000.0,
+        )
+
+    def test_din_mount_octopus(self) -> None:
+        self.verify_part(
+            "din_mount_octopus",
+            expected_bbox_min=(-98.0, -53.0, 0.0),
+            expected_bbox_max=(98.0, 53.0, 10.0),
+            min_volume=35000.0,
+            max_volume=75000.0,
+        )
+
+    def test_din_mount_rpi4(self) -> None:
+        self.verify_part(
+            "din_mount_rpi4",
+            expected_bbox_min=(-46.0, -30.0, 0.0),
+            expected_bbox_max=(42.0, 30.0, 9.0),
+            min_volume=12000.0,
+            max_volume=25000.0,
+        )
+
+    def test_din_mount_ws7040(self) -> None:
+        self.verify_part(
+            "din_mount_ws7040",
+            expected_bbox_min=(-34.0, -36.0, 0.0),
+            expected_bbox_max=(59.0, 41.0, 6.5),
+            min_volume=15000.0,
+            max_volume=35000.0,
+        )
+
+    def test_din_mount_cpap_driver(self) -> None:
+        self.verify_part(
+            "din_mount_cpap_driver",
+            expected_bbox_min=(-33.0, -30.0, 0.0),
+            expected_bbox_max=(33.0, 30.0, 7.0),
+            min_volume=10000.0,
+            max_volume=22000.0,
+        )
+
+
 class TestFullAssembly(unittest.TestCase):
     def test_m45_assembly(self) -> None:
         sc_path = build_part("m45_assembly", with_stl=False, with_snapshot=False)
@@ -257,10 +394,10 @@ class TestFullAssembly(unittest.TestCase):
             self.assertTrue(body["closed"], f"assembly body {body['name']} is not closed")
         bmin = [min(b["bbox"]["min"][i] for b in ev["bodies"]) for i in range(3)]
         bmax = [max(b["bbox"]["max"][i] for b in ev["bodies"]) for i in range(3)]
-        self.assertGreater(bmax[2] - bmin[2], 650.0)
-        self.assertLess(bmax[2] - bmin[2], 670.0)
+        self.assertGreater(bmax[2] - bmin[2], 670.0)
+        self.assertLess(bmax[2] - bmin[2], 695.0)
         self.assertGreater(bmax[0] - bmin[0], 430.0)
-        self.assertGreater(bmax[1] - bmin[1], 385.0)
+        self.assertGreater(bmax[1] - bmin[1], 395.0)
         self.assertGreater(ev["total"]["volume_mm3"], 1500000.0)
 
         rails = [b for b in ev["bodies"] if b["name"].startswith("rail_t")]
@@ -272,10 +409,10 @@ class TestFullAssembly(unittest.TestCase):
         self.assertEqual(len(blocks), 3, f"Expected 3 MGN12C blocks, got {len(blocks)}")
         for blk in blocks:
             self.assertGreaterEqual(blk["faces"], 14, f"Block {blk['name']} missing detail: faces={blk['faces']}")
-            self.assertGreater(blk["bbox"]["min"][2], 340.0)
-            self.assertLess(blk["bbox"]["min"][2], 355.0)
-            self.assertGreater(blk["bbox"]["max"][2], 375.0)
-            self.assertLess(blk["bbox"]["max"][2], 390.0)
+            self.assertGreater(blk["bbox"]["min"][2], 330.0)
+            self.assertLess(blk["bbox"]["min"][2], 345.0)
+            self.assertGreater(blk["bbox"]["max"][2], 365.0)
+            self.assertLess(blk["bbox"]["max"][2], 380.0)
 
         belts = [b for b in ev["bodies"] if b["name"].startswith("belt_t")]
         self.assertEqual(len(belts), 3, f"Expected 3 belts, got {len(belts)}")
@@ -290,6 +427,9 @@ class TestFullAssembly(unittest.TestCase):
 
         rods = [b for b in ev["bodies"] if b["name"].startswith("rod_t")]
         self.assertEqual(len(rods), 6, f"Expected 6 carbon rods, got {len(rods)}")
+        for rod in rods:
+            self.assertGreater(rod["volume_mm3"], 4150.0, f"Rod {rod['name']} volume {rod['volume_mm3']} too small")
+            self.assertLess(rod["volume_mm3"], 4350.0, f"Rod {rod['name']} volume {rod['volume_mm3']} too large")
 
         skirts = [b for b in ev["bodies"] if "skirt" in b["name"].lower()]
         self.assertEqual(len(skirts), 1, f"Expected 1 skirt, got {len(skirts)}")
@@ -407,6 +547,97 @@ class TestFullAssembly(unittest.TestCase):
         self.assertLess(bed["volume_mm3"], 457500.0)
         self.assertGreaterEqual(bed["faces"], 20)
 
+        foot_sleeves = [b for b in ev["bodies"] if b["name"].startswith("foot_sleeve")]
+        self.assertEqual(len(foot_sleeves), 3, f"Expected 3 foot sleeves, got {len(foot_sleeves)}")
+
+        feet = [b for b in ev["bodies"] if b["name"].startswith("foot_rubber_t")]
+        self.assertEqual(len(feet), 3, f"Expected 3 rubber feet, got {len(feet)}")
+        for ft in feet:
+            self.assertAlmostEqual(ft["bbox"]["min"][2], -25.0, delta=0.25)
+            self.assertAlmostEqual(ft["bbox"]["max"][2], -5.0, delta=0.25)
+
+        din_brackets = [b for b in ev["bodies"] if b["name"].startswith("backpack_din_bracket")]
+        self.assertEqual(len(din_brackets), 0, f"Expected 0 backpack DIN brackets, got {len(din_brackets)}")
+
+        din_rails = [b for b in ev["bodies"] if b["name"].startswith("din_rail_")]
+        self.assertEqual(len(din_rails), 2, f"Expected 2 internal DIN rails, got {len(din_rails)}")
+        for rail in din_rails:
+            self.assertTrue(rail["closed"], f"{rail['name']} is not closed")
+            self.assertGreaterEqual(rail["faces"], 100, f"{rail['name']} missing slotted STEP detail: faces={rail['faces']}")
+            self.assertAlmostEqual(rail["bbox"]["min"][2], 10.0, delta=0.25)
+            self.assertAlmostEqual(rail["bbox"]["max"][2], 590.0, delta=0.25)
+
+        for part_name in (
+            "backpack_bottom",
+            "backpack_mid",
+            "backpack_top",
+            "backpack_cover_bottom",
+            "backpack_cover_mid",
+            "backpack_cover_top",
+            "ac_inlet_adamstech",
+            "keystone_usb",
+            "keystone_ethernet",
+            "din_mount_lrs200",
+            "din_mount_pmt200",
+            "din_mount_octopus",
+            "din_mount_rpi4",
+            "din_mount_ws7040",
+            "din_mount_cpap_driver",
+            "Meanwell LRS-200-24",
+            "P150W_CHASSIS",
+            "Main Relay Body",
+            "BOARD_OUTLINE",
+            "CPAP driver top",
+            "CPAP driver bottom",
+            "10WS7040 v7",
+        ):
+            matches = [b for b in ev["bodies"] if b["name"] == part_name]
+            self.assertEqual(len(matches), 1, f"Expected 1 {part_name}, got {len(matches)}")
+            self.assertTrue(matches[0]["closed"], f"{part_name} is not closed")
+
+        # Verify 14x spring_din_clip_heat_insert instances + RPi4 PCB bodies + SSR native mount
+        din_clips = [b for b in ev["bodies"] if b["name"].startswith("spring_din_clip_heat_insert")]
+        self.assertEqual(len(din_clips), 14, f"Expected 14 DIN clips, got {len(din_clips)}")
+        ssr_brackets = [b for b in ev["bodies"] if b["name"] == "SSR Mount Bracket"]
+        self.assertEqual(len(ssr_brackets), 1, "Expected SSR Mount Bracket from SSR.step")
+        # Ensure LRS Voron brackets/stabilizer and broken Octopus LEDs were stripped
+        for removed_name in ("PSU_Stabilizer", "LRS PSU Bracket", "User_Library-ESP8266-12E_Surface_Mount_Chip_LED_3.2x1.6mm (6)"):
+            self.assertEqual(len([b for b in ev["bodies"] if b["name"] == removed_name]), 0)
+        # Ensure RPi4 PCB corner holes / main body present
+        rpi_bodies = [b for b in ev["bodies"] if b["name"] == "Top"]
+        self.assertGreaterEqual(len(rpi_bodies), 1, "Expected RPi4 STEP bodies")
+
+        bp_bot = next(b for b in ev["bodies"] if b["name"] == "backpack_bottom")
+        bp_mid = next(b for b in ev["bodies"] if b["name"] == "backpack_mid")
+        bp_top = next(b for b in ev["bodies"] if b["name"] == "backpack_top")
+        self.assertAlmostEqual(bp_bot["bbox"]["min"][2], 0.0, delta=0.25)
+        self.assertAlmostEqual(bp_bot["bbox"]["max"][2], 203.0, delta=0.25)
+        self.assertAlmostEqual(bp_mid["bbox"]["min"][2], 200.0, delta=0.25)
+        self.assertAlmostEqual(bp_mid["bbox"]["max"][2], 400.0, delta=0.25)
+        self.assertAlmostEqual(bp_top["bbox"]["min"][2], 397.0, delta=0.25)
+        self.assertAlmostEqual(bp_top["bbox"]["max"][2], 600.0, delta=0.25)
+
+        # Verify backpack sits on Left side face (-X, +Y quadrant) and clears horizontal 2040 by >= 50 mm
+        cx = 0.5 * (bp_mid["bbox"]["min"][0] + bp_mid["bbox"]["max"][0])
+        cy = 0.5 * (bp_mid["bbox"]["min"][1] + bp_mid["bbox"]["max"][1])
+        self.assertLess(cx, -100.0, f"Expected backpack_mid on Left side (-X), got cx={cx}")
+        self.assertGreater(cy, 50.0, f"Expected backpack_mid on Left side (+Y), got cy={cy}")
+
+        # Verify 3-piece bottom cover + under-beam cable duct to backpack_bottom
+        for body_name in ("bottom_cover_sector", "bottom_cover_sector (2)", "bottom_cover_backpack"):
+            matches = [b for b in ev["bodies"] if b["name"] == body_name]
+            self.assertEqual(len(matches), 1, f"Expected 1 {body_name}, got {len(matches)}")
+            self.assertTrue(matches[0]["closed"], f"{body_name} is not closed")
+            self.assertAlmostEqual(matches[0]["bbox"]["min"][2], -4.0, delta=0.25)
+            self.assertLessEqual(matches[0]["bbox"]["max"][2], 5.5)
+
+        duct = [b for b in ev["bodies"] if b["name"] == "bottom_cable_duct"]
+        self.assertEqual(len(duct), 1, f"Expected 1 bottom_cable_duct, got {len(duct)}")
+        self.assertTrue(duct[0]["closed"], "bottom_cable_duct is not closed")
+        self.assertAlmostEqual(duct[0]["bbox"]["min"][2], -18.0, delta=0.25)
+        self.assertAlmostEqual(duct[0]["bbox"]["max"][2], 2.0, delta=0.25)
+        self.assertGreater(duct[0]["bbox"]["min"][2], -25.0 + 6.0, "Duct must clear table above feet")
+
 
 class TestAppearances(unittest.TestCase):
     def test_part_scripts_assign_appearances(self) -> None:
@@ -454,8 +685,32 @@ class TestAppearances(unittest.TestCase):
         for base in ("vertex_lower", "vertex_upper", "motor_mount_lower", "motor_mount_upper"):
             for body in (base, f"{base} (2)", f"{base} (3)"):
                 self.assertEqual(body_colors.get(body), "#1f2124")
-        for body in ("bed_corner_cover", "bed_corner_cover (2)", "bed_corner_cover_left", "purge_bucket", "plate", "lower_plate"):
+        for body in (
+            "bed_corner_cover",
+            "bed_corner_cover (2)",
+            "bed_corner_cover_left",
+            "purge_bucket",
+            "plate",
+            "lower_plate",
+            "backpack_bottom",
+            "backpack_mid",
+            "backpack_top",
+            "backpack_cover_bottom",
+            "backpack_cover_mid",
+            "backpack_cover_top",
+            "bottom_cover_sector",
+            "bottom_cover_sector (2)",
+            "bottom_cover_backpack",
+            "bottom_cable_duct",
+        ):
             self.assertEqual(body_colors.get(body), "#1f2124")
+        self.assertEqual(body_colors.get("ac_inlet_adamstech"), "#1f2124")
+        for i in range(2):
+            self.assertEqual(body_colors.get(f"din_rail_{i}"), "#d4d8dc")
+        for body in ("foot_sleeve", "foot_sleeve (2)", "foot_sleeve (3)"):
+            self.assertEqual(body_colors.get(body), "#1f2124")
+        for i in range(3):
+            self.assertEqual(body_colors.get(f"foot_rubber_t{i}"), "#18191b")
         self.assertEqual(body_colors.get("nozzle_brush"), "#2b2e33")
         for i in range(4):
             self.assertEqual(body_colors.get(f"purge_magnet_{i}"), "#d4d8dc")
@@ -465,6 +720,7 @@ class TestAppearances(unittest.TestCase):
             for body in (base, f"{base} (2)", f"{base} (3)"):
                 self.assertEqual(body_colors.get(body), "#22b14c")
         self.assertEqual(body_colors.get("skirt"), "#22b14c")
+        self.assertEqual(body_colors.get("keystone_usb"), "#22b14c")
 
         # Purple detail printed parts
         for base in ("belt_cover",):
@@ -473,6 +729,237 @@ class TestAppearances(unittest.TestCase):
         for body in ["rod_end"] + [f"rod_end ({i})" for i in range(2, 13)]:
             self.assertEqual(body_colors.get(body), "#7c3aed")
         self.assertEqual(body_colors.get("lower_plate_insert"), "#7c3aed")
+        self.assertEqual(body_colors.get("keystone_ethernet"), "#7c3aed")
+        for body in (
+            "din_mount_lrs200",
+            "din_mount_pmt200",
+            "din_mount_octopus",
+            "din_mount_rpi4",
+            "din_mount_ws7040",
+            "din_mount_cpap_driver",
+        ):
+            self.assertEqual(body_colors.get(body), "#1f2124")
+
+
+class TestBottomCover(unittest.TestCase, CadVerificationMixin):
+    """Verify 3-piece interlocking bottom cover and under-beam cable duct."""
+
+    def test_bottom_cover_sector(self) -> None:
+        self.verify_part(
+            "bottom_cover_sector",
+            expected_bbox_min=(-124.782, -136.094, 0.0),
+            expected_bbox_max=(124.882, -2.0, 8.0),
+            min_volume=75000.0,
+            max_volume=115000.0,
+            tol=0.25,
+        )
+
+    def test_bottom_cover_backpack(self) -> None:
+        self.verify_part(
+            "bottom_cover_backpack",
+            expected_bbox_min=(-124.782, -136.094, 0.0),
+            expected_bbox_max=(124.882, -2.0, 9.0),
+            min_volume=70000.0,
+            max_volume=110000.0,
+            tol=0.25,
+        )
+
+    def test_bottom_cable_duct(self) -> None:
+        self.verify_part(
+            "bottom_cable_duct",
+            expected_bbox_min=(-40.0, -237.094, 0.0),
+            expected_bbox_max=(40.0, -84.0, 20.0),
+            min_volume=24000.0,
+            max_volume=58000.0,
+            tol=0.25,
+        )
+
+
+class TestAssemblyKinematics(unittest.TestCase):
+    """Verify closed-loop Delta kinematics on m45_assembly.sc."""
+
+    sc_path: Path
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.sc_path = OUT_DIR / "sc" / "m45_assembly.sc"
+        if not cls.sc_path.exists():
+            cls.sc_path = build_part("m45_assembly", with_stl=False, with_snapshot=False)
+
+    @staticmethod
+    def _home_geometry() -> tuple[float, float, float, float, float, float, float]:
+        h = 600.0
+        sl = 270.0
+        d = 332.0 + (sl - 250.0) * 2.0 / math.sqrt(3.0)
+        arm_length = 290.0
+        eho = 24.0
+        z_bed_bottom = 47.5 + math.sqrt(4.25**2 - 2.75**2) + 4.25
+        z_bed_top = z_bed_bottom + 8.0
+        r_car = d / 2.0 - 22.5
+        r_delta = r_car - eho
+        dz = math.sqrt(arm_length**2 - r_delta**2)
+        skirt_bottom_offset = 13.0 + 3.0 + 8.0 * math.cos(math.radians(30.0)) + 1.0 + 5.0 * math.sin(math.radians(30.0))
+        nozzle_below_skirt = 28.90 - skirt_bottom_offset
+        z_eff_balls = z_bed_top + 0.0 + nozzle_below_skirt + skirt_bottom_offset + 3.55
+        z_car = z_eff_balls + dz
+        return h, d, r_car, arm_length, eho, z_eff_balls, z_car
+
+    def _run_commands(self, commands: list[dict]) -> list[dict]:
+        proc = subprocess.run(
+            [
+                SOLIDCRAFT_CLI,
+                "run",
+                "-",
+                "--in",
+                str(self.sc_path),
+                "--results",
+                "--validation",
+                "off",
+            ],
+            input=json.dumps({"commands": commands}),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(
+            proc.returncode,
+            0,
+            f"solidcraft-cli run failed:\nSTDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}",
+        )
+        return json.loads(proc.stdout)
+
+    def test_kinematics_dof_and_no_conflicts(self) -> None:
+        results = self._run_commands([
+            {"command": "joint.list", "params": {"moving_only": True, "summary": True}},
+            {"command": "occurrence.properties", "params": {"occurrence": "Effector:1"}},
+            {"command": "occurrence.properties", "params": {"occurrence": "Carriage_0:1"}},
+            {"command": "occurrence.properties", "params": {"occurrence": "Carriage_1:1"}},
+            {"command": "occurrence.properties", "params": {"occurrence": "Carriage_2:1"}},
+        ])
+        jlist = results[0]
+        self.assertEqual(jlist["conflicts"], [])
+        self.assertEqual(jlist["errors"], [])
+
+        dof_by_occ = {entry["occurrence"]: entry["dof"] for entry in jlist["dof"]}
+        eff_id = results[1]["occurrence"]
+        self.assertEqual(dof_by_occ.get(eff_id), 3, f"Expected Effector DOF=3, got {dof_by_occ.get(eff_id)}")
+        for idx in range(3):
+            car_id = results[2 + idx]["occurrence"]
+            self.assertEqual(dof_by_occ.get(car_id), 1, f"Expected Carriage_{idx} DOF=1, got {dof_by_occ.get(car_id)}")
+
+        joint_types = {j["name"]: j["type"] for j in jlist["joints"]}
+        for idx in range(3):
+            self.assertEqual(joint_types.get(f"Tower_{idx}_Slide"), "slider")
+            for rod_idx in range(2):
+                self.assertEqual(joint_types.get(f"Arm_Top_{idx}_{rod_idx}"), "ball")
+                self.assertEqual(joint_types.get(f"Arm_Bot_{idx}_{rod_idx}"), "ball")
+
+    def test_effector_reach_and_analytic_delta_ik(self) -> None:
+        _, d, _, arm_length, eho, z_eff_balls, z_car = self._home_geometry()
+        target = [50.0, -30.0, z_eff_balls + 40.0]
+
+        results = self._run_commands([
+            {"command": "occurrence.properties", "params": {"occurrence": "effector_hotend:1"}},
+            {"command": "joint.reach", "params": {"occurrence": "Effector", "at": [0.0, 0.0, z_eff_balls], "point": target}},
+            {"command": "joint.list", "params": {"moving_only": True, "summary": True}},
+            {"command": "occurrence.properties", "params": {"occurrence": "Effector:1"}},
+            {"command": "occurrence.properties", "params": {"occurrence": "effector_hotend:1"}},
+        ])
+        hotend_before, reach, jlist, eff_props, hotend_after = results
+
+        self.assertTrue(reach.get("reached"), f"joint.reach failed: {reach}")
+        self.assertLess(reach["error_mm"], 0.01)
+
+        eff_pos = eff_props["placement"]["world"]["position"]
+        for axis, exp in enumerate((50.0, -30.0, 40.0)):
+            self.assertAlmostEqual(eff_pos[axis], exp, delta=0.01)
+        self.assertLess(eff_props["placement"]["world"]["angle_deg"], 1e-4)
+
+        rad_before = next(b for b in hotend_before["bodies"] if b["name"] == "radiator")
+        rad_after = next(b for b in hotend_after["bodies"] if b["name"] == "radiator")
+        for axis, exp in enumerate((50.0, -30.0, 40.0)):
+            c_before = 0.5 * (rad_before["bbox"]["min"][axis] + rad_before["bbox"]["max"][axis])
+            c_after = 0.5 * (rad_after["bbox"]["min"][axis] + rad_after["bbox"]["max"][axis])
+            self.assertAlmostEqual(c_after - c_before, exp, delta=0.05)
+
+        r_delta = (d / 2.0 - 22.5) - eho
+        slides = {j["name"]: j["values"][0]["value"] for j in jlist["joints"] if j["type"] == "slider"}
+        for idx, a_deg in enumerate((0.0, 120.0, 240.0)):
+            rad = math.radians(a_deg)
+            tx = -r_delta * math.sin(rad)
+            ty = r_delta * math.cos(rad)
+            h_i = math.hypot(tx - 50.0, ty - (-30.0))
+            expected_slide = (z_eff_balls + 40.0 + math.sqrt(arm_length**2 - h_i**2)) - z_car
+            self.assertAlmostEqual(slides[f"Tower_{idx}_Slide"], expected_slide, delta=0.02)
+
+    def test_slider_drive_and_limits(self) -> None:
+        h, _, _, _, _, _, z_car = self._home_geometry()
+        expected_upper = (h - 31.5) - z_car
+
+        results = self._run_commands([
+            {"command": "joint.drive", "params": {"joint": "Tower_0_Slide", "value": 25.0}},
+            {"command": "joint.drive", "params": {"joint": "Tower_0_Slide", "value": 500.0}},
+        ])
+        drive_25, drive_max = results
+        self.assertTrue(drive_25.get("moved"), f"Tower_0_Slide did not move: {drive_25}")
+        self.assertAlmostEqual(drive_25["values"][0]["value"], 25.0, delta=0.01)
+        self.assertAlmostEqual(drive_max["values"][0]["value"], expected_upper, delta=0.05)
+        self.assertLess(drive_max["values"][0]["value"], 215.0)
+
+    def test_nozzle_cannot_go_below_bed(self) -> None:
+        _, _, _, _, _, z_eff_balls, _ = self._home_geometry()
+        results = self._run_commands([
+            {"command": "joint.reach", "params": {"occurrence": "Effector", "at": [0.0, 0.0, z_eff_balls], "point": [40.0, 20.0, z_eff_balls - 25.0]}},
+            {"command": "occurrence.properties", "params": {"occurrence": "Effector:1"}},
+            {"command": "joint.reach", "params": {"occurrence": "Effector", "at": [0.0, 0.0, z_eff_balls], "point": [0.0, 0.0, z_eff_balls]}},
+            {"command": "joint.drive", "params": {"joint": "Tower_0_Slide", "value": -20.0}},
+            {"command": "occurrence.properties", "params": {"occurrence": "Effector:1"}},
+        ])
+        reach, eff_after_reach, _, _, eff_after_drive = results
+
+        self.assertFalse(reach.get("reached"), f"Nozzle went below bed: {reach}")
+        limits_hit = reach.get("stopped_by_limit") or []
+        self.assertTrue(
+            any(item.get("joint") == "Bed_Z_Floor" and item.get("limit") == "min" for item in limits_hit),
+            f"Expected Bed_Z_Floor min limit stop, got {limits_hit}",
+        )
+        pos = eff_after_reach["placement"]["world"]["position"]
+        self.assertAlmostEqual(pos[0], 40.0, delta=0.05)
+        self.assertAlmostEqual(pos[1], 20.0, delta=0.05)
+        self.assertGreaterEqual(pos[2], -1e-4)
+        self.assertAlmostEqual(pos[2], 0.0, delta=0.05)
+
+        pos_drive = eff_after_drive["placement"]["world"]["position"]
+        self.assertGreaterEqual(pos_drive[2], -1e-4)
+
+
+class TestSemitruckTelescope(unittest.TestCase, CadVerificationMixin):
+    def test_semitruck_telescope_housing(self) -> None:
+        self.verify_part(
+            "semitruck_telescope_housing",
+            expected_bbox_min=(-14.0, -14.0, 0.0),
+            expected_bbox_max=(14.0, 14.0, 27.0),
+            min_volume=4200.0,
+            max_volume=7200.0,
+        )
+
+    def test_semitruck_telescope_insert(self) -> None:
+        self.verify_part(
+            "semitruck_telescope_insert",
+            expected_bbox_min=(-6.364, 0.0, -10.607),
+            expected_bbox_max=(6.364, 10.0, -5.374),
+            min_volume=300.0,
+            max_volume=480.0,
+        )
+
+    def test_semitruck_telescope_stabilizer(self) -> None:
+        self.verify_part(
+            "semitruck_telescope_stabilizer",
+            expected_bbox_min=(-4.28, -4.28, 0.0),
+            expected_bbox_max=(4.28, 4.28, 9.0),
+            min_volume=170.0,
+            max_volume=330.0,
+        )
 
 
 if __name__ == "__main__":
